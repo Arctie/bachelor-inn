@@ -21,6 +21,11 @@ var is_looted: bool = false
 func _ready() -> void:
 	add_to_group("chests")
 
+func delete_if_empty() -> void:
+	for e: LootEntry in entries:
+		if not e.resolved:
+			return
+	queue_free()
 #func _on_area_3d_body_entered(body: Node3D) -> void:
 	#print("Chest area entered by: ", body.name)
 	#if is_opened or is_looted:

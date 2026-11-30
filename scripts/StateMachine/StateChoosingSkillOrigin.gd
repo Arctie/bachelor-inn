@@ -33,7 +33,6 @@ func handle_input(level: Node, event: InputEvent) -> void:
 		_cancel(level)
 		return
 	
-	
 	var caster: Character = level.skill_caster
 	var actual_target_pos: Vector3i = level.skill_target_pos
 	if level.active_skill.aoe_shape == Skill.AoEShape.NONE and level.skill_target_pos == caster.state.grid_position:
