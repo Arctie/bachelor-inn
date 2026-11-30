@@ -144,6 +144,7 @@ visible = true
 
 [node name="Lamp3" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="4" unique_id=792911881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.761314, 9.381786, -32.39495)
+visible = true
 light_energy = 50.0
 omni_range = 12.475
 
