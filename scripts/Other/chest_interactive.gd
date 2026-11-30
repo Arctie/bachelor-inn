@@ -26,14 +26,3 @@ func delete_if_empty() -> void:
 		if not e.resolved:
 			return
 	queue_free()
-#func _on_area_3d_body_entered(body: Node3D) -> void:
-	#print("Chest area entered by: ", body.name)
-	#if is_opened or is_looted:
-		#return
-	#var level: Level = Main.level
-	#if level == null or body != level.selected_unit:
-		#return
-	#var cur: LevelState = level.state_machine.current
-	#if not (cur is StateFreeRoamAnimating or cur is StateFreeRoaming):
-		#return
-	#level.request_chest_open(self)

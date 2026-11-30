@@ -9,8 +9,7 @@ class_name ItemLootPopup
 @onready var leave_button: Button = %LeaveButton
 
 func _ready() -> void:
-	if visible:
-		hide()
+	hide()
 
 func show_item(item: Skill, amount: int, unit: Character) -> void:
 	show()
@@ -21,6 +20,11 @@ func show_item(item: Skill, amount: int, unit: Character) -> void:
 	if is_instance_valid(unit):
 		owned = int(unit.state.item_quantities.get(item.skill_id, 0))
 	quantity_label.text = "Found: x%d   (In stock: %d)" % [amount, owned]
+
+func show_loot(loot: LootEntry, amount: int = 1) -> void:
+	# Take in LootEntry
+	# Display w
+	pass
 
 func open() -> void:
 	take_button.disabled = false
