@@ -1733,6 +1733,7 @@ func _on_item_loot_choice(result: String, item: Skill, chest: Chest) -> void:
 			and selected_unit.state.add_item(item, chest.item_amount):
 		chest.is_looted = true
 		emit_signal("character_stats_changed", selected_unit)
+		chest.delete_if_empty()
 	else:
 		chest.is_opened = false          # left, or no room: the chest can be opened again
 	state_machine.transition_to(StateFreeRoaming.new())

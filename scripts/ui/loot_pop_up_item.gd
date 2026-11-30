@@ -8,11 +8,8 @@ class_name ItemLootPopup
 @onready var take_button: Button = %TakeButton
 @onready var leave_button: Button = %LeaveButton
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if not visible:
-		hide()
+	hide()
 
 func show_item(item: Skill, amount: int, unit: Character) -> void:
 	show()
@@ -24,6 +21,11 @@ func show_item(item: Skill, amount: int, unit: Character) -> void:
 		owned = int(unit.state.item_quantities.get(item.skill_id, 0))
 	quantity_label.text = "Found: x%d   (In stock: %d)" % [amount, owned]
 
+func show_loot(loot: LootEntry, amount: int = 1) -> void:
+	# Take in LootEntry
+	# Display w
+	pass
+
 func open() -> void:
 	take_button.disabled = false
 	leave_button.disabled = false
@@ -34,7 +36,6 @@ func close() -> void:
 	
 func _on_take_button_pressed() -> void:
 	_choose("take")
-
 
 func _on_leave_button_pressed() -> void:
 	_choose("leave")

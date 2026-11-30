@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cpmu3qmorjjpr" path="res://scripts/ui/loot_pop_up_item.gd" id="1_k0r00"]
 
 [node name="LootPopUpItem" type="Control" unique_id=653435287]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

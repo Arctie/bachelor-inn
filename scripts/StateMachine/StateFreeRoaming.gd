@@ -51,9 +51,17 @@ func _set_path(pos: Vector3i) -> void:
 		return
 	var path: Array[Vector3i] = MovementGrid.find_path(
 		_leader.state.grid_position, pos, _level.movement_weights_map, _level.occupancy_map)
+	if _check_path_length(path) == false: 
+		return
 	if path.is_empty():
 		return
 	_level.state_machine.transition_to(StateFreeRoamAnimating.new(_leader, path))
+
+func _check_path_length(p: Array[Vector3i]) -> bool:
+	var max_dist: int = 20
+	if p.size() > max_dist:
+		return false
+	return true
 
 func _pick_leader() -> Character:
 	var last_c: Character = _level.last_selected_unit

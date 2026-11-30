@@ -205,6 +205,7 @@ item_id = "bomb_basic"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.5, -3)
 loot_type = 2
 item_id = "throwing_knife_basic"
+item_amount = 3
 randomize_loot = true
 loot_table = ExtResource("27_wlkka")
 
