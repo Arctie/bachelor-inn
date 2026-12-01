@@ -2,9 +2,9 @@
 
 [resource]
 background_mode = 1
-background_color = Color(0.05087409, 0.082590036, 0.17504868, 1)
+background_color = Color(0.094661795, 0.13880563, 0.27107114, 1)
 tonemap_mode = 3
-tonemap_exposure = 1.07
+tonemap_exposure = 0.88
 ssil_radius = 11.01
 ssil_intensity = 16.0
 sdfgi_bounce_feedback = 1.32

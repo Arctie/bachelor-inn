@@ -129,8 +129,12 @@ intro = Array[Texture2D]([ExtResource("2_d2wio"), ExtResource("3_gogcr"), ExtRes
 hold_time = 2.0
 
 [node name="Lamp" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="0" unique_id=286206317]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.76839, 1.2767959, 14.262)
 visible = true
+light_color = Color(0.84313726, 0.627451, 0.38431373, 1)
+light_energy = 4.481
+omni_range = 16.97
+omni_attenuation = 0.809
 
 [node name="Lamp4" type="OmniLight3D" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="1" unique_id=1442769619]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 11, -36)
@@ -145,14 +149,28 @@ shadow_enabled = true
 omni_range = 27.256
 
 [node name="Lamp2" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="3" unique_id=1926863076]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.443085, 1.1100497, 22.044353)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.473587, 1.4866719, 15.408803)
 visible = true
+light_color = Color(0.9607843, 0.58431375, 0.30588236, 1)
+light_energy = 2.512
+omni_range = 10.614
+omni_attenuation = 0.33
 
 [node name="Lamp3" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="4" unique_id=792911881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.761314, 9.381786, -32.39495)
 visible = true
 light_energy = 50.0
 omni_range = 12.475
+
+[node name="DirectionalLight3D" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="5" unique_id=1646267771]
+transform = Transform3D(0.7903212, 0.009034842, -0.6126263, 0.35330266, 0.81019, 0.46772796, 0.50056964, -0.58609784, 0.6371182, 8.183081, 16.736057, -0.9140688)
+light_color = Color(1, 0.90588236, 0.8509804, 1)
+light_energy = 0.625
+shadow_bias = 0.0
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = -1.145
+shadow_opacity = 0.52
+shadow_blur = 0.713
 
 [node name="Bird" parent="Enemies" parent_id_path=PackedInt32Array(1320572048) index="0" unique_id=159367408 instance=ExtResource("2_xqbda")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0.5, 9)
