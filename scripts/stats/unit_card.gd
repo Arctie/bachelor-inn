@@ -1,5 +1,6 @@
 extends PanelContainer
 class_name UnitCard
+## TODO: Rename class to something more fitting, like level-up-card
 
 ## UI Elements
 @onready var portrait: TextureRect = %Portrait
