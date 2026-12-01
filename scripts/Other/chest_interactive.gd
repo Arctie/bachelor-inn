@@ -1,19 +1,10 @@
 extends Node3D
 class_name Chest
 
-#enum LootType { WEAPON, SKILL, ITEM }
-
-#@export var loot_type: LootType = LootType.WEAPON
-@export var fixed_loot: Array[LootDrop] = [] 
-#@export var weapon_id: String = ""
-#@export var skill_id_1: String = ""
-#@export var skill_id_2: String = ""
-#@export var skill_id_3: String = ""
-#@export var item_id: String = ""
-@export var item_amount: int = 1
-@export var dialogue_timeline: String = "" ## WTF is this about?
 @export var randomize_loot: bool = false
 @export var loot_table: LootTable
+@export var fixed_loot: Array[LootDrop] = [] 
+
 var entries: Array[LootEntry] = []
 var rolled: bool = false
 var is_opened: bool = false

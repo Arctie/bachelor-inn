@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://demmptaih7wrs"]
+
+[ext_resource type="Script" uid="uid://c31cm76v6dosr" path="res://scripts/ui/loot_row.gd" id="1_vmpss"]
+
+[node name="LootRow" type="Button" unique_id=339583522]
+custom_minimum_size = Vector2(260, 96)
+script = ExtResource("1_vmpss")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1297734771]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=129028201]
+layout_mode = 2
+
+[node name="LootIcon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=28754676]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1862892470]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(164, 96)
+layout_mode = 2
+text = "ITEM NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
