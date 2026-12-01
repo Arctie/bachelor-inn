@@ -1690,43 +1690,95 @@ func _on_chest_opened(pos: Vector3i) -> void:
 	if c.is_opened or c.is_looted:
 		return
 	c.is_opened = true
-	print("chest opened: ", c.loot_type)
-	match c.loot_type:
-		Chest.LootType.WEAPON:
-			var new_weapon : Weapon = WeaponRegistry.get_weapon(c.weapon_id)
-			if new_weapon == null:
-				push_error(c.weapon_id + " Weapon in chest not found.")
-				return
-			else:
-				var current_weapon : Weapon = selected_unit.state.weapon if selected_unit != null else null
-				is_in_menu = true
-				has_window_open = true
-				loot_popup.show_loot(current_weapon, new_weapon, selected_unit, c)
-		Chest.LootType.SKILL:
-			## TODO: For random skills, we need to add a "get_all_skills()" function to SkillRegistry. 
-			var new_skills : Array[Skill] = [] #SkillRegistry.get_skill(c.skill_id)
-			for id : String in [c.skill_id_1, c.skill_id_2, c.skill_id_3]:
-				if id != "":
-					var skill := SkillRegistry.get_skill(id)
-					if skill != null:
-						new_skills.append(skill)
-			is_in_menu = true
-			has_window_open = true
-			skill_loot_popup.show_skill_loot(new_skills, selected_unit, c)
-		Chest.LootType.ITEM:
-			var item: Skill = SkillRegistry.get_skill(c.item_id)
-			if item == null or not item.has_quantity:
-				push_error(c.item_id + " item in chest not found, or has no quantity.")
+	
+	if not c.rolled:
+		if c.randomize_loot:
+			if c.loot_table == null:
+				push_error("Chest at " + str(pos) + " is random but has no loot table.")
 				c.is_opened = false
 				return
-			loot_pop_up_item.show_item(item, c.item_amount, selected_unit)
-			state_machine.transition_to(StateUIPopup.new(loot_pop_up_item,
-					func(result: String) -> void: _on_item_loot_choice(result, item, c)))
+			c.entries = c.loot_table.roll_loot(1) # use func: get_loot_chapter()
+		else:
+			c.entries = _entries_from_drops(c.fixed_loot)
+		c.rolled = true
+	
+	if c.entries.is_empty():
+		push_warning("Chest at " + str(pos) + " has no loot.")
+		c.is_opened = false
+		return
+	
+	print("chest entries: ", c.entries.map(func(e: LootEntry) -> String: return "%d:%s x%d" % [e.type, e.id, e.amount]))
+	c.is_opened = false
+	
+	#match c.loot_type:
+		#Chest.LootType.WEAPON:
+			#var new_weapon : Weapon = WeaponRegistry.get_weapon(c.weapon_id)
+			#if new_weapon == null:
+				#push_error(c.weapon_id + " Weapon in chest not found.")
+				#return
+			#else:
+				#var current_weapon : Weapon = selected_unit.state.weapon if selected_unit != null else null
+				#is_in_menu = true
+				#has_window_open = true
+				#loot_popup.show_loot(current_weapon, new_weapon, selected_unit, c)
+		#Chest.LootType.SKILL:
+			### TODO: For random skills, we need to add a "get_all_skills()" function to SkillRegistry. 
+			#var new_skills : Array[Skill] = [] #SkillRegistry.get_skill(c.skill_id)
+			#for id : String in [c.skill_id_1, c.skill_id_2, c.skill_id_3]:
+				#if id != "":
+					#var skill := SkillRegistry.get_skill(id)
+					#if skill != null:
+						#new_skills.append(skill)
+			#is_in_menu = true
+			#has_window_open = true
+			#skill_loot_popup.show_skill_loot(new_skills, selected_unit, c)
+		#Chest.LootType.ITEM:
+			#var item: Skill = SkillRegistry.get_skill(c.item_id)
+			#if item == null or not item.has_quantity:
+				#push_error(c.item_id + " item in chest not found, or has no quantity.")
+				#c.is_opened = false
+				#return
+			#loot_pop_up_item.show_item(item, c.item_amount, selected_unit)
+			#state_machine.transition_to(StateUIPopup.new(loot_pop_up_item,
+					#func(result: String) -> void: _on_item_loot_choice(result, item, c)))
 			
-	if Tutorial.in_tutorial and Tutorial.chest_open == false:
-		Tutorial.chest_open = true
-		Tutorial.can_advance_timeline = true
-		Tutorial.advance_timeline()
+	#if Tutorial.in_tutorial and Tutorial.chest_open == false:
+		#Tutorial.chest_open = true
+		#Tutorial.can_advance_timeline = true
+		#Tutorial.advance_timeline()
+
+func _entries_from_drops(drops: Array[LootDrop]) -> Array[LootEntry]:
+	var out: Array[LootEntry] = []
+	for d: LootDrop in drops:
+		if d == null or d.id == "":
+			push_warning("Chest has an empty fixed loot entry.")
+			continue
+		var valid: bool = false
+		if d.type == LootEntry.Type.WEAPON:
+			valid = WeaponRegistry.get_weapon(d.id) != null
+		else:
+			valid = SkillRegistry.get_skill(d.id) != null
+		if not valid:
+			push_warning("Fixed loot id not found in registry: " + d.id)
+		var e: LootEntry = LootEntry.new()
+		e.type = d.type
+		e.id = d.id
+		e.amount = d.amount
+		out.append(e)
+	return out
+
+func _on_chest_loot_closed(chest: Chest) -> void:
+	# Chest is looted when every entry was taken; otherwise it stays openable.
+	var all_taken: bool = true
+	for e: LootEntry in chest.entries:
+		if not e.taken:
+			all_taken = false
+	chest.is_opened = false
+	if all_taken:
+		chest.is_looted = true
+		chests.erase(world_to_grid(chest.global_position))
+		chest.delete_if_empty()
+	state_machine.transition_to(StateFreeRoaming.new())
 
 func _on_item_loot_choice(result: String, item: Skill, chest: Chest) -> void:
 	if result == "take" and is_instance_valid(selected_unit) \

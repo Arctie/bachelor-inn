@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://ch6wj6jf3xm76" path="res://art/textures/StoryCards/Intro11.png" id="12_a8tf1"]
 [ext_resource type="Resource" uid="uid://dn2eahj1aq85s" path="res://Data/Weapons/bow_basic.tres" id="24_eee2i"]
 [ext_resource type="Resource" uid="uid://c0bmswrhc4agu" path="res://Data/Loot/ch_1_loot_table.tres" id="27_wlkka"]
+[ext_resource type="Script" uid="uid://byv46sl2j8qog" path="res://scripts/Other/loot_drop.gd" id="28_ou7x1"]
 
 [sub_resource type="Resource" id="Resource_ghff0"]
 script = ExtResource("7_vndso")
@@ -97,6 +98,11 @@ faction = 1
 bt_profile = 2
 aggro_range = 7
 metadata/_custom_type_script = "uid://dnpndvvrnj26q"
+
+[sub_resource type="Resource" id="Resource_tb544"]
+script = ExtResource("28_ou7x1")
+id = "throwing_knife_basic"
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
 
 [node name="Chapter11" unique_id=656823534 instance=ExtResource("1_3kfmf")]
 level_name = "Out From the Palasides"
@@ -196,6 +202,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 3.5, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.5, -3)
 randomize_loot = true
 loot_table = ExtResource("27_wlkka")
+fixed_loot = Array[ExtResource("28_ou7x1")]([SubResource("Resource_tb544")])
 
 [node name="Chest6" parent="Chests" parent_id_path=PackedInt32Array(2019346901) index="5" unique_id=119395926 instance=ExtResource("5_wexu5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 0.5, -3)
