@@ -6,6 +6,7 @@
 [ext_resource type="MeshLibrary" uid="uid://cf7mu0h5aey6v" path="res://scenes/libraries/LIB_MovementGridSimplification.gltf" id="3_ks0nw"]
 [ext_resource type="MeshLibrary" uid="uid://bn03h5wqjx55b" path="res://scenes/libraries/TriggerMeshLibrary.tres" id="4_cx077"]
 [ext_resource type="MeshLibrary" uid="uid://dan04754q5nkc" path="res://scenes/libraries/MovementMapLibrary.tres" id="4_dypiu"]
+[ext_resource type="Texture2D" uid="uid://dervxyhn1r3y6" path="res://art/textures/ParticleTex/Firefly_Particle.png" id="4_ynwic"]
 [ext_resource type="Texture2D" uid="uid://chmtlewxvxl6h" path="res://art/textures/Cursors.png" id="6_8a3vg"]
 [ext_resource type="PackedScene" uid="uid://bmb7trymiv3jj" path="res://scenes/userinterface/Level/turn_transition.tscn" id="7_ygto3"]
 [ext_resource type="Environment" uid="uid://bptw2s8sfbjfe" path="res://art/Environment/WE_NewDefault.tres" id="9_85lyy"]
@@ -17,6 +18,14 @@
 [ext_resource type="PackedScene" uid="uid://dfpe4abv63jnd" path="res://scenes/userinterface/Level/SkillPopUp.tscn" id="14_khnmn"]
 [ext_resource type="PackedScene" path="res://scenes/userinterface/Level/LootPopUpWeapon.tscn" id="15_khnmn"]
 [ext_resource type="PackedScene" uid="uid://cxrc33gqig64w" path="res://scripts/Other/CombatVFXController.tscn" id="22_dypiu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yuxmn"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_texture = ExtResource("4_ynwic")
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_khnmn"]
 
 [node name="Map3d2" type="Node3D" unique_id=656823534]
 script = ExtResource("1_yuxmn")
@@ -43,6 +52,10 @@ texture_filter = 0
 texture = ExtResource("6_8a3vg")
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Walk_Line" type="MeshInstance3D" parent="." unique_id=82501476]
+material_override = SubResource("StandardMaterial3D_yuxmn")
+mesh = SubResource("ImmediateMesh_khnmn")
 
 [node name="GridOverlays" type="Node3D" parent="." unique_id=1515842119]
 unique_name_in_owner = true

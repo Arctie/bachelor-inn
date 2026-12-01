@@ -24,6 +24,7 @@ signal character_died(character: Character)
 @onready var combat_vfx : CombatVFXController = $CombatVFXController
 @export var level_name: String
 @export var level_music: MusicTrack.TRACK_TYPE = MusicTrack.TRACK_TYPE.LEVEL_DEFAULT
+@export var Do_Draw_Line: bool = true
 #@export var level_music: AudioStream
 
 var ai_controller: AIController = AIController.new()
@@ -1396,6 +1397,42 @@ func get_screen_position(sprite: Sprite3D) -> Vector2:
 		return Vector2(-9999, -9999) # or hide UI
 
 	return camera.unproject_position(sprite.global_position)
+	
+func _draw_line_between(pos1: Vector3, pos2: Vector3, w: float, h: float) -> void:
+	#Settings
+	var thickness: float = w
+	var points: int = 3
+	#calc line
+	var trail: Vector3 = pos2 - pos1
+	var direction: Vector3 = trail.normalized()
+	var distance: float = trail.length()
+	var dir90: Vector3 = direction.rotated(Vector3.UP, TAU/4)
+	#Curve
+	var p1: Vector3 = pos1.lerp(pos2, 0.5) + Vector3(0.0, h, 0.0)
+	#W
+	var width: Vector3 = thickness * dir90
+		
+	#Mesh and failsafe :D
+	var line_mesh: MeshInstance3D = $Walk_Line
+	if line_mesh.mesh == null:
+		line_mesh.mesh = ImmediateMesh.new()
+	line_mesh.mesh.clear_surfaces()
+	line_mesh.mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	
+	for i in range(0, points + 1):
+		var x: float = float(i) / float(points)
+		var inv_x: float = 1.0 - x
+		var d: Vector3 = (inv_x * inv_x) * pos1 + (2.0 * inv_x * x) * p1 + (x * x) * pos2 - pos1
+		
+		line_mesh.mesh.surface_set_normal(Vector3.UP)
+		line_mesh.mesh.surface_set_uv(Vector2(1.0, x))
+		line_mesh.mesh.surface_add_vertex(pos1 + d - width)
+		
+		line_mesh.mesh.surface_set_normal(Vector3.UP)
+		line_mesh.mesh.surface_set_uv(Vector2(0.0, x))
+		line_mesh.mesh.surface_add_vertex(pos1 + d + width)
+	line_mesh.mesh.surface_end()
+
 
 func _draw_path_arrow() -> void:
 	#if state == States.PLAYING and selected_unit and is_in_menu == false:
@@ -1403,9 +1440,16 @@ func _draw_path_arrow() -> void:
 		var pos :Vector3i = get_grid_cell_from_mouse();
 		if movement_map.get_cell_item(pos) != GridMap.INVALID_CELL_ITEM:
 			path_map.clear()
-			var points : Array[Vector3i] = movement_grid.get_path(selected_unit.state.grid_position, pos)
-			for point : Vector3i in points:
-				path_map.set_cell_item(point, 3) #SET PATH MAP TO BE THE TILE IN ARRAY WHEN DRAWING PATH ARROW
+			if Do_Draw_Line:
+				var sp: Vector3 = selected_unit.global_position
+				var ep: Vector3 = movement_map.to_global(movement_map.map_to_local(pos))
+				sp.y = sp.y + 0.5
+				ep.y = sp.y + 0.5
+				_draw_line_between(sp, ep, 0.1, 2.0)
+			else:
+				var points : Array[Vector3i] = movement_grid.get_path(selected_unit.state.grid_position, pos)
+				for point : Vector3i in points:
+					path_map.set_cell_item(point, 3) #SET PATH MAP TO BE THE TILE IN ARRAY WHEN DRAWING PATH ARROW
 
 func begin_combat() -> void:
 	if _level_complete:
