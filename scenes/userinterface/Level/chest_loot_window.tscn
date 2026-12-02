@@ -1,63 +1,67 @@
 [gd_scene format=3 uid="uid://cn5pdk1s745tx"]
 
-[node name="ChestLootWindow" type="PanelContainer" unique_id=261768316]
-anchors_preset = -1
+[ext_resource type="Script" uid="uid://bqp08mk6m0kr7" path="res://scripts/ui/chest_loot_window.gd" id="1_oyrft"]
+
+[node name="ChestLootWindow" type="Control" unique_id=422561759]
+layout_mode = 3
 anchor_left = 0.1
 anchor_top = 0.1
 anchor_right = 0.9
 anchor_bottom = 0.9
+script = ExtResource("1_oyrft")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1146132349]
-layout_mode = 2
-color = Color(0.34117648, 0, 0.34901962, 0.31764707)
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1301404432]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1245581436]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=759715807]
-layout_mode = 2
-
-[node name="LootList" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=279784041]
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
-
-[node name="LabelLootList" type="Label" parent="MarginContainer/HBoxContainer/LootList" unique_id=1955096410]
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 32
-text = "LOOT"
-horizontal_alignment = 1
-
-[node name="LootContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/LootList" unique_id=1151947581]
+[node name="LootPanel" type="PanelContainer" parent="HBoxContainer" unique_id=1935953935]
 layout_mode = 2
 
-[node name="CharSelectList" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=1861371375]
-custom_minimum_size = Vector2(250, 0)
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/LootPanel" unique_id=1643204219]
 layout_mode = 2
 
-[node name="LabelCharSelectList" type="Label" parent="MarginContainer/HBoxContainer/CharSelectList" unique_id=870525913]
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 32
-text = "CHARACTERS"
-horizontal_alignment = 1
-
-[node name="CharacterList" type="VBoxContainer" parent="MarginContainer/HBoxContainer/CharSelectList" unique_id=729947660]
+[node name="LootLabel" type="Label" parent="HBoxContainer/LootPanel/VBoxContainer" unique_id=661418593]
 layout_mode = 2
 
-[node name="CharacterPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=2092341545]
-custom_minimum_size = Vector2(1000, 0)
+[node name="EntryList" type="VBoxContainer" parent="HBoxContainer/LootPanel/VBoxContainer" unique_id=1398212318]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/CharacterPanel" unique_id=1318855210]
+[node name="LeaveButton" type="Button" parent="HBoxContainer/LootPanel/VBoxContainer/EntryList" unique_id=783538824]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 32
-text = "NAME OF CHARACTER"
-horizontal_alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/CharacterPanel" unique_id=1017059660]
-custom_minimum_size = Vector2(96, 96)
+[node name="NamePanel" type="PanelContainer" parent="HBoxContainer" unique_id=724649636]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
+
+[node name="UnitList" type="VBoxContainer" parent="HBoxContainer/NamePanel" unique_id=34258571]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CharacterPanel" type="PanelContainer" parent="HBoxContainer" unique_id=582778748]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="StatWindow" type="VBoxContainer" parent="HBoxContainer/CharacterPanel" unique_id=109339919]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1132938207]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="pressed" from="HBoxContainer/LootPanel/VBoxContainer/EntryList/LeaveButton" to="." method="_on_leave_button_pressed"]
