@@ -2,10 +2,13 @@ extends PopupBase
 class_name ChestLootWindow
 
 @onready var entry_list: VBoxContainer = %EntryList
-@onready var loot_row_template: Button = %LootRowTemplate
+@onready var loot_row: Button = %LootRowTemplate
 @onready var leave_button: Button = %LeaveButton
 @onready var name_panel: PanelContainer = %NamePanel
+@onready var name_button: Button = %NameButton
 @onready var character_panel: PanelContainer = %CharacterPanel
+# Icon, Stats (which updates), Weapon Slot, Ability Bar
+# Compare Window when weapon
 
 var _entries: Array[LootEntry] = []
 var _rows: Dictionary = {}
@@ -22,7 +25,7 @@ func fill_loot_list(entries: Array[LootEntry]) -> void:
 func _rebuild_list() -> void:
 	pass
 
-func _make_loot_row() -> void:
+func _fill_loot_row() -> void:
 	# Builds / duplicates loot row
 	pass
 

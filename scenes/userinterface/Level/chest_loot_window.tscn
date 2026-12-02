@@ -121,7 +121,7 @@ layout_mode = 2
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/NamePanel/UnitList" unique_id=423753183]
 layout_mode = 2
 
-[node name="NameRowTemplate" type="Button" parent="HBoxContainer/NamePanel/UnitList/MarginContainer" unique_id=950685181]
+[node name="NameButton" type="Button" parent="HBoxContainer/NamePanel/UnitList/MarginContainer" unique_id=950685181]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
@@ -141,11 +141,5 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "CHARACTER NAME"
 horizontal_alignment = 1
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1132938207]
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
 [connection signal="pressed" from="HBoxContainer/LootPanel/VBoxContainer/EntryList/LeaveButton" to="." method="_on_leave_button_pressed"]
