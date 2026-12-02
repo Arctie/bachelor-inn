@@ -7,7 +7,7 @@
 script = ExtResource("1_ni1nj")
 weapon_id = "sword_basic"
 weapon_name = "Basic Training Sword"
-weapon_tooltip = "A fairly ok sword that fits ok in the hand."
+weapon_tooltip = "A fairly ok sword that does the bare minimum."
 audio_attack = ExtResource("1_qvaoj")
 damage_modifier = 4
 is_melee = true

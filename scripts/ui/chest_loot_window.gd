@@ -2,6 +2,7 @@ extends PopupBase
 class_name ChestLootWindow
 
 @onready var entry_list: VBoxContainer = %EntryList
+@onready var loot_row_template: Button = %LootRowTemplate
 @onready var leave_button: Button = %LeaveButton
 @onready var name_panel: PanelContainer = %NamePanel
 @onready var character_panel: PanelContainer = %CharacterPanel
