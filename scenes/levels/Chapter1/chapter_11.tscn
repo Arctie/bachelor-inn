@@ -104,9 +104,16 @@ script = ExtResource("28_ou7x1")
 id = "throwing_knife_basic"
 metadata/_custom_type_script = "uid://byv46sl2j8qog"
 
+[sub_resource type="Resource" id="Resource_wbk7d"]
+script = ExtResource("28_ou7x1")
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[sub_resource type="Resource" id="Resource_sydwe"]
+script = ExtResource("28_ou7x1")
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
 [node name="Chapter11" unique_id=656823534 instance=ExtResource("1_3kfmf")]
 level_name = "Out From the Palasides"
-level_music = 2
 
 [node name="Cursor" parent="." index="2" unique_id=791973269]
 visible = true
@@ -224,7 +231,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 3.5, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.5, -3)
 randomize_loot = true
 loot_table = ExtResource("27_wlkka")
-fixed_loot = Array[ExtResource("28_ou7x1")]([SubResource("Resource_tb544")])
+fixed_loot = Array[ExtResource("28_ou7x1")]([SubResource("Resource_tb544"), SubResource("Resource_wbk7d"), SubResource("Resource_sydwe")])
 
 [node name="Chest6" parent="Chests" parent_id_path=PackedInt32Array(2019346901) index="5" unique_id=119395926 instance=ExtResource("5_wexu5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 0.5, -3)

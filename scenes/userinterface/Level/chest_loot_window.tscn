@@ -48,8 +48,10 @@ text = "LEAVE BUTTON"
 
 [node name="LootRowTemplate" type="Button" parent="HBoxContainer/LootPanel" unique_id=504881336]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(300, 90)
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/LootPanel/LootRowTemplate" unique_id=602857099]

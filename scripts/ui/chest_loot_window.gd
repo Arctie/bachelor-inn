@@ -4,7 +4,7 @@ class_name ChestLootWindow
 signal entry_selected(entry: LootEntry)
 
 @onready var entry_list: VBoxContainer = %EntryList
-@onready var loot_row: Button = %LootRowTemplate
+#@onready var loot_row: Button = %LootRowTemplate
 @onready var leave_button: Button = %LeaveButton
 @onready var name_panel: PanelContainer = %NamePanel
 @onready var name_button: Button = %NameButton
@@ -86,10 +86,24 @@ func _on_loot_pressed(entry: LootEntry) -> void:
 func open() -> void:
 	print("Loot Window opened.")
 	show()
+	await get_tree().process_frame
+	_set_focus()
 
 func close() -> void:
 	print("Loot Window closed.")
+	get_viewport().gui_release_focus()
 	hide()
+
+func _set_focus() -> void:
+	for child: Node in entry_list.get_children():
+		var b: Button = child as Button
+		if b != null and not b.disabled and not b.is_queued_for_deletion():
+			b.grab_focus()
+			return
+	leave_button.grab_focus()
+
+func clear_focus() -> void:
+	pass
 
 func _on_leave_button_pressed() -> void:
 	pass # Replace with function body.
