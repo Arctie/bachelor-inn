@@ -7,9 +7,14 @@ signal entry_selected(entry: LootEntry)
 #@onready var loot_row: Button = %LootRowTemplate
 @onready var leave_button: Button = %LeaveButton
 @onready var name_panel: PanelContainer = %NamePanel
+@onready var unit_list: VBoxContainer = %UnitList
 @onready var name_button: Button = %NameButton
 @onready var character_panel: PanelContainer = %CharacterPanel
 @onready var loot_row_template: Button = %LootRowTemplate
+@onready var name_button_template: Button = %NameButtonTemplate
+
+var _selected_loot: LootEntry = null
+
 # Icon, Stats (which updates), Weapon Slot, Ability Bar
 # Compare Window when weapon
 
@@ -82,6 +87,26 @@ func _resolve_loot(e: LootEntry) -> void:
 func _on_loot_pressed(entry: LootEntry) -> void:
 	print("Selected loot entry: ", entry.id)
 	entry_selected.emit(entry)
+	_open_name_list()
+
+func _open_name_list() -> void:
+	for child: Node in unit_list.get_children():
+		child.queue_free()
+	for c: Character in Main.get_party():
+		var b: Button = name_button_template.duplicate() as Button
+		b.text = c.data.unit_name
+		b.focus_mode = Control.FOCUS_ALL
+		b.focus_entered.connect(_on_name_focused.bind(c))
+		b.pressed.connect(_on_name_chosen.bind(c))
+		unit_list.add_child(b)
+	name_panel.show()
+	
+func _on_name_focused(c: Character) -> void:
+	print("Focused: ", c.data.unit_name)
+
+func _on_name_chosen(c: Character) -> void:
+	print("Started to give ", _selected_loot.id, " to ", c.data.unit_name)
+	print("Opening Character Panel")
 
 func open() -> void:
 	print("Loot Window opened.")
