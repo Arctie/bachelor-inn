@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://bgbspd1w6k5uk" path="res://scenes/userinterface/Menus/objective_complete_popup.tscn" id="12_85lyy"]
 [ext_resource type="PackedScene" uid="uid://su0syavhc4hn" path="res://scenes/userinterface/Level/LootPopUpItem.tscn" id="13_7o8w5"]
 [ext_resource type="PackedScene" uid="uid://dfpe4abv63jnd" path="res://scenes/userinterface/Level/SkillPopUp.tscn" id="14_khnmn"]
-[ext_resource type="PackedScene" path="res://scenes/userinterface/Level/LootPopUpWeapon.tscn" id="15_khnmn"]
+[ext_resource type="PackedScene" uid="uid://bge25dwwd4pbs" path="res://scenes/userinterface/Level/LootPopUpWeapon.tscn" id="15_khnmn"]
 [ext_resource type="PackedScene" uid="uid://cxrc33gqig64w" path="res://scripts/Other/CombatVFXController.tscn" id="22_dypiu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yuxmn"]
@@ -29,8 +29,6 @@ albedo_texture = ExtResource("4_ynwic")
 
 [node name="Map3d2" type="Node3D" unique_id=656823534]
 script = ExtResource("1_yuxmn")
-level_name = null
-level_music = null
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1468916992]
 environment = ExtResource("9_85lyy")

@@ -43,9 +43,11 @@ func _on_loot_pressed() -> void:
 	pass
 
 func open() -> void:
+	print("Loot Window opened.")
 	show()
 
 func close() -> void:
+	print("Loot Window closed.")
 	hide()
 
 func _on_leave_button_pressed() -> void:

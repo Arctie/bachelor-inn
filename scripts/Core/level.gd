@@ -65,6 +65,7 @@ var aoe_preview_map: GridMap
 @onready var divine_label: Label = $UI_Elements/TurnTransition/CanvasLayer/VBoxContainer/ColorRect3/divineLabel
 #@onready var item_loot_popup: ItemLootPopup = %ItemLootPopup
 @onready var loot_pop_up_item: ItemLootPopup = %LootPopUpItem
+@onready var chest_loot_window: ChestLootWindow = %ChestLootWindow
 
 var _level_complete: bool = false
 var objectives_met: bool = false
@@ -1734,6 +1735,9 @@ func _on_chest_opened(pos: Vector3i) -> void:
 	if c.is_opened or c.is_looted:
 		return
 	c.is_opened = true
+	chest_loot_window.show_entries(c.entries)
+	state_machine.transition_to(StateUIPopup.new(chest_loot_window,
+			func(_result: String) -> void: _on_chest_loot_closed(c)))
 	
 	#if not c.rolled:
 		#if c.randomize_loot:
