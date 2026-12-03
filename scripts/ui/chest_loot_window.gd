@@ -40,7 +40,7 @@ func _make_loot_row(e: LootEntry) -> Button:
 	var row: Button = loot_row_template.duplicate() as Button
 	row.visible = true
 	var box: Node = row.get_node("MarginContainer/VBoxContainer")
-	box.get_node("HboxContainer/Icon").texture = _get_loot_icon(e)
+	box.get_node("HBoxContainer/Icon").texture = _get_loot_icon(e)
 	var quantity: String = (" x%d" % e.amount) if e.amount > 1 else ""
 	box.get_node("HBoxContainer/NameLabel").text = _get_display_name(e) + quantity
 	box.get_node("DescriptionLabel").text = _description_for(e)

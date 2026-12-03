@@ -138,6 +138,7 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="ChestLootWindow" parent="UI_Elements" unique_id=422561759 instance=ExtResource("17_yuxmn")]
+unique_name_in_owner = true
 
 [node name="Lights" type="Node3D" parent="." unique_id=38605441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.183081, 6.232548, 0.9140688)

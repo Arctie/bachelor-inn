@@ -41,13 +41,18 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="LootRowTemplate" type="Button" parent="HBoxContainer/LootPanel/VBoxContainer/EntryList" unique_id=504881336]
+[node name="LeaveButton" type="Button" parent="HBoxContainer/LootPanel/VBoxContainer/EntryList" unique_id=783538824]
+unique_name_in_owner = true
+layout_mode = 2
+text = "LEAVE BUTTON"
+
+[node name="LootRowTemplate" type="Button" parent="HBoxContainer/LootPanel" unique_id=504881336]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 90)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/LootPanel/VBoxContainer/EntryList/LootRowTemplate" unique_id=602857099]
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/LootPanel/LootRowTemplate" unique_id=602857099]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,22 +61,22 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/LootPanel/VBoxContainer/EntryList/LootRowTemplate/MarginContainer" unique_id=521299485]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/LootPanel/LootRowTemplate/MarginContainer" unique_id=521299485]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/LootPanel/VBoxContainer/EntryList/LootRowTemplate/MarginContainer/VBoxContainer" unique_id=1670809729]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/LootPanel/LootRowTemplate/MarginContainer/VBoxContainer" unique_id=1670809729]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="HBoxContainer/LootPanel/VBoxContainer/EntryList/LootRowTemplate/MarginContainer/VBoxContainer/HBoxContainer" unique_id=823283000]
+[node name="Icon" type="TextureRect" parent="HBoxContainer/LootPanel/LootRowTemplate/MarginContainer/VBoxContainer/HBoxContainer" unique_id=823283000]
 custom_minimum_size = Vector2(45, 45)
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="NameLabel" type="Label" parent="HBoxContainer/LootPanel/VBoxContainer/EntryList/LootRowTemplate/MarginContainer/VBoxContainer/HBoxContainer" unique_id=976344349]
+[node name="NameLabel" type="Label" parent="HBoxContainer/LootPanel/LootRowTemplate/MarginContainer/VBoxContainer/HBoxContainer" unique_id=976344349]
 custom_minimum_size = Vector2(255, 45)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -82,15 +87,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="DescriptionLabel" type="Label" parent="HBoxContainer/LootPanel/VBoxContainer/EntryList/LootRowTemplate/MarginContainer/VBoxContainer" unique_id=1985847289]
+[node name="DescriptionLabel" type="Label" parent="HBoxContainer/LootPanel/LootRowTemplate/MarginContainer/VBoxContainer" unique_id=1985847289]
 custom_minimum_size = Vector2(300, 45)
 layout_mode = 2
 autowrap_mode = 3
-
-[node name="LeaveButton" type="Button" parent="HBoxContainer/LootPanel/VBoxContainer/EntryList" unique_id=783538824]
-unique_name_in_owner = true
-layout_mode = 2
-text = "LEAVE BUTTON"
 
 [node name="LootInfoPanel" type="PanelContainer" parent="HBoxContainer" unique_id=1974199773]
 unique_name_in_owner = true
