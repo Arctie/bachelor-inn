@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cn5pdk1s745tx"]
 
 [ext_resource type="Script" uid="uid://bqp08mk6m0kr7" path="res://scripts/ui/chest_loot_window.gd" id="1_oyrft"]
+[ext_resource type="PackedScene" uid="uid://bqxnj06jaw6ps" path="res://scenes/userinterface/Level/ribbon.tscn" id="2_yu885"]
 
 [node name="ChestLootWindow" type="Control" unique_id=422561759]
 layout_mode = 3
@@ -161,5 +162,31 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "CHARACTER NAME"
 horizontal_alignment = 1
+
+[node name="HBoxPortraitAndStats" type="HBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow" unique_id=1674106521]
+layout_mode = 2
+
+[node name="Portrait" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats" unique_id=1566988505]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+
+[node name="VBoxStats" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats" unique_id=1892225070]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats" unique_id=669364465]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "#STAT"
+
+[node name="HBoxWeaponAndRibbon" type="HBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow" unique_id=704966304]
+layout_mode = 2
+
+[node name="WeaponIcon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxWeaponAndRibbon" unique_id=1722860204]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+
+[node name="Ribbon" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxWeaponAndRibbon" unique_id=1605267152 instance=ExtResource("2_yu885")]
+layout_mode = 2
 
 [connection signal="pressed" from="HBoxContainer/LootPanel/VBoxContainer/EntryList/LeaveButton" to="." method="_on_leave_button_pressed"]
