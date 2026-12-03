@@ -2,14 +2,15 @@ extends PopupBase
 class_name ChestLootWindow
 
 signal entry_selected(entry: LootEntry)
+signal name_selected(c: Character)
 
 @onready var entry_list: VBoxContainer = %EntryList
-#@onready var loot_row: Button = %LootRowTemplate
 @onready var leave_button: Button = %LeaveButton
 @onready var name_panel: PanelContainer = %NamePanel
 @onready var unit_list: VBoxContainer = %UnitList
 @onready var name_button: Button = %NameButton
 @onready var character_panel: PanelContainer = %CharacterPanel
+@onready var name_label: Label = %NameLabel
 @onready var loot_row_template: Button = %LootRowTemplate
 @onready var name_button_template: Button = %NameButtonTemplate
 
@@ -26,6 +27,7 @@ func _ready() -> void:
 	name_panel.hide()
 	character_panel.hide()
 
+#region Loot List
 func fill_loot_list(entries: Array[LootEntry]) -> void:
 	_entries = entries
 	_rebuild_loot_list()
@@ -75,9 +77,6 @@ func _description_for(e: LootEntry) -> String:
 	var s: Skill = SkillRegistry.get_skill(e.id)
 	return s.tooltip if s != null else ""
 
-func _fill_loot_row() -> void:
-	pass
-
 func _resolve_loot(e: LootEntry) -> void:
 	var row: Button = _rows.get(e, null)
 	if row != null:
@@ -88,6 +87,13 @@ func _on_loot_pressed(entry: LootEntry) -> void:
 	print("Selected loot entry: ", entry.id)
 	entry_selected.emit(entry)
 	_open_name_list()
+#region end
+
+#region Name List
+func _on_name_pressed(c: Character) -> void:
+	print("Pressed ", c.data.unit_name)
+	name_selected.emit(name)
+	_open_character_panel()
 
 func _open_name_list() -> void:
 	for child: Node in unit_list.get_children():
@@ -100,32 +106,51 @@ func _open_name_list() -> void:
 		b.pressed.connect(_on_name_chosen.bind(c))
 		unit_list.add_child(b)
 	name_panel.show()
-	
+	await get_tree().process_frame
+	if unit_list.get_child_count() > 0:
+		(unit_list.get_child(0) as Button).grab_focus()
+
+func _open_character_panel() -> void:
+	print("Called Open Character Panel")
+	character_panel.show()
+
 func _on_name_focused(c: Character) -> void:
+	character_panel.show()
+	name_label.text = c.data.unit_name
 	print("Focused: ", c.data.unit_name)
 
 func _on_name_chosen(c: Character) -> void:
-	print("Started to give ", _selected_loot.id, " to ", c.data.unit_name)
+	#print("Started to give ", _selected_loot.id, " to ", c.data.unit_name)
+	#character_panel.show()
 	print("Opening Character Panel")
+#region end
 
 func open() -> void:
 	print("Loot Window opened.")
 	show()
 	await get_tree().process_frame
-	_set_focus()
+	_set_focus_loot()
 
 func close() -> void:
 	print("Loot Window closed.")
 	get_viewport().gui_release_focus()
 	hide()
 
-func _set_focus() -> void:
+func _set_focus_loot() -> void:
 	for child: Node in entry_list.get_children():
 		var b: Button = child as Button
 		if b != null and not b.disabled and not b.is_queued_for_deletion():
 			b.grab_focus()
 			return
 	leave_button.grab_focus()
+
+func _set_focus_name() -> void:
+	for child: Node in unit_list.get_children():
+		var b: Button = child as Button
+		if b != null and not b.disabled and not b.is_queued_for_deletion():
+			b.grab_focus()
+			return
+	#leave_button.grab_focus()
 
 func clear_focus() -> void:
 	pass
