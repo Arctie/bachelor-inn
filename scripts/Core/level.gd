@@ -23,6 +23,7 @@ signal character_died(character: Character)
 
 @onready var combat_vfx : CombatVFXController = $CombatVFXController
 @export var level_name: String
+@export var chapter_level: int = 1
 @export var level_music: MusicTrack.TRACK_TYPE = MusicTrack.TRACK_TYPE.LEVEL_DEFAULT
 @export var Do_Draw_Line: bool = true
 #@export var level_music: AudioStream
@@ -498,6 +499,9 @@ func get_melee_neighbour_tiles(origin: Vector3i) -> Array[Vector3i]:
 				if absi(t.y - origin.y) <= 1:
 					out.append(t)
 	return out
+
+func get_loot_chapter() -> int:
+	return chapter_level
 
 func _show_attack_tiles(pos: Vector3i) -> void:
 	is_choosing_skill_attack_origin = true
@@ -1734,8 +1738,10 @@ func _on_chest_opened(pos: Vector3i) -> void:
 		return
 	if c.is_opened or c.is_looted:
 		return
+	if not c.prepare_chest_loot(get_loot_chapter()):
+		return
 	c.is_opened = true
-	chest_loot_window.show_entries(c.entries)
+	chest_loot_window.fill_loot_list(c.entries)
 	state_machine.transition_to(StateUIPopup.new(chest_loot_window,
 			func(_result: String) -> void: _on_chest_loot_closed(c)))
 	

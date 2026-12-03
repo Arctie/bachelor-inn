@@ -1,12 +1,15 @@
 extends PopupBase
 class_name ChestLootWindow
 
+signal entry_selected(entry: LootEntry)
+
 @onready var entry_list: VBoxContainer = %EntryList
 @onready var loot_row: Button = %LootRowTemplate
 @onready var leave_button: Button = %LeaveButton
 @onready var name_panel: PanelContainer = %NamePanel
 @onready var name_button: Button = %NameButton
 @onready var character_panel: PanelContainer = %CharacterPanel
+@onready var loot_row_template: Button = %LootRowTemplate
 # Icon, Stats (which updates), Weapon Slot, Ability Bar
 # Compare Window when weapon
 
@@ -20,27 +23,65 @@ func _ready() -> void:
 
 func fill_loot_list(entries: Array[LootEntry]) -> void:
 	_entries = entries
-	_rebuild_list()
+	_rebuild_loot_list()
 
-func _rebuild_list() -> void:
-	pass
+func _rebuild_loot_list() -> void:
+	for child: Node in entry_list.get_children():
+		child.queue_free()
+	_rows.clear()
+	for e: LootEntry in _entries:
+		if e.resolved:
+			continue
+		var row: Button = _make_loot_row(e)
+		entry_list.add_child(row)
+		_rows[e] = row
+
+func _make_loot_row(e: LootEntry) -> Button:
+	var row: Button = loot_row_template.duplicate() as Button
+	row.visible = true
+	var box: Node = row.get_node("MarginContainer/VBoxContainer")
+	box.get_node("HboxContainer/Icon").texture = _get_loot_icon(e)
+	var quantity: String = (" x%d" % e.amount) if e.amount > 1 else ""
+	box.get_node("HBoxContainer/NameLabel").text = _get_display_name(e) + quantity
+	box.get_node("DescriptionLabel").text = _description_for(e)
+	row.pressed.connect(_on_loot_pressed.bind(e))
+	return row
+
+func _get_loot_icon(e: LootEntry) -> Texture2D:
+	if e.type == LootEntry.Type.WEAPON:
+		var w: Weapon = WeaponRegistry.get_weapon(e.id)
+		return w.weapon_icon if w != null else null
+	var s: Skill = SkillRegistry.get_skill(e.id)
+	return s.icon if s != null else null
+
+func _get_display_name(e: LootEntry) -> String:
+	if e.type == LootEntry.Type.WEAPON:
+		var w: Weapon = WeaponRegistry.get_weapon(e.id)
+		return w.weapon_name if w != null else e.id
+	var s: Skill = SkillRegistry.get_skill(e.id)
+	return s.skill_name if s != null else e.id
+
+func _description_for(e: LootEntry) -> String:
+	if e.type == LootEntry.Type.WEAPON:
+		var w: Weapon = WeaponRegistry.get_weapon(e.id)
+		if w == null:
+			return ""
+		return "DMG %+d  RNG %d-%d  CRIT %d" % [w.damage_modifier, w.min_range, w.max_range, w.weapon_critical]
+	var s: Skill = SkillRegistry.get_skill(e.id)
+	return s.tooltip if s != null else ""
 
 func _fill_loot_row() -> void:
-	# Builds / duplicates loot row
-	pass
-
-func _display_name(e: LootEntry) -> String:
-	return ""
-
-func _get_icon(e: LootEntry) -> void: #Texture2D:
 	pass
 
 func _resolve_loot(e: LootEntry) -> void:
-	# remove loot from list when fetched
-	pass
+	var row: Button = _rows.get(e, null)
+	if row != null:
+		row.disabled = true
+		row.modulate = Color(0.5, 0.5, 0.5)
 
-func _on_loot_pressed() -> void:
-	pass
+func _on_loot_pressed(entry: LootEntry) -> void:
+	print("Selected loot entry: ", entry.id)
+	entry_selected.emit(entry)
 
 func open() -> void:
 	print("Loot Window opened.")

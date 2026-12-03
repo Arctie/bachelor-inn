@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://su0syavhc4hn" path="res://scenes/userinterface/Level/LootPopUpItem.tscn" id="13_7o8w5"]
 [ext_resource type="PackedScene" uid="uid://dfpe4abv63jnd" path="res://scenes/userinterface/Level/SkillPopUp.tscn" id="14_khnmn"]
 [ext_resource type="PackedScene" uid="uid://bge25dwwd4pbs" path="res://scenes/userinterface/Level/LootPopUpWeapon.tscn" id="15_khnmn"]
+[ext_resource type="PackedScene" uid="uid://cn5pdk1s745tx" path="res://scenes/userinterface/Level/chest_loot_window.tscn" id="17_yuxmn"]
 [ext_resource type="PackedScene" uid="uid://cxrc33gqig64w" path="res://scripts/Other/CombatVFXController.tscn" id="22_dypiu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yuxmn"]
@@ -135,6 +136,8 @@ unique_name_in_owner = true
 
 [node name="LootPopUpWeapon" parent="UI_Elements" unique_id=294007816 instance=ExtResource("15_khnmn")]
 unique_name_in_owner = true
+
+[node name="ChestLootWindow" parent="UI_Elements" unique_id=422561759 instance=ExtResource("17_yuxmn")]
 
 [node name="Lights" type="Node3D" parent="." unique_id=38605441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.183081, 6.232548, 0.9140688)
