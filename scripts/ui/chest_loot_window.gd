@@ -4,20 +4,22 @@ class_name ChestLootWindow
 signal entry_selected(entry: LootEntry)
 signal name_selected(c: Character)
 
+#Loot List
 @onready var entry_list: VBoxContainer = %EntryList
 @onready var loot_row_template: Button = %LootRowTemplate
 @onready var leave_button: Button = %LeaveButton
-
+#Name list
 @onready var name_panel: PanelContainer = %NamePanel
 @onready var unit_list: VBoxContainer = %UnitList
 @onready var name_button: Button = %NameButton
-
+#Character panel
 @onready var character_panel: PanelContainer = %CharacterPanel
 @onready var name_label: Label = %NameLabel
 @onready var name_button_template: Button = %NameButtonTemplate
 @onready var portrait: TextureRect = %Portrait
 @onready var stats_label: Label = %StatsLabel
 @onready var stats_label_2: Label = %StatsLabel2
+@onready var weapon: TextureRect = %WeaponIcon
 
 var _selected_loot: LootEntry = null
 
@@ -133,7 +135,7 @@ func _on_name_chosen(c: Character) -> void:
 func _show_character_panel(c: Character) -> void:
 	_clear_panel()
 	_fill_action_bar(c)
-	_show_wep_icon(c)
+	_set_wep_icon(c)
 	_update_char_panel(c)
 	character_panel.show()
 
@@ -159,7 +161,13 @@ func _fill_action_bar(c: Character) -> void:
 	#_skills: Array[Skill] = c.state.skills
 	pass
 
-func _show_wep_icon(c: Character) -> void:
+func _set_wep_icon(c: Character) -> void:
+	if c.state.weapon != null:
+		weapon.texture = c.state.weapon.weapon_icon
+	else:
+		weapon.texture = null
+
+func _highlight_matching_type() -> void:
 	pass
 
 func _clear_panel() -> void:

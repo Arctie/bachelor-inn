@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cn5pdk1s745tx"]
 
 [ext_resource type="Script" uid="uid://bqp08mk6m0kr7" path="res://scripts/ui/chest_loot_window.gd" id="1_oyrft"]
-[ext_resource type="PackedScene" uid="uid://bqxnj06jaw6ps" path="res://scenes/userinterface/Level/ribbon.tscn" id="2_yu885"]
 
 [node name="ChestLootWindow" type="Control" unique_id=422561759]
 layout_mode = 3
@@ -206,10 +205,8 @@ text = "STATS2"
 layout_mode = 2
 
 [node name="WeaponIcon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxWeaponAndRibbon" unique_id=1722860204]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 180)
-layout_mode = 2
-
-[node name="Ribbon" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxWeaponAndRibbon" unique_id=1605267152 instance=ExtResource("2_yu885")]
 layout_mode = 2
 
 [connection signal="pressed" from="HBoxContainer/LootPanel/VBoxContainer/EntryList/LeaveButton" to="." method="_on_leave_button_pressed"]
