@@ -11,7 +11,6 @@ signal name_selected(c: Character)
 #Name list
 @onready var name_panel: PanelContainer = %NamePanel
 @onready var unit_list: VBoxContainer = %UnitList
-@onready var name_button: Button = %NameButton
 #Character panel
 @onready var character_panel: PanelContainer = %CharacterPanel
 @onready var name_label: Label = %NameLabel
@@ -114,6 +113,7 @@ func _on_name_pressed(c: Character) -> void:
 
 func _open_name_list() -> void:
 	for child: Node in unit_list.get_children():
+		unit_list.remove_child(child)
 		child.queue_free()
 	for c: Character in Main.get_party():
 		var b: Button = name_button_template.duplicate() as Button
@@ -121,6 +121,7 @@ func _open_name_list() -> void:
 		b.focus_mode = Control.FOCUS_ALL
 		b.focus_entered.connect(_on_name_focused.bind(c))
 		b.pressed.connect(_on_name_chosen.bind(c))
+		b.visible = true
 		unit_list.add_child(b)
 	name_panel.show()
 	await get_tree().process_frame
@@ -138,7 +139,7 @@ func _on_name_focused(c: Character) -> void:
 func _on_name_chosen(c: Character) -> void:
 	#print("Started to give ", _selected_loot.id, " to ", c.data.unit_name)
 	#character_panel.show()
-	print("Opening Character Panel")
+	print("Chosen: ", c.data.unit_name)
 #endregion
 
 #region Char Panel

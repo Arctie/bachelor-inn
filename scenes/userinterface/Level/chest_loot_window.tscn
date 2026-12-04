@@ -143,15 +143,9 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "CHARACTERS:"
 
-[node name="NameButton" type="Button" parent="HBoxContainer/NamePanel/MarginContainer/UnitList" unique_id=950685181]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "UNIT NAME"
-
 [node name="NameButtonTemplate" type="Button" parent="HBoxContainer/NamePanel" unique_id=1040063316]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(300, 90)
 layout_mode = 2
 size_flags_vertical = 0
