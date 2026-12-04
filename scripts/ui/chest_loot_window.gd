@@ -5,14 +5,24 @@ signal entry_selected(entry: LootEntry)
 signal name_selected(c: Character)
 
 @onready var entry_list: VBoxContainer = %EntryList
+@onready var loot_row_template: Button = %LootRowTemplate
 @onready var leave_button: Button = %LeaveButton
+
 @onready var name_panel: PanelContainer = %NamePanel
 @onready var unit_list: VBoxContainer = %UnitList
 @onready var name_button: Button = %NameButton
+
 @onready var character_panel: PanelContainer = %CharacterPanel
 @onready var name_label: Label = %NameLabel
-@onready var loot_row_template: Button = %LootRowTemplate
 @onready var name_button_template: Button = %NameButtonTemplate
+@onready var portrait: TextureRect = %Portrait
+@onready var hp: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/HPLabel
+@onready var sanity: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/SanityLabel
+@onready var str: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/STRLabel
+@onready var speed: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/SPEEDLabel
+@onready var mind: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/MINDLabel
+@onready var focus: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/FOCLabel
+@onready var end: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/ENDLabel
 
 var _selected_loot: LootEntry = null
 
@@ -115,14 +125,40 @@ func _open_character_panel() -> void:
 	character_panel.show()
 
 func _on_name_focused(c: Character) -> void:
-	character_panel.show()
-	name_label.text = c.data.unit_name
 	print("Focused: ", c.data.unit_name)
+	_show_character_panel(c)
 
 func _on_name_chosen(c: Character) -> void:
 	#print("Started to give ", _selected_loot.id, " to ", c.data.unit_name)
 	#character_panel.show()
 	print("Opening Character Panel")
+#region end
+
+#region Char Panel
+func _show_character_panel(c: Character) -> void:
+	# fill char panel
+	_clear_panel()
+	portrait.texture = c.data.portrait
+	name_label.text = c.data.unit_name
+	hp.text = str(c.state.current_health) + " / " + str(c.state.max_health)
+	sanity.text = str(c.state.current_sanity) + " / " + str(c.state.max_sanity)
+	str.text = str(c.data.strength)
+	speed.text = str(c.data.speed)
+	mind.text = str(c.data.mind)
+	focus.text = str(c.data.focus)
+	end.text = str(c.data.endurance)
+	character_panel.show()
+
+func _clear_panel() -> void:
+	portrait.texture = null
+	name_label.text = ""
+	hp.text = ""
+	sanity.text = ""
+	str.text = ""
+	speed.text = ""
+	mind.text = ""
+	focus.text = ""
+	end.text = ""
 #region end
 
 func open() -> void:

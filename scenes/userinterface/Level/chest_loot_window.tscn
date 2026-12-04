@@ -27,6 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="LootPanel" type="PanelContainer" parent="HBoxContainer" unique_id=1935953935]
+custom_minimum_size = Vector2(300, 800)
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/LootPanel" unique_id=1643204219]
@@ -97,6 +98,7 @@ autowrap_mode = 3
 
 [node name="LootInfoPanel" type="PanelContainer" parent="HBoxContainer" unique_id=1974199773]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 800)
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/LootInfoPanel" unique_id=389467052]
@@ -115,6 +117,7 @@ DESCRIPTION"
 
 [node name="NamePanel" type="PanelContainer" parent="HBoxContainer" unique_id=724649636]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 800)
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/NamePanel" unique_id=423753183]
@@ -123,6 +126,11 @@ layout_mode = 2
 [node name="UnitList" type="VBoxContainer" parent="HBoxContainer/NamePanel/MarginContainer" unique_id=34258571]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/NamePanel/MarginContainer/UnitList" unique_id=951907182]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "CHARACTERS:"
 
 [node name="NameButton" type="Button" parent="HBoxContainer/NamePanel/MarginContainer/UnitList" unique_id=950685181]
 unique_name_in_owner = true
@@ -149,6 +157,7 @@ vertical_alignment = 1
 
 [node name="CharacterPanel" type="PanelContainer" parent="HBoxContainer" unique_id=582778748]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 800)
 layout_mode = 2
 
 [node name="StatWindow" type="VBoxContainer" parent="HBoxContainer/CharacterPanel" unique_id=109339919]
@@ -165,8 +174,11 @@ horizontal_alignment = 1
 
 [node name="HBoxPortraitAndStats" type="HBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow" unique_id=1674106521]
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
 
 [node name="Portrait" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats" unique_id=1566988505]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
 
@@ -174,10 +186,40 @@ layout_mode = 2
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats" unique_id=669364465]
+[node name="HPLabel" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats" unique_id=669364465]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "#STAT"
+text = "HP"
+
+[node name="SanityLabel" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats" unique_id=11136730]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "SANITY"
+
+[node name="STRLabel" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats" unique_id=1843185631]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "STR"
+
+[node name="SPEEDLabel" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats" unique_id=48811147]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "SPEED"
+
+[node name="MINDLabel" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats" unique_id=1620907713]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "MIND"
+
+[node name="FOCLabel" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats" unique_id=400009277]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "MIND"
+
+[node name="ENDLabel" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats" unique_id=1171854092]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "ENDURANCE"
 
 [node name="HBoxWeaponAndRibbon" type="HBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow" unique_id=704966304]
 layout_mode = 2
