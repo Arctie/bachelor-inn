@@ -173,8 +173,6 @@ horizontal_alignment = 1
 
 [node name="HBoxPortraitAndStats" type="HBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow" unique_id=1674106521]
 layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
 
 [node name="Portrait" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats" unique_id=1566988505]
 unique_name_in_owner = true
@@ -185,6 +183,7 @@ stretch_mode = 5
 [node name="VBoxPrimaryStats" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats" unique_id=1892225070]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="StatsLabel" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxPrimaryStats" unique_id=430420327]
 unique_name_in_owner = true
@@ -194,6 +193,7 @@ text = "STATS1"
 
 [node name="VBoxSecondaryStats" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats" unique_id=601415599]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="StatsLabel2" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxSecondaryStats" unique_id=1184018427]
 unique_name_in_owner = true
@@ -208,5 +208,149 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
+
+[node name="WeaponStatsLabel" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxWeaponAndRibbon" unique_id=1685062201]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 32
+text = "WEAPON STATS"
+
+[node name="AbilityBar" type="HBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow" unique_id=2113951117]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Slot1" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=776060044]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot1" unique_id=1696843403]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot1/VBoxContainer" unique_id=1223076649]
+layout_mode = 2
+size_flags_vertical = 3
+stretch_mode = 5
+
+[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot1/VBoxContainer" unique_id=310728271]
+visible = false
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "x 1"
+horizontal_alignment = 1
+
+[node name="Slot2" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=151102004]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2" unique_id=2087875172]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=344049291]
+layout_mode = 2
+size_flags_vertical = 3
+stretch_mode = 5
+
+[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=2082735276]
+visible = false
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "x 1"
+horizontal_alignment = 1
+
+[node name="Slot3" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=37863201]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3" unique_id=1469881786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=925634490]
+layout_mode = 2
+size_flags_vertical = 3
+stretch_mode = 5
+
+[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=1975356727]
+visible = false
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "x 1"
+horizontal_alignment = 1
+
+[node name="Slot4" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=1208834240]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4" unique_id=865941889]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=2000217838]
+layout_mode = 2
+size_flags_vertical = 3
+stretch_mode = 5
+
+[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=1880652351]
+visible = false
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "x 1"
+horizontal_alignment = 1
+
+[node name="Slot5" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=1922955788]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5" unique_id=1073537960]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=913056151]
+layout_mode = 2
+size_flags_vertical = 3
+stretch_mode = 5
+
+[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=1217501657]
+visible = false
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "x 1"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="HBoxContainer/LootPanel/VBoxContainer/EntryList/LeaveButton" to="." method="_on_leave_button_pressed"]

@@ -20,9 +20,11 @@ signal name_selected(c: Character)
 @onready var stats_label: Label = %StatsLabel
 @onready var stats_label_2: Label = %StatsLabel2
 @onready var weapon: TextureRect = %WeaponIcon
+@onready var weapon_stats_label: Label = %WeaponStatsLabel
+@onready var ability_bar: HBoxContainer = %AbilityBar
 
 var _selected_loot: LootEntry = null
-
+const MAX_SLOTS: int = 5
 # Icon, Stats (which updates), Weapon Slot, Ability Bar
 # Compare Window when weapon
 
@@ -135,7 +137,7 @@ func _on_name_chosen(c: Character) -> void:
 func _show_character_panel(c: Character) -> void:
 	_clear_panel()
 	_fill_action_bar(c)
-	_set_wep_icon(c)
+	_set_wep_slot(c)
 	_update_char_panel(c)
 	character_panel.show()
 
@@ -158,10 +160,30 @@ func _update_char_panel(c: Character) -> void:
 	]
 
 func _fill_action_bar(c: Character) -> void:
-	#_skills: Array[Skill] = c.state.skills
-	pass
+	var slots: Array[Node] = ability_bar.get_children()
+	print("AbilityBar children: ", slots.size(), " | unit: ", c.data.unit_name, " skills: ", c.state.skills.size())
+	for i in mini(MAX_SLOTS, slots.size()):
+		var slot: Control = slots[i] as Control
+		var icon: TextureRect = slot.find_child("Icon", true, false)
+		var quantity: Label = slot.find_child("Quantity", true, false)
+		print("  slot ", i, ": ", slot.name, " icon=", icon, " qty=", quantity)
+		if icon == null:
+			push_error("Slot %d missing Icon or Quantity child: %s" % [i, slot.name])
+			continue
+		if i < c.state.skills.size() and c.state.skills[i] != null:
+			var s: Skill = c.state.skills[i]
+			icon.texture = s.icon
+			slot.tooltip_text = "%s\n%s" % [s.skill_name, s.tooltip]
+			if quantity != null:
+				quantity.visible = s.has_quantity
+				quantity.text = "x%d" % int(c.state.item_quantities.get(s.skill_id, 0))
+		else:
+			icon.texture = null
+			slot.tooltip_text = ""
+			if quantity != null:
+				quantity.visible = false
 
-func _set_wep_icon(c: Character) -> void:
+func _set_wep_slot(c: Character) -> void:
 	if c.state.weapon != null:
 		weapon.texture = c.state.weapon.weapon_icon
 	else:
