@@ -25,8 +25,7 @@ signal name_selected(c: Character)
 
 var _selected_loot: LootEntry = null
 const MAX_SLOTS: int = 5
-# Icon, Stats (which updates), Weapon Slot, Ability Bar
-# Compare Window when weapon
+# TODO: Compare Window to confirm give loot to unit
 
 var _entries: Array[LootEntry] = []
 var _rows: Dictionary = {}
@@ -35,6 +34,9 @@ func _ready() -> void:
 	hide()
 	name_panel.hide()
 	character_panel.hide()
+
+func _give_loot(entry: LootEntry, unit: Character) -> void:
+	pass
 
 #region Loot List
 func fill_loot_list(entries: Array[LootEntry]) -> void:
@@ -45,12 +47,17 @@ func _rebuild_loot_list() -> void:
 	for child: Node in entry_list.get_children():
 		child.queue_free()
 	_rows.clear()
+	var first: LootEntry = null
 	for e: LootEntry in _entries:
 		if e.resolved:
 			continue
 		var row: Button = _make_loot_row(e)
 		entry_list.add_child(row)
 		_rows[e] = row
+		if first == null:
+			first = e
+	if first != null:
+		_on_loot_pressed(first)
 
 func _make_loot_row(e: LootEntry) -> Button:
 	var row: Button = loot_row_template.duplicate() as Button
@@ -95,8 +102,9 @@ func _resolve_loot(e: LootEntry) -> void:
 func _on_loot_pressed(entry: LootEntry) -> void:
 	print("Selected loot entry: ", entry.id)
 	entry_selected.emit(entry)
+	_selected_loot = entry
 	_open_name_list()
-#region end
+#endregion
 
 #region Name List
 func _on_name_pressed(c: Character) -> void:
@@ -131,7 +139,7 @@ func _on_name_chosen(c: Character) -> void:
 	#print("Started to give ", _selected_loot.id, " to ", c.data.unit_name)
 	#character_panel.show()
 	print("Opening Character Panel")
-#region end
+#endregion
 
 #region Char Panel
 func _show_character_panel(c: Character) -> void:
@@ -194,7 +202,7 @@ func _highlight_matching_type() -> void:
 
 func _clear_panel() -> void:
 	portrait.texture = null
-#region end
+#endregion
 
 func open() -> void:
 	print("Loot Window opened.")

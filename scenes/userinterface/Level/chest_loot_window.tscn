@@ -29,6 +29,10 @@ grow_vertical = 2
 custom_minimum_size = Vector2(300, 800)
 layout_mode = 2
 
+[node name="LootPanelBackground" type="ColorRect" parent="HBoxContainer/LootPanel" unique_id=1907652061]
+layout_mode = 2
+color = Color(0.13319641, 0.13319641, 0.13319638, 1)
+
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/LootPanel" unique_id=1643204219]
 layout_mode = 2
 
@@ -100,6 +104,10 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 800)
 layout_mode = 2
 
+[node name="LootInfoPanelBackground" type="ColorRect" parent="HBoxContainer/LootInfoPanel" unique_id=2112159631]
+layout_mode = 2
+color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/LootInfoPanel" unique_id=389467052]
 layout_mode = 2
 
@@ -119,6 +127,10 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 800)
 layout_mode = 2
 
+[node name="NamePanelBackground" type="ColorRect" parent="HBoxContainer/NamePanel" unique_id=355334986]
+layout_mode = 2
+color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/NamePanel" unique_id=423753183]
 layout_mode = 2
 
@@ -133,6 +145,7 @@ text = "CHARACTERS:"
 
 [node name="NameButton" type="Button" parent="HBoxContainer/NamePanel/MarginContainer/UnitList" unique_id=950685181]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "UNIT NAME"
@@ -150,14 +163,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 24
-text = "NAME"
+theme_override_font_sizes/font_size = 32
 vertical_alignment = 1
 
 [node name="CharacterPanel" type="PanelContainer" parent="HBoxContainer" unique_id=582778748]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(600, 800)
 layout_mode = 2
+
+[node name="CharacterPanelBackground" type="ColorRect" parent="HBoxContainer/CharacterPanel" unique_id=1350300798]
+layout_mode = 2
+color = Color(0.13333334, 0.13333334, 0.13333334, 1)
 
 [node name="StatWindow" type="VBoxContainer" parent="HBoxContainer/CharacterPanel" unique_id=109339919]
 unique_name_in_owner = true
