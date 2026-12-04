@@ -16,13 +16,8 @@ signal name_selected(c: Character)
 @onready var name_label: Label = %NameLabel
 @onready var name_button_template: Button = %NameButtonTemplate
 @onready var portrait: TextureRect = %Portrait
-@onready var hp: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/HPLabel
-@onready var sanity: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/SanityLabel
-@onready var str: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/STRLabel
-@onready var speed: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/SPEEDLabel
-@onready var mind: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/MINDLabel
-@onready var focus: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/FOCLabel
-@onready var end: Label = $HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats/VBoxStats/ENDLabel
+@onready var stats_label: Label = %StatsLabel
+@onready var stats_label_2: Label = %StatsLabel2
 
 var _selected_loot: LootEntry = null
 
@@ -136,29 +131,39 @@ func _on_name_chosen(c: Character) -> void:
 
 #region Char Panel
 func _show_character_panel(c: Character) -> void:
-	# fill char panel
 	_clear_panel()
-	portrait.texture = c.data.portrait
-	name_label.text = c.data.unit_name
-	hp.text = str(c.state.current_health) + " / " + str(c.state.max_health)
-	sanity.text = str(c.state.current_sanity) + " / " + str(c.state.max_sanity)
-	str.text = str(c.data.strength)
-	speed.text = str(c.data.speed)
-	mind.text = str(c.data.mind)
-	focus.text = str(c.data.focus)
-	end.text = str(c.data.endurance)
+	_fill_action_bar(c)
+	_show_wep_icon(c)
+	_update_char_panel(c)
 	character_panel.show()
+
+func _update_char_panel(c: Character) -> void:
+	portrait.texture = c.portrait if c.portrait != null else null
+	name_label.text = c.data.unit_name
+	stats_label.text = "HEALTH: %d / %d\nSANITY: %d / %d\nRESISTANCE: %d\nDEFENCE: %d\nSTABILITY: %d" % [
+	c.state.current_health, c.state.max_health,
+	c.state.current_sanity, c.state.max_sanity,
+	c.state.resistance,
+	c.state.defense,
+	c.state.stability,
+	]
+	stats_label_2.text = "STRENGTH: %d\nMIND: %d\nSPEED: %d\nENDURANCE: %d\nFOCUS: %d" % [
+		c.data.strength,
+		c.data.mind,
+		c.data.speed,
+		c.data.endurance,
+		c.data.focus,
+	]
+
+func _fill_action_bar(c: Character) -> void:
+	#_skills: Array[Skill] = c.state.skills
+	pass
+
+func _show_wep_icon(c: Character) -> void:
+	pass
 
 func _clear_panel() -> void:
 	portrait.texture = null
-	name_label.text = ""
-	hp.text = ""
-	sanity.text = ""
-	str.text = ""
-	speed.text = ""
-	mind.text = ""
-	focus.text = ""
-	end.text = ""
 #region end
 
 func open() -> void:
@@ -169,6 +174,7 @@ func open() -> void:
 
 func close() -> void:
 	print("Loot Window closed.")
+	_clear_panel()
 	get_viewport().gui_release_focus()
 	hide()
 
