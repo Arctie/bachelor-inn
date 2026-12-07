@@ -195,7 +195,6 @@ func _fill_action_bar(c: Character) -> void:
 func _set_wep_slot(c: Character) -> void:
 	if c.state.weapon != null:
 		weapon.texture = c.state.weapon.weapon_icon
-		#weapon_stats_label.text = "Weapon Stats Here"
 		weapon_stats_label.text = "%s\nDAMAGE: %d\nMIN RANGE: %d\nMAX RANGE: %d\nCRIT: %d\n" % [
 		c.state.weapon.weapon_name,
 		c.state.weapon.damage_modifier,
@@ -207,10 +206,32 @@ func _set_wep_slot(c: Character) -> void:
 		weapon.texture = null
 
 func _highlight_matching_type() -> void:
+	#if weapon, then weapon. If item, then item osv...
+	#disable non-matching type
+	pass
+
+func _on_item_given() -> void:
+	#if empty, then give - else, swap window.
+	pass
+
+func _on_ability_given() -> void:
+	#if empty, then give - else, swap window
+	pass
+
+func _on_weapon_given() -> void:
+	#if empty, then give (rarely happens) - else, swap window
 	pass
 
 func _clear_panel() -> void:
 	portrait.texture = null
+#endregion
+
+#region Swap Panel
+func _open_swap_panel() -> void:
+	pass
+
+func _fill_swap_panel() -> void:
+	pass
 #endregion
 
 func open() -> void:
