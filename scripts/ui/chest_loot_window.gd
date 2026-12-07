@@ -205,21 +205,43 @@ func _set_wep_slot(c: Character) -> void:
 	else:
 		weapon.texture = null
 
-func _highlight_matching_type() -> void:
-	#if weapon, then weapon. If item, then item osv...
-	#disable non-matching type
-	pass
+func _highlight_matching_type(t: LootEntry) -> void:
+	#This disables parts of the char panel based on the loot type selected
+	var _loot_type:= t.type
+	match _loot_type:
+		LootEntry.Type.WEAPON:
+			#inventory ignore input + grayed out
+			pass
+		LootEntry.Type.ITEM:
+			#weapon and skill ignore input + grayed out
+			pass
+		LootEntry.Type.SKILL:
+			#weapon and item ignore input + grayed out
+			pass
 
 func _on_item_given() -> void:
-	#if empty, then give - else, swap window.
+	#this runs when the player clicks the weapon slot button
+	#if empty, then give - else, open swap window.
+	#window reads "replace 'current' with 'new'? YES/NO
 	pass
 
 func _on_ability_given() -> void:
-	#if empty, then give - else, swap window
+	#this runs when the player clicks the weapon slot button
+	#if empty, then give - else, open swap window
+	#window reads "replace 'current' with 'new'? YES/NO
 	pass
 
-func _on_weapon_given() -> void:
+func _on_weapon_given(c: Character, currentw: Weapon, neww: Weapon) -> void:
+	#this runs when the player clicks the weapon slot button
 	#if empty, then give (rarely happens) - else, swap window
+	#window reads "replace 'current' with 'new'? YES/NO
+	if currentw == null:
+		Main.level.c.weapon = neww
+	else:
+		_open_swap_panel()
+
+func _run_confirmation_panel() -> void:
+	# Name got 'Loot'!
 	pass
 
 func _clear_panel() -> void:
