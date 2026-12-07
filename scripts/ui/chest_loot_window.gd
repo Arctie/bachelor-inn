@@ -195,6 +195,14 @@ func _fill_action_bar(c: Character) -> void:
 func _set_wep_slot(c: Character) -> void:
 	if c.state.weapon != null:
 		weapon.texture = c.state.weapon.weapon_icon
+		#weapon_stats_label.text = "Weapon Stats Here"
+		weapon_stats_label.text = "%s\nDAMAGE: %d\nMIN RANGE: %d\nMAX RANGE: %d\nCRIT: %d\n" % [
+		c.state.weapon.weapon_name,
+		c.state.weapon.damage_modifier,
+		c.state.weapon.min_range,
+		c.state.weapon.max_range,
+		c.state.weapon.weapon_critical,
+	]
 	else:
 		weapon.texture = null
 
