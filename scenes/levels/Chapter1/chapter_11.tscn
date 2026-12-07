@@ -177,7 +177,7 @@ omni_range = 12.475
 [node name="DirectionalLight3D" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="5" unique_id=1646267771]
 transform = Transform3D(0.7903212, 0.009034842, -0.6126263, 0.35330266, 0.81019, 0.46772796, 0.50056964, -0.58609784, 0.6371182, 8.183081, 16.736057, -0.9140688)
 light_color = Color(1, 0.90588236, 0.8509804, 1)
-light_energy = 0.625
+light_energy = 0.525
 shadow_bias = 0.0
 shadow_normal_bias = 0.0
 shadow_transmittance_bias = -1.145
@@ -285,3 +285,15 @@ teleporter_grid_position = Vector3i(119, 2, -17)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139, 3, -29)
 linked_teleporter = NodePath("../Teleporter")
 teleporter_grid_position = Vector3i(142, 3, -29)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." index="17" unique_id=559605362]
+transform = Transform3D(0.6595295, 0, 0.75167865, 0, 1, 0, -0.75167865, 0, 0.6595295, 79.2644, 6.067169, 25.247187)
+light_color = Color(0.3591232, 0.20105892, 0.017756589, 1)
+light_energy = 0.55
+sky_mode = 1
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="DirectionalLight3D" index="0" unique_id=1549960781]
+transform = Transform3D(0.6595295, 0, 0.75167865, 0, 1, 0, -0.75167865, 0, 0.6595295, 43.81864, 9.042063, -17.966522)
+light_color = Color(0.3591232, 0.20105892, 0.017756589, 1)
+light_energy = 0.3
+sky_mode = 1
