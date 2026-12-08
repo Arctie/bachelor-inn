@@ -31,6 +31,7 @@
 [ext_resource type="Resource" uid="uid://dn2eahj1aq85s" path="res://Data/Weapons/bow_basic.tres" id="24_eee2i"]
 [ext_resource type="Resource" uid="uid://c0bmswrhc4agu" path="res://Data/Loot/ch_1_loot_table.tres" id="27_wlkka"]
 [ext_resource type="Script" uid="uid://byv46sl2j8qog" path="res://scripts/Other/loot_drop.gd" id="28_ou7x1"]
+[ext_resource type="Texture2D" uid="uid://c71u0xag6oy8m" path="res://art/textures/GoboLightShaftPixelated.png" id="32_tb544"]
 
 [sub_resource type="Resource" id="Resource_ghff0"]
 script = ExtResource("7_vndso")
@@ -140,44 +141,54 @@ metadata/_editor_floor_ = Vector3(0, 2, 0)
 intro = Array[Texture2D]([ExtResource("2_d2wio"), ExtResource("3_gogcr"), ExtResource("4_eee2i"), ExtResource("5_wlkka"), ExtResource("6_ou7x1"), ExtResource("7_tb544"), ExtResource("8_wbk7d"), ExtResource("9_sydwe"), ExtResource("10_hh35j"), ExtResource("11_q4uma"), ExtResource("12_a8tf1")])
 hold_time = 2.0
 
-[node name="Lamp" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="0" unique_id=286206317]
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="0" unique_id=1549960781]
+transform = Transform3D(-0.13004164, 0, 0.99150854, 0, 1, 0, -0.99150854, 0, -0.13004164, 102.84212, 8.876684, -20.453873)
+light_color = Color(0.3591232, 0.20105892, 0.017756589, 1)
+light_energy = 0.3
+sky_mode = 1
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="1" unique_id=559605362]
+transform = Transform3D(0.6595295, 0, 0.75167865, 0, 1, 0, -0.75167865, 0, 0.6595295, 87.44748, -0.16537905, 24.333118)
+light_color = Color(0.3591232, 0.20105892, 0.017756589, 1)
+light_energy = 0.55
+sky_mode = 1
+
+[node name="Lamp" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="2" unique_id=286206317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.76839, 1.2767959, 14.262)
-visible = true
 light_color = Color(0.84313726, 0.627451, 0.38431373, 1)
 light_energy = 4.481
 omni_range = 16.97
 omni_attenuation = 0.809
 
-[node name="Lamp4" type="OmniLight3D" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="1" unique_id=1442769619]
+[node name="Lamp4" type="OmniLight3D" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="3" unique_id=1442769619]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 11, -36)
-light_energy = 15.602
+light_energy = 2.312
 shadow_enabled = true
 omni_range = 27.256
 
-[node name="Lamp5" type="OmniLight3D" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="2" unique_id=1325239557]
+[node name="Lamp5" type="OmniLight3D" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="4" unique_id=1325239557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162, 11, -40)
 light_energy = 15.602
 shadow_enabled = true
 omni_range = 27.256
 
-[node name="Lamp2" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="3" unique_id=1926863076]
+[node name="Lamp2" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="5" unique_id=1926863076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.473587, 1.4866719, 15.408803)
-visible = true
 light_color = Color(0.9607843, 0.58431375, 0.30588236, 1)
 light_energy = 2.512
 omni_range = 10.614
 omni_attenuation = 0.33
 
-[node name="Lamp3" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="4" unique_id=792911881]
+[node name="Lamp3" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="6" unique_id=792911881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.761314, 9.381786, -32.39495)
 visible = true
-light_energy = 50.0
+light_energy = 1.127
 omni_range = 12.475
 
-[node name="DirectionalLight3D" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="5" unique_id=1646267771]
+[node name="DirectionalLight3D" parent="Lights" parent_id_path=PackedInt32Array(38605441) index="7" unique_id=1646267771]
 transform = Transform3D(0.7903212, 0.009034842, -0.6126263, 0.35330266, 0.81019, 0.46772796, 0.50056964, -0.58609784, 0.6371182, 8.183081, 16.736057, -0.9140688)
 light_color = Color(1, 0.90588236, 0.8509804, 1)
-light_energy = 0.525
+light_energy = 0.4
 shadow_bias = 0.0
 shadow_normal_bias = 0.0
 shadow_transmittance_bias = -1.145
@@ -286,14 +297,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139, 3, -29)
 linked_teleporter = NodePath("../Teleporter")
 teleporter_grid_position = Vector3i(142, 3, -29)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." index="17" unique_id=559605362]
-transform = Transform3D(0.6595295, 0, 0.75167865, 0, 1, 0, -0.75167865, 0, 0.6595295, 79.2644, 6.067169, 25.247187)
-light_color = Color(0.3591232, 0.20105892, 0.017756589, 1)
-light_energy = 0.55
-sky_mode = 1
+[node name="SpotLight3D2" type="SpotLight3D" parent="." index="17" unique_id=530640453]
+transform = Transform3D(0.9408692, -0.32106403, -0.10808794, -0.08426762, -0.5308368, 0.8432741, -0.32812202, -0.7843024, -0.5265033, 39.440292, 29.02848, 0.4086342)
+light_color = Color(2.7083335, 2.3488255, 1.814699, 1)
+light_energy = 3.322
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 16.0
+light_projector = ExtResource("32_tb544")
+light_size = 1.0
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 10.0
+shadow_transmittance_bias = 11.476
+shadow_blur = 10.0
+spot_range = 40.353317
+spot_angle = 23.784628
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="DirectionalLight3D" index="0" unique_id=1549960781]
-transform = Transform3D(0.6595295, 0, 0.75167865, 0, 1, 0, -0.75167865, 0, 0.6595295, 43.81864, 9.042063, -17.966522)
-light_color = Color(0.3591232, 0.20105892, 0.017756589, 1)
-light_energy = 0.3
-sky_mode = 1
+[node name="SpotLight3D" type="SpotLight3D" parent="." index="18" unique_id=1404053011]
+transform = Transform3D(0.88069093, -0.28864285, 0.3755913, -0.46665257, -0.6648541, 0.58327043, 0.081356585, -0.6889516, -0.72022694, 39.188095, 21.417986, -24.088833)
+light_color = Color(2.7083335, 2.3488255, 1.814699, 1)
+light_energy = 3.322
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 16.0
+light_projector = ExtResource("32_tb544")
+light_size = 1.0
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 10.0
+shadow_transmittance_bias = 11.476
+shadow_blur = 10.0
+spot_range = 40.353317
+spot_angle = 15.399274
