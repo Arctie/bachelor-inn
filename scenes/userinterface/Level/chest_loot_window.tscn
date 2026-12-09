@@ -214,10 +214,18 @@ text = "STATS2"
 [node name="HBoxWeaponAndRibbon" type="HBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow" unique_id=704966304]
 layout_mode = 2
 
-[node name="WeaponIcon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxWeaponAndRibbon" unique_id=1722860204]
+[node name="WeaponButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxWeaponAndRibbon" unique_id=638736330]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
+
+[node name="WeaponIcon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxWeaponAndRibbon/WeaponButton" unique_id=1722860204]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 0
+offset_left = 12.0
+offset_right = 192.0
+offset_bottom = 180.0
 
 [node name="WeaponStatsLabel" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxWeaponAndRibbon" unique_id=1685062201]
 unique_name_in_owner = true
@@ -363,4 +371,107 @@ theme_override_font_sizes/font_size = 32
 text = "x 1"
 horizontal_alignment = 1
 
+[node name="SwapPanel" type="PanelContainer" parent="." unique_id=911419673]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="SwapPanel" unique_id=329286515]
+layout_mode = 2
+color = Color(0.12941177, 0.12941177, 0.12941177, 0.85490197)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SwapPanel" unique_id=1130305712]
+layout_mode = 2
+
+[node name="Replace?" type="Label" parent="SwapPanel/VBoxContainer" unique_id=1224113697]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "REPLACE?"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SwapPanel/VBoxContainer" unique_id=927218608]
+layout_mode = 2
+
+[node name="Current" type="VBoxContainer" parent="SwapPanel/VBoxContainer/HBoxContainer" unique_id=2133104453]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="IconA" type="TextureRect" parent="SwapPanel/VBoxContainer/HBoxContainer/Current" unique_id=2044302047]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/Current" unique_id=1226655908]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "CURRENT ITEM NAME"
+horizontal_alignment = 1
+
+[node name="CurrentStats" type="VBoxContainer" parent="SwapPanel/VBoxContainer/HBoxContainer/Current" unique_id=1031149311]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/Current/CurrentStats" unique_id=1520037180]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/Current/CurrentStats" unique_id=128880153]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/Current/CurrentStats" unique_id=1672876042]
+layout_mode = 2
+
+[node name="Label4" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/Current/CurrentStats" unique_id=1948627894]
+layout_mode = 2
+
+[node name="New" type="VBoxContainer" parent="SwapPanel/VBoxContainer/HBoxContainer" unique_id=1753449317]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="IconB" type="TextureRect" parent="SwapPanel/VBoxContainer/HBoxContainer/New" unique_id=662147793]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/New" unique_id=757066243]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "NEW ITEM NAME"
+horizontal_alignment = 1
+
+[node name="NewStats" type="VBoxContainer" parent="SwapPanel/VBoxContainer/HBoxContainer/New" unique_id=1829696831]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/New/NewStats" unique_id=1155570853]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/New/NewStats" unique_id=1206253347]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/New/NewStats" unique_id=250505016]
+layout_mode = 2
+
+[node name="Label4" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/New/NewStats" unique_id=486690989]
+layout_mode = 2
+
+[node name="Confirm" type="HBoxContainer" parent="SwapPanel/VBoxContainer" unique_id=495678084]
+layout_mode = 2
+
+[node name="YesButton" type="Button" parent="SwapPanel/VBoxContainer/Confirm" unique_id=768701963]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "CONFIRM"
+
+[node name="NoButton" type="Button" parent="SwapPanel/VBoxContainer/Confirm" unique_id=160445441]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "CANCEL
+"
+
 [connection signal="pressed" from="HBoxContainer/LootPanel/VBoxContainer/EntryList/LeaveButton" to="." method="_on_leave_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/CharacterPanel/StatWindow/HBoxWeaponAndRibbon/WeaponButton" to="." method="_on_weapon_button_pressed"]

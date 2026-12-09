@@ -31,6 +31,7 @@
 [ext_resource type="Resource" uid="uid://dn2eahj1aq85s" path="res://Data/Weapons/bow_basic.tres" id="24_eee2i"]
 [ext_resource type="Resource" uid="uid://c0bmswrhc4agu" path="res://Data/Loot/ch_1_loot_table.tres" id="27_wlkka"]
 [ext_resource type="Script" uid="uid://byv46sl2j8qog" path="res://scripts/Other/loot_drop.gd" id="28_ou7x1"]
+[ext_resource type="Script" uid="uid://dehnxgks3p7io" path="res://scripts/Other/loot_table.gd" id="29_wbk7d"]
 [ext_resource type="Texture2D" uid="uid://c71u0xag6oy8m" path="res://art/textures/GoboLightShaftPixelated.png" id="32_tb544"]
 
 [sub_resource type="Resource" id="Resource_ghff0"]
@@ -105,13 +106,15 @@ script = ExtResource("28_ou7x1")
 id = "throwing_knife_basic"
 metadata/_custom_type_script = "uid://byv46sl2j8qog"
 
-[sub_resource type="Resource" id="Resource_wbk7d"]
-script = ExtResource("28_ou7x1")
-metadata/_custom_type_script = "uid://byv46sl2j8qog"
-
 [sub_resource type="Resource" id="Resource_sydwe"]
 script = ExtResource("28_ou7x1")
+id = "sword_advanced"
 metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[sub_resource type="Resource" id="Resource_hh35j"]
+script = ExtResource("29_wbk7d")
+loot = Array[ExtResource("28_ou7x1")]([SubResource("Resource_sydwe")])
+metadata/_custom_type_script = "uid://dehnxgks3p7io"
 
 [node name="Chapter11" unique_id=656823534 instance=ExtResource("1_3kfmf")]
 level_name = "Out From the Palasides"
@@ -243,10 +246,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 3.5, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.5, -3)
 randomize_loot = true
 loot_table = ExtResource("27_wlkka")
-fixed_loot = Array[ExtResource("28_ou7x1")]([SubResource("Resource_tb544"), SubResource("Resource_wbk7d"), SubResource("Resource_sydwe")])
+fixed_loot = Array[ExtResource("28_ou7x1")]([SubResource("Resource_tb544")])
 
 [node name="Chest6" parent="Chests" parent_id_path=PackedInt32Array(2019346901) index="5" unique_id=119395926 instance=ExtResource("5_wexu5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 0.5, -3)
+
+[node name="Chest7" parent="Chests" parent_id_path=PackedInt32Array(2019346901) index="6" unique_id=1998577080 instance=ExtResource("5_wexu5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.5, -5)
+randomize_loot = true
+loot_table = SubResource("Resource_hh35j")
 
 [node name="FireParticle" parent="FireParticles" parent_id_path=PackedInt32Array(1307088819) index="0" unique_id=342538320 instance=ExtResource("5_ako5r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 3, -17)
