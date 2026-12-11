@@ -25,6 +25,7 @@ const WEAPON_HIGHER_IS_BETTER: Array[bool] = [true, false, true, true]
 @onready var stats_label_2: Label = %StatsLabel2
 @onready var weapon_button: Button = %WeaponButton
 @onready var weapon_texture: TextureRect = %WeaponIcon
+@onready var weapon_name: Label = %WeaponNameLabel
 @onready var weapon_stats_label: Label = %WeaponStatsLabel
 @onready var ability_bar: HBoxContainer = %AbilityBar
 #SwapPAnel
@@ -229,8 +230,8 @@ func _fill_action_bar(c: Character) -> void:
 func _set_wep_slot(c: Character) -> void:
 	if c.state.weapon != null:
 		weapon_texture.texture = c.state.weapon.weapon_icon
-		weapon_stats_label.text = "%s\nDAMAGE: %d\nMIN RANGE: %d\nMAX RANGE: %d\nCRIT: %d\n" % [
-		c.state.weapon.weapon_name,
+		weapon_name.text = c.state.weapon.weapon_name
+		weapon_stats_label.text = " %d\n %d\n %d\n %d\n" % [
 		c.state.weapon.damage_modifier,
 		c.state.weapon.min_range,
 		c.state.weapon.max_range,
@@ -238,6 +239,8 @@ func _set_wep_slot(c: Character) -> void:
 	]
 	else:
 		weapon_texture.texture = null
+		weapon_name.text = "Unarmed"
+		weapon_stats_label.text = "1\n1\n1\n1\n"
 
 func _highlight_matching_type(t: LootEntry) -> void:
 	#This disables parts of the char panel based on the loot type selected
