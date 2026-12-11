@@ -101,6 +101,7 @@ autowrap_mode = 3
 
 [node name="LootInfoPanel" type="PanelContainer" parent="HBoxContainer" unique_id=1974199773]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(300, 800)
 layout_mode = 2
 
@@ -114,7 +115,8 @@ layout_mode = 2
 [node name="Label" type="Label" parent="HBoxContainer/LootInfoPanel/VBoxContainer" unique_id=489788373]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "LOOT INFO:"
+text = "INFO:"
+horizontal_alignment = 1
 
 [node name="InfoLabel" type="Label" parent="HBoxContainer/LootInfoPanel/VBoxContainer" unique_id=1074199547]
 layout_mode = 2
@@ -134,14 +136,19 @@ color = Color(0.13333334, 0.13333334, 0.13333334, 1)
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/NamePanel" unique_id=423753183]
 layout_mode = 2
 
-[node name="UnitList" type="VBoxContainer" parent="HBoxContainer/NamePanel/MarginContainer" unique_id=34258571]
-unique_name_in_owner = true
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/NamePanel/MarginContainer" unique_id=1261633821]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/NamePanel/MarginContainer/UnitList" unique_id=951907182]
+[node name="Label" type="Label" parent="HBoxContainer/NamePanel/MarginContainer/VBoxContainer" unique_id=951907182]
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "CHARACTERS:"
+horizontal_alignment = 1
+
+[node name="UnitList" type="VBoxContainer" parent="HBoxContainer/NamePanel/MarginContainer/VBoxContainer" unique_id=34258571]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="NameButtonTemplate" type="Button" parent="HBoxContainer/NamePanel" unique_id=1040063316]
 unique_name_in_owner = true
@@ -183,6 +190,7 @@ horizontal_alignment = 1
 
 [node name="HBoxPortraitAndStats" type="HBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow" unique_id=1674106521]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="Portrait" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxPortraitAndStats" unique_id=1566988505]
 unique_name_in_owner = true
@@ -226,6 +234,17 @@ layout_mode = 0
 offset_left = 12.0
 offset_right = 192.0
 offset_bottom = 180.0
+stretch_mode = 5
+
+[node name="WeaponStatsName" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxWeaponAndRibbon" unique_id=1042425604]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 32
+text = "STAT NAME
+STR
+ENDU
+SPEED"
 
 [node name="WeaponStatsLabel" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/HBoxWeaponAndRibbon" unique_id=1685062201]
 unique_name_in_owner = true
@@ -233,13 +252,17 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 32
-text = "WEAPON STATS"
+text = "WEAPON STATS
+1
+2
+3"
 
 [node name="AbilityBar" type="HBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow" unique_id=2113951117]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="Slot1" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=776060044]
 layout_mode = 2
@@ -255,23 +278,28 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot1/VBoxContainer" unique_id=1223076649]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_vertical = 3
 stretch_mode = 5
 
 [node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot1/VBoxContainer" unique_id=310728271]
-visible = false
 layout_mode = 2
 size_flags_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = "x 1"
 horizontal_alignment = 1
 
-[node name="Slot2" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=151102004]
+[node name="GiveButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot1/VBoxContainer" unique_id=957143114]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "GIVE"
+
+[node name="Slot2" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=23866687]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2" unique_id=2087875172]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2" unique_id=102501794]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -280,24 +308,29 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=344049291]
+[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=718998604]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_vertical = 3
 stretch_mode = 5
 
-[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=2082735276]
-visible = false
+[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=1311313704]
 layout_mode = 2
 size_flags_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = "x 1"
 horizontal_alignment = 1
 
-[node name="Slot3" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=37863201]
+[node name="GiveButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=493082855]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "GIVE"
+
+[node name="Slot3" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=1453594001]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3" unique_id=1469881786]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3" unique_id=1916408401]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -306,24 +339,29 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=925634490]
+[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=1065096528]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_vertical = 3
 stretch_mode = 5
 
-[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=1975356727]
-visible = false
+[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=1357426816]
 layout_mode = 2
 size_flags_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = "x 1"
 horizontal_alignment = 1
 
-[node name="Slot4" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=1208834240]
+[node name="GiveButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=632182249]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "GIVE"
+
+[node name="Slot4" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=861735537]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4" unique_id=865941889]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4" unique_id=783188614]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -332,24 +370,29 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=2000217838]
+[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=51275885]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_vertical = 3
 stretch_mode = 5
 
-[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=1880652351]
-visible = false
+[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=61784244]
 layout_mode = 2
 size_flags_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = "x 1"
 horizontal_alignment = 1
 
-[node name="Slot5" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=1922955788]
+[node name="GiveButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=523498549]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "GIVE"
+
+[node name="Slot5" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=380456526]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5" unique_id=1073537960]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5" unique_id=438357657]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -358,20 +401,26 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=913056151]
+[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=813034743]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_vertical = 3
 stretch_mode = 5
 
-[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=1217501657]
-visible = false
+[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=185601903]
 layout_mode = 2
 size_flags_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = "x 1"
 horizontal_alignment = 1
+
+[node name="GiveButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=341176297]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "GIVE"
 
 [node name="SwapPanel" type="PanelContainer" parent="." unique_id=911419673]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
