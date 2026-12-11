@@ -7,6 +7,7 @@ signal name_selected(c: Character)
 const COLOR_BETTER: Color = Color(0.4, 0.7, 1.0)
 const COLOR_WORSE: Color = Color(1.0, 0.4, 0.4)
 const COLOR_GRAY: Color = Color(0.5, 0.5, 0.5)
+const COLOR_WHITE: Color = Color(1.0, 1.0, 1.0)
 const WEAPON_STAT_NAMES: Array[String] = ["DAMAGE", "MIN RANGE", "MAX RANGE", "CRIT"]
 const WEAPON_HIGHER_IS_BETTER: Array[bool] = [true, false, true, true]
 
@@ -259,32 +260,36 @@ func _highlight_matching_type(t: LootEntry) -> void:
 				var slot: Button = node as Button
 				if slot == null:
 					continue
-				else:
-					slot.disabled = true
-					slot.modulate = COLOR_GRAY
-		LootEntry.Type.ITEM:
+				slot.disabled = true
+				slot.modulate = COLOR_GRAY
+		LootEntry.Type.ITEM or LootEntry.Type.SKILL:
 			#weapon and skill ignore input + grayed out
 			weapon_button.disabled = true
 			weapon_button.modulate = COLOR_GRAY
-			#for node: Node in ability_bar.get_children():
-				#var slot: Button = node as Button
-				#if slot == null:
-					#continue
-				#else:
-					#slot.disabled = true
-					#slot.modulate = COLOR_GRAY
-		LootEntry.Type.SKILL:
-			#weapon and item ignore input + grayed out
-			weapon_button.disabled = true
-			weapon_button.modulate = COLOR_GRAY
+			for node: Node in ability_bar.get_children():
+				var slot: Button = node as Button
+				if not slot.diabled:
+					continue
+				slot.disabled = false
+				slot.modulate = COLOR_WHITE
+		#LootEntry.Type.SKILL:
+			##weapon and item ignore input + grayed out
+			#weapon_button.disabled = true
+			#weapon_button.modulate = COLOR_GRAY
 
 func _on_item_given() -> void:
-	#this runs when the player clicks the weapon slot button
+	#this runs when the player clicks the item slot button
 	#if empty, then give - else, open swap window.
 	#window reads "replace 'current' with 'new'? YES/NO
 	pass
 
 func _on_ability_given() -> void:
+	#this runs when the player clicks the ability slot button
+	#if empty, then give - else, open swap window
+	#window reads "replace 'current' with 'new'? YES/NO
+	pass
+
+func _on_weapon_given() -> void:
 	#this runs when the player clicks the weapon slot button
 	#if empty, then give - else, open swap window
 	#window reads "replace 'current' with 'new'? YES/NO
@@ -295,15 +300,16 @@ func _on_weapon_button_pressed() -> void:
 		return
 	if _selected_loot.type != LootEntry.Type.WEAPON:
 		return
-	var neww: Weapon = WeaponRegistry.get_weapon(_selected_loot.id)
-	if neww == null:
+	var new_wep: Weapon = WeaponRegistry.get_weapon(_selected_loot.id)
+	if new_wep == null:
 		push_error("Unknown weapon id: %s" % _selected_loot.id)
 		return
-	var currentw: Weapon = _target.state.weapon
-	if currentw == null:
-		_equip_weapon(neww)
+	var current_wep: Weapon = _target.state.weapon
+	if current_wep == null:
+		_equip_weapon(new_wep)
 	else:
-		_open_swap_panel(LootEntry.Type.WEAPON, currentw.weapon_id, LootEntry.Type.WEAPON, _selected_loot.id)
+		#_open_swap_panel(current_wep, _selected_loot)
+		_open_swap_panel(LootEntry.Type.WEAPON, current_wep.weapon_id, LootEntry.Type.WEAPON, _selected_loot.id)
 
 func _equip_weapon(w: Weapon) -> void:
 	_target.state.weapon = w
@@ -369,6 +375,13 @@ func _stat_rows(type: LootEntry.Type, id: String) -> Array[Dictionary]:
 				{"label": "", "value": s.tooltip, "higher": true, "compare": false},
 			]
 	return []
+
+func _on_confirm_button_pressed() -> void:
+	_on_weapon_given()
+
+func _on_cancel_button_pressed() -> void:
+	swap_panel.hide()
+
 
 func _tint(l: Label, new_val: int, old_val: int, higher_is_better: bool) -> void:
 	if new_val == old_val:
