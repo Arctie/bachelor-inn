@@ -6,6 +6,7 @@ signal name_selected(c: Character)
 
 const COLOR_BETTER: Color = Color(0.4, 0.7, 1.0)
 const COLOR_WORSE: Color = Color(1.0, 0.4, 0.4)
+const COLOR_GRAY: Color = Color(0.5, 0.5, 0.5)
 const WEAPON_STAT_NAMES: Array[String] = ["DAMAGE", "MIN RANGE", "MAX RANGE", "CRIT"]
 const WEAPON_HIGHER_IS_BETTER: Array[bool] = [true, false, true, true]
 
@@ -128,6 +129,7 @@ func _on_loot_pressed(entry: LootEntry) -> void:
 	print("Selected loot entry: ", entry.id)
 	entry_selected.emit(entry)
 	_selected_loot = entry
+	_highlight_matching_type(_selected_loot)
 	_open_name_list()
 #endregion
 
@@ -183,6 +185,7 @@ func _show_character_panel(c: Character) -> void:
 	_fill_action_bar(c)
 	_set_wep_slot(c)
 	_update_char_panel(c)
+	_highlight_matching_type(_selected_loot)
 	character_panel.show()
 
 func _update_char_panel(c: Character) -> void:
@@ -244,17 +247,36 @@ func _set_wep_slot(c: Character) -> void:
 
 func _highlight_matching_type(t: LootEntry) -> void:
 	#This disables parts of the char panel based on the loot type selected
+	if t == null:
+		return
 	var _loot_type:= t.type
 	match _loot_type:
 		LootEntry.Type.WEAPON:
 			#inventory ignore input + grayed out
-			pass
+			if weapon_button.disabled:
+				weapon_button.disabled = false
+			for node: Node in ability_bar.get_children():
+				var slot: Button = node as Button
+				if slot == null:
+					continue
+				else:
+					slot.disabled = true
+					slot.modulate = COLOR_GRAY
 		LootEntry.Type.ITEM:
 			#weapon and skill ignore input + grayed out
-			pass
+			weapon_button.disabled = true
+			weapon_button.modulate = COLOR_GRAY
+			#for node: Node in ability_bar.get_children():
+				#var slot: Button = node as Button
+				#if slot == null:
+					#continue
+				#else:
+					#slot.disabled = true
+					#slot.modulate = COLOR_GRAY
 		LootEntry.Type.SKILL:
 			#weapon and item ignore input + grayed out
-			pass
+			weapon_button.disabled = true
+			weapon_button.modulate = COLOR_GRAY
 
 func _on_item_given() -> void:
 	#this runs when the player clicks the weapon slot button

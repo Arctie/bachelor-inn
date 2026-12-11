@@ -21,7 +21,14 @@ type = 0
 id = "sword_basic"
 metadata/_custom_type_script = "uid://byv46sl2j8qog"
 
+[sub_resource type="Resource" id="Resource_uhmo7"]
+script = ExtResource("1_7bjbc")
+type = 0
+id = "sword_advanced"
+weight = 2.0
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
 [resource]
 script = ExtResource("2_ngjxk")
-loot = Array[ExtResource("1_7bjbc")]([SubResource("Resource_7bjbc"), SubResource("Resource_ngjxk"), SubResource("Resource_mrjqj")])
+loot = Array[ExtResource("1_7bjbc")]([SubResource("Resource_7bjbc"), SubResource("Resource_ngjxk"), SubResource("Resource_mrjqj"), SubResource("Resource_uhmo7")])
 metadata/_custom_type_script = "uid://dehnxgks3p7io"
