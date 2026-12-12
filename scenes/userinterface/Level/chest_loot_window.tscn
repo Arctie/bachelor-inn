@@ -280,17 +280,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Slot1" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=776060044]
+[node name="Slot1" type="PanelContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=634984844]
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot1" unique_id=1696843403]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 mouse_filter = 2
 
 [node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot1/VBoxContainer" unique_id=1223076649]
@@ -312,132 +307,116 @@ size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "ADD"
 
-[node name="Slot2" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=23866687]
+[node name="Slot2" type="PanelContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=549142870]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2" unique_id=102501794]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2" unique_id=1131160483]
+layout_mode = 2
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=718998604]
+[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=851074374]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_vertical = 0
 stretch_mode = 5
 
-[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=1311313704]
+[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=183134658]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "x 1"
 horizontal_alignment = 1
 
-[node name="AddButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=493082855]
+[node name="AddButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=400222515]
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "ADD"
 
-[node name="Slot3" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=1453594001]
+[node name="Slot3" type="PanelContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=1814232352]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3" unique_id=1916408401]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3" unique_id=938282774]
+layout_mode = 2
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=1065096528]
+[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=1248718595]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_vertical = 0
 stretch_mode = 5
 
-[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=1357426816]
+[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=626028237]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "x 1"
 horizontal_alignment = 1
 
-[node name="AddButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=632182249]
+[node name="AddButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=1362761774]
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "ADD"
 
-[node name="Slot4" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=861735537]
+[node name="Slot4" type="PanelContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=558108160]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4" unique_id=783188614]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4" unique_id=2046972981]
+layout_mode = 2
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=51275885]
+[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=1623117307]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_vertical = 0
 stretch_mode = 5
 
-[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=61784244]
+[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=1498074800]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "x 1"
 horizontal_alignment = 1
 
-[node name="AddButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=523498549]
+[node name="AddButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=693084497]
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "ADD"
 
-[node name="Slot5" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=380456526]
+[node name="Slot5" type="PanelContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar" unique_id=1623035033]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5" unique_id=438357657]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5" unique_id=2034833764]
+layout_mode = 2
 mouse_filter = 2
 
-[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=813034743]
+[node name="Icon" type="TextureRect" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=1946254475]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_vertical = 0
 stretch_mode = 5
 
-[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=185601903]
+[node name="Quanity" type="Label" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=717729248]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "x 1"
 horizontal_alignment = 1
 
-[node name="AddButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=341176297]
+[node name="AddButton" type="Button" parent="HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=1455421490]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "ADD"
 
 [node name="SwapPanel" type="PanelContainer" parent="." unique_id=911419673]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -485,21 +464,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 2
 
-[node name="Label2" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/Current/CurrentStats" unique_id=128880153]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-horizontal_alignment = 2
-
-[node name="Label3" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/Current/CurrentStats" unique_id=1672876042]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-horizontal_alignment = 2
-
-[node name="Label4" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/Current/CurrentStats" unique_id=1948627894]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-horizontal_alignment = 2
-
 [node name="VSeparator" type="VSeparator" parent="SwapPanel/VBoxContainer/HBoxContainer" unique_id=553530839]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -523,18 +487,6 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Label" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/New/NewStats" unique_id=1155570853]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-
-[node name="Label2" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/New/NewStats" unique_id=1206253347]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-
-[node name="Label3" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/New/NewStats" unique_id=250505016]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-
-[node name="Label4" type="Label" parent="SwapPanel/VBoxContainer/HBoxContainer/New/NewStats" unique_id=486690989]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 
