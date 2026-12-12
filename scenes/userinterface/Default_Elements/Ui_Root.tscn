@@ -24,6 +24,8 @@ layout_mode = 2
 
 [node name="PlayerIcon" parent="HBoxContainer" unique_id=1926412119 instance=ExtResource("3_ds6ta")]
 layout_mode = 2
+total = 0.0
+current = 0.0
 
 [node name="AbilityContainer2" parent="HBoxContainer" unique_id=380898064 instance=ExtResource("2_mkf5k")]
 layout_mode = 2

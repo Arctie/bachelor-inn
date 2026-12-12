@@ -1,19 +1,34 @@
 [gd_scene format=3 uid="uid://csfk616f3ycxk"]
 
-[ext_resource type="Script" uid="uid://duij3ao56hcp6" path="res://scenes/userinterface/Default_Elements/player_icon.gd" id="1_47qeo"]
+[ext_resource type="Script" uid="uid://duij3ao56hcp6" path="res://scenes/userinterface/Default_Elements/ui_player_icon.gd" id="1_47qeo"]
 [ext_resource type="Texture2D" uid="uid://do2h656k4iwdd" path="res://art/textures/UI/UI_Dark_Assets.png" id="2_47qeo"]
 [ext_resource type="Texture2D" uid="uid://cmoamt8oao4yt" path="res://art/textures/Placeholder_Portrait_Normal.png" id="2_ymfot"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qk0sg"]
+atlas = ExtResource("2_47qeo")
+region = Rect2(416, 137, 6, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iw2il"]
+atlas = ExtResource("2_47qeo")
+region = Rect2(428, 139, 6, 5)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ymfot"]
 atlas = ExtResource("2_47qeo")
 region = Rect2(554, 106, 44, 44)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_47qeo"]
+atlas = ExtResource("2_47qeo")
+region = Rect2(416, 137, 6, 7)
+
 [node name="PlayerIcon" type="Control" unique_id=1926412119]
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 3
 anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
 script = ExtResource("1_47qeo")
-metadata/_edit_group_ = true
+ap_full = SubResource("AtlasTexture_qk0sg")
+ap_consumed = SubResource("AtlasTexture_iw2il")
 
 [node name="Character_Texture" type="TextureRect" parent="." unique_id=490525959]
 unique_name_in_owner = true
@@ -45,3 +60,26 @@ offset_bottom = 22.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("AtlasTexture_ymfot")
+
+[node name="ActionPoints" type="HBoxContainer" parent="." unique_id=2080867650]
+custom_minimum_size = Vector2(22, 6)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -17.0
+offset_top = -47.0
+offset_right = 17.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="ap_usable" type="TextureRect" parent="ActionPoints" unique_id=1801662703]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+texture = SubResource("AtlasTexture_47qeo")
