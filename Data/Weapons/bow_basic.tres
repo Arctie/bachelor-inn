@@ -3,11 +3,13 @@
 [ext_resource type="Script" uid="uid://hhe2ydney01y" path="res://scripts/stats/weapon.gd" id="1_e3fg3"]
 [ext_resource type="AudioStream" uid="uid://cp4i5p8iueiig" path="res://audio/Weapons/BowAttack.wav" id="1_qala5"]
 [ext_resource type="PackedScene" uid="uid://bhfj4kn8ra1o3" path="res://scenes/Development/Particles/ranged_attack_particle.tscn" id="2_2iway"]
+[ext_resource type="Texture2D" uid="uid://cw0wcl25nycp7" path="res://art/textures/cursor_hand.png" id="4_oso0p"]
 
 [resource]
 script = ExtResource("1_e3fg3")
 weapon_id = "bow_basic"
 weapon_name = "Wooden Bow"
+weapon_icon = ExtResource("4_oso0p")
 vfx_scene = ExtResource("2_2iway")
 audio_attack = ExtResource("1_qala5")
 damage_modifier = 3

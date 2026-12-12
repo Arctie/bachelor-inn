@@ -23,6 +23,7 @@ signal character_died(character: Character)
 
 @onready var combat_vfx : CombatVFXController = $CombatVFXController
 @export var level_name: String
+@export var chapter_level: int = 1
 @export var level_music: MusicTrack.TRACK_TYPE = MusicTrack.TRACK_TYPE.LEVEL_DEFAULT
 @export var Do_Draw_Line: bool = true
 #@export var level_music: AudioStream
@@ -65,6 +66,7 @@ var aoe_preview_map: GridMap
 @onready var divine_label: Label = $UI_Elements/TurnTransition/CanvasLayer/VBoxContainer/ColorRect3/divineLabel
 #@onready var item_loot_popup: ItemLootPopup = %ItemLootPopup
 @onready var loot_pop_up_item: ItemLootPopup = %LootPopUpItem
+@onready var chest_loot_window: ChestLootWindow = %ChestLootWindow
 
 var _level_complete: bool = false
 var objectives_met: bool = false
@@ -497,6 +499,9 @@ func get_melee_neighbour_tiles(origin: Vector3i) -> Array[Vector3i]:
 				if absi(t.y - origin.y) <= 1:
 					out.append(t)
 	return out
+
+func get_loot_chapter() -> int:
+	return chapter_level
 
 func _show_attack_tiles(pos: Vector3i) -> void:
 	is_choosing_skill_attack_origin = true
@@ -1733,26 +1738,31 @@ func _on_chest_opened(pos: Vector3i) -> void:
 		return
 	if c.is_opened or c.is_looted:
 		return
-	c.is_opened = true
-	
-	if not c.rolled:
-		if c.randomize_loot:
-			if c.loot_table == null:
-				push_error("Chest at " + str(pos) + " is random but has no loot table.")
-				c.is_opened = false
-				return
-			c.entries = c.loot_table.roll_loot(1) # use func: get_loot_chapter()
-		else:
-			c.entries = _entries_from_drops(c.fixed_loot)
-		c.rolled = true
-	
-	if c.entries.is_empty():
-		push_warning("Chest at " + str(pos) + " has no loot.")
-		c.is_opened = false
+	if not c.prepare_chest_loot(get_loot_chapter()):
 		return
+	c.is_opened = true
+	chest_loot_window.fill_loot_list(c.entries)
+	state_machine.transition_to(StateUIPopup.new(chest_loot_window,
+			func(_result: String) -> void: _on_chest_loot_closed(c)))
 	
-	print("chest entries: ", c.entries.map(func(e: LootEntry) -> String: return "%d:%s x%d" % [e.type, e.id, e.amount]))
-	c.is_opened = false
+	#if not c.rolled:
+		#if c.randomize_loot:
+			#if c.loot_table == null:
+				#push_error("Chest at " + str(pos) + " is random but has no loot table.")
+				#c.is_opened = false
+				#return
+			#c.entries = c.loot_table.roll_loot(1) # use func: get_loot_chapter()
+		#else:
+			#c.entries = _entries_from_drops(c.fixed_loot)
+		#c.rolled = true
+	
+	#if c.entries.is_empty():
+		#push_warning("Chest at " + str(pos) + " has no loot.")
+		#c.is_opened = false
+		#return
+	#
+	#print("chest entries: ", c.entries.map(func(e: LootEntry) -> String: return "%d:%s x%d" % [e.type, e.id, e.amount]))
+	#c.is_opened = false
 	
 	#match c.loot_type:
 		#Chest.LootType.WEAPON:
@@ -1791,34 +1801,29 @@ func _on_chest_opened(pos: Vector3i) -> void:
 		#Tutorial.can_advance_timeline = true
 		#Tutorial.advance_timeline()
 
-func _entries_from_drops(drops: Array[LootDrop]) -> Array[LootEntry]:
-	var out: Array[LootEntry] = []
-	for d: LootDrop in drops:
-		if d == null or d.id == "":
-			push_warning("Chest has an empty fixed loot entry.")
-			continue
-		var valid: bool = false
-		if d.type == LootEntry.Type.WEAPON:
-			valid = WeaponRegistry.get_weapon(d.id) != null
-		else:
-			valid = SkillRegistry.get_skill(d.id) != null
-		if not valid:
-			push_warning("Fixed loot id not found in registry: " + d.id)
-		var e: LootEntry = LootEntry.new()
-		e.type = d.type
-		e.id = d.id
-		e.amount = d.amount
-		out.append(e)
-	return out
+#func _entries_from_drops(drops: Array[LootDrop]) -> Array[LootEntry]:
+	#var out: Array[LootEntry] = []
+	#for d: LootDrop in drops:
+		#if d == null or d.id == "":
+			#push_warning("Chest has an empty fixed loot entry.")
+			#continue
+		#var valid: bool = false
+		#if d.type == LootEntry.Type.WEAPON:
+			#valid = WeaponRegistry.get_weapon(d.id) != null
+		#else:
+			#valid = SkillRegistry.get_skill(d.id) != null
+		#if not valid:
+			#push_warning("Fixed loot id not found in registry: " + d.id)
+		#var e: LootEntry = LootEntry.new()
+		#e.type = d.type
+		#e.id = d.id
+		#e.amount = d.amount
+		#out.append(e)
+	#return out
 
 func _on_chest_loot_closed(chest: Chest) -> void:
-	# Chest is looted when every entry was taken; otherwise it stays openable.
-	var all_taken: bool = true
-	for e: LootEntry in chest.entries:
-		if not e.taken:
-			all_taken = false
 	chest.is_opened = false
-	if all_taken:
+	if chest.all_taken:
 		chest.is_looted = true
 		chests.erase(world_to_grid(chest.global_position))
 		chest.delete_if_empty()
