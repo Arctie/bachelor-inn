@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cm0g4itko7tb4"]
+
+[ext_resource type="Script" uid="uid://5s0gb00y5tdj" path="res://resizing_container.gd" id="1_dvpwf"]
+
+[node name="Resizing_Container" type="Container" unique_id=634894745]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_dvpwf")

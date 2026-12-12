@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://c40nnjvbash6h"]
+
+[ext_resource type="Texture2D" uid="uid://do2h656k4iwdd" path="res://art/textures/UI/UI_Dark_Assets.png" id="1_nv6ot"]
+[ext_resource type="Texture2D" uid="uid://d0bbnievdodpp" path="res://art/textures/UI/Item_Placeholder.png" id="2_po00u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqvbo"]
+atlas = ExtResource("1_nv6ot")
+region = Rect2(608, 0, 32, 32)
+
+[node name="ItemContainer" type="Control" unique_id=1956792380]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Container" type="TextureRect" parent="." unique_id=427182673]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_hqvbo")
+
+[node name="Item" type="TextureRect" parent="." unique_id=1034648310]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_po00u")
+stretch_mode = 3

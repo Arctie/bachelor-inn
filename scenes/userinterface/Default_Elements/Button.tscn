@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://3hwoxpo866yy"]
+
+[ext_resource type="Theme" uid="uid://e2w43wtsv3by" path="res://scenes/userinterface/Theme_Button_Darkl.tres" id="1_xxl1o"]
+
+[node name="Button" type="Button" unique_id=52760022]
+offset_right = 8.0
+offset_bottom = 8.0
+theme = ExtResource("1_xxl1o")
+text = "Contents"

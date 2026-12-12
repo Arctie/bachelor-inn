@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://de3v6d8ts70ch"]
+
+[ext_resource type="Texture2D" uid="uid://do2h656k4iwdd" path="res://art/textures/UI/UI_Dark_Assets.png" id="1_0uqe4"]
+[ext_resource type="Texture2D" uid="uid://bonmfg6cbehc6" path="res://art/textures/UI/Weapon_Placeholder.png" id="2_yd1qb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcqx2"]
+atlas = ExtResource("1_0uqe4")
+region = Rect2(576, 0, 32, 32)
+
+[node name="WeaponContainer" type="Control" unique_id=1794763874]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Container" type="TextureRect" parent="." unique_id=137386907]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_mcqx2")
+
+[node name="Weapon" type="TextureRect" parent="." unique_id=1423669721]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_yd1qb")
+stretch_mode = 3

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://c4hsaxgqwox8y"]
+
+[ext_resource type="Texture2D" uid="uid://do2h656k4iwdd" path="res://art/textures/UI/UI_Dark_Assets.png" id="1_k0w5w"]
+[ext_resource type="Texture2D" uid="uid://chlbluyv7ac22" path="res://art/textures/UI/Ability_Placeholder.png" id="2_ffffi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22q3w"]
+atlas = ExtResource("1_k0w5w")
+region = Rect2(416, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0w5w"]
+atlas = ExtResource("1_k0w5w")
+region = Rect2(423, 138, 4, 6)
+
+[node name="AbilityContainer" type="Control" unique_id=607745865]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 3
+
+[node name="Container" type="TextureRect" parent="." unique_id=857422573]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_22q3w")
+
+[node name="Ability" type="TextureRect" parent="." unique_id=1363589158]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ffffi")
+stretch_mode = 3
+
+[node name="ActionPoints" type="HBoxContainer" parent="." unique_id=1259882351]
+custom_minimum_size = Vector2(22, 6)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="1" type="TextureRect" parent="ActionPoints" unique_id=725622911]
+layout_mode = 2
+texture = SubResource("AtlasTexture_k0w5w")
+
+[node name="2" type="TextureRect" parent="ActionPoints" unique_id=510269234]
+layout_mode = 2
+texture = SubResource("AtlasTexture_k0w5w")
+
+[node name="3" type="TextureRect" parent="ActionPoints" unique_id=980550324]
+layout_mode = 2
+texture = SubResource("AtlasTexture_k0w5w")
+
+[node name="4" type="TextureRect" parent="ActionPoints" unique_id=1950403734]
+layout_mode = 2
+texture = SubResource("AtlasTexture_k0w5w")

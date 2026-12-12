@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://donn653spmm7o"]
+
+[ext_resource type="Script" uid="uid://5s0gb00y5tdj" path="res://resizing_container.gd" id="1_q4mwt"]
+[ext_resource type="PackedScene" uid="uid://de3v6d8ts70ch" path="res://scenes/userinterface/Default_Elements/weapon_container.tscn" id="2_03o72"]
+[ext_resource type="PackedScene" uid="uid://c4hsaxgqwox8y" path="res://scenes/userinterface/Default_Elements/ability_container.tscn" id="2_mkf5k"]
+[ext_resource type="PackedScene" uid="uid://csfk616f3ycxk" path="res://scenes/userinterface/Default_Elements/Player_Icon.tscn" id="3_ds6ta"]
+[ext_resource type="PackedScene" uid="uid://c40nnjvbash6h" path="res://scenes/userinterface/Default_Elements/item_container.tscn" id="5_48cti"]
+
+[node name="UiRoot" type="Container" unique_id=1640721025]
+script = ExtResource("1_q4mwt")
+content_scale = 4.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1484271953]
+layout_mode = 2
+
+[node name="WeaponContainer" parent="HBoxContainer" unique_id=1794763874 instance=ExtResource("2_03o72")]
+layout_mode = 2
+
+[node name="AbilityContainer" parent="HBoxContainer" unique_id=607745865 instance=ExtResource("2_mkf5k")]
+layout_mode = 2
+
+[node name="AbilityContainer4" parent="HBoxContainer" unique_id=1979329270 instance=ExtResource("2_mkf5k")]
+layout_mode = 2
+
+[node name="PlayerIcon" parent="HBoxContainer" unique_id=1926412119 instance=ExtResource("3_ds6ta")]
+layout_mode = 2
+
+[node name="AbilityContainer2" parent="HBoxContainer" unique_id=380898064 instance=ExtResource("2_mkf5k")]
+layout_mode = 2
+
+[node name="AbilityContainer3" parent="HBoxContainer" unique_id=420604125 instance=ExtResource("2_mkf5k")]
+layout_mode = 2
+
+[node name="ItemContainer" parent="HBoxContainer" unique_id=1956792380 instance=ExtResource("5_48cti")]
+layout_mode = 2
+
+[node name="ItemContainer2" parent="HBoxContainer" unique_id=2075416260 instance=ExtResource("5_48cti")]
+layout_mode = 2
