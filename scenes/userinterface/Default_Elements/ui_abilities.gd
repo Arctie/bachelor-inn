@@ -1,11 +1,12 @@
 @tool
 extends Control
-var img: Texture2D
-var cost: int
+@export var img: Texture2D
+@export var cost: int = 1
 @onready var img_container: TextureRect = $Ability
 @onready var pip: TextureRect = $ap_cost/ap_pip
 @onready var pip_holder: HBoxContainer = $ap_cost
 @onready var selected_indicator: CanvasItem = $Selected
+
 var selected: bool = true: 
 	set(value):
 		selected = value
@@ -15,7 +16,9 @@ var selected: bool = true:
 func _ready() -> void:
 	pip.visible = false
 	selected_indicator.visible = selected
-
+	_set_icon(img)
+func _process(delta: float) -> void:
+	_build_ap_cost(cost)
 	
 func _build_ap_cost(c: int) -> void:
 	for child in pip_holder.get_children():
