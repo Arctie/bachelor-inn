@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cxlrkghpstn5d"]
+
+[ext_resource type="Texture2D" uid="uid://do2h656k4iwdd" path="res://art/textures/UI/UI_Dark_Assets.png" id="1_aor37"]
+[ext_resource type="Script" uid="uid://bghtt8ep468yx" path="res://scenes/userinterface/Default_Elements/ui_percentile_bar.gd" id="1_qigf3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qigf3"]
+atlas = ExtResource("1_aor37")
+region = Rect2(466, 139, 4, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4me5y"]
+atlas = ExtResource("1_aor37")
+region = Rect2(457, 139, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfvpg"]
+atlas = ExtResource("1_aor37")
+region = Rect2(470, 139, 4, 5)
+
+[node name="SanityBar" type="Control" unique_id=652258756]
+custom_minimum_size = Vector2(68, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1852.0
+offset_bottom = -1075.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qigf3")
+max_value = 100
+current_value = 25
+
+[node name="prog_bar" type="TextureProgressBar" parent="." unique_id=512930133]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 25.0
+nine_patch_stretch = true
+stretch_margin_left = 1
+stretch_margin_top = 1
+stretch_margin_right = 1
+stretch_margin_bottom = 1
+texture_under = SubResource("AtlasTexture_qigf3")
+texture_over = SubResource("AtlasTexture_4me5y")
+texture_progress = SubResource("AtlasTexture_wfvpg")

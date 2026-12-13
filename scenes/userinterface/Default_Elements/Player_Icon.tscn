@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://duij3ao56hcp6" path="res://scenes/userinterface/Default_Elements/ui_player_icon.gd" id="1_47qeo"]
 [ext_resource type="Texture2D" uid="uid://do2h656k4iwdd" path="res://art/textures/UI/UI_Dark_Assets.png" id="2_47qeo"]
-[ext_resource type="Texture2D" uid="uid://cmoamt8oao4yt" path="res://art/textures/Placeholder_Portrait_Normal.png" id="2_ymfot"]
+[ext_resource type="Texture2D" uid="uid://bb65nig7oniqc" path="res://art/textures/Lucy_portrait.png" id="3_47qeo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qk0sg"]
 atlas = ExtResource("2_47qeo")
@@ -27,11 +27,12 @@ anchors_preset = 0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_47qeo")
+max_ap = 4
 ap_full = SubResource("AtlasTexture_qk0sg")
 ap_consumed = SubResource("AtlasTexture_iw2il")
+metadata/_edit_group_ = true
 
 [node name="Character_Texture" type="TextureRect" parent="." unique_id=490525959]
-unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -44,7 +45,7 @@ offset_right = 16.0
 offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_ymfot")
+texture = ExtResource("3_47qeo")
 
 [node name="Border" type="TextureRect" parent="." unique_id=947837763]
 layout_mode = 1
@@ -82,4 +83,5 @@ alignment = 1
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+size_flags_vertical = 4
 texture = SubResource("AtlasTexture_47qeo")

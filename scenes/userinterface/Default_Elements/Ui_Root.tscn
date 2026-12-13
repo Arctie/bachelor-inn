@@ -4,7 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://de3v6d8ts70ch" path="res://scenes/userinterface/Default_Elements/weapon_container.tscn" id="2_03o72"]
 [ext_resource type="PackedScene" uid="uid://c4hsaxgqwox8y" path="res://scenes/userinterface/Default_Elements/ability_container.tscn" id="2_mkf5k"]
 [ext_resource type="PackedScene" uid="uid://csfk616f3ycxk" path="res://scenes/userinterface/Default_Elements/Player_Icon.tscn" id="3_ds6ta"]
+[ext_resource type="Texture2D" uid="uid://boyi2mqyjqo52" path="res://art/textures/Emil_portrait.png" id="5_15l4c"]
 [ext_resource type="PackedScene" uid="uid://c40nnjvbash6h" path="res://scenes/userinterface/Default_Elements/item_container.tscn" id="5_48cti"]
+[ext_resource type="Texture2D" uid="uid://d0bbnievdodpp" path="res://art/textures/UI/Item_Placeholder.png" id="6_48cti"]
+[ext_resource type="PackedScene" uid="uid://cir4xc5r5ww1q" path="res://scenes/userinterface/Default_Elements/health_bar.tscn" id="8_6f1ge"]
+[ext_resource type="PackedScene" uid="uid://cxlrkghpstn5d" path="res://scenes/userinterface/Default_Elements/sanity_bar.tscn" id="9_4xovg"]
 
 [node name="UiRoot" type="Container" unique_id=1640721025]
 script = ExtResource("1_q4mwt")
@@ -23,19 +27,47 @@ cost = 2
 [node name="AbilityContainer4" parent="HBoxContainer" unique_id=1979329270 instance=ExtResource("2_mkf5k")]
 layout_mode = 2
 cost = 2
+selected = false
 
 [node name="PlayerIcon" parent="HBoxContainer" unique_id=1926412119 instance=ExtResource("3_ds6ta")]
 layout_mode = 2
+img = ExtResource("5_15l4c")
+max_ap = 5
+current_ap = 2
 
 [node name="AbilityContainer2" parent="HBoxContainer" unique_id=380898064 instance=ExtResource("2_mkf5k")]
 layout_mode = 2
 cost = 2
+selected = false
 
 [node name="AbilityContainer3" parent="HBoxContainer" unique_id=420604125 instance=ExtResource("2_mkf5k")]
 layout_mode = 2
+selected = false
 
 [node name="ItemContainer" parent="HBoxContainer" unique_id=1956792380 instance=ExtResource("5_48cti")]
 layout_mode = 2
+img = ExtResource("6_48cti")
+amount = 25
 
 [node name="ItemContainer2" parent="HBoxContainer" unique_id=2075416260 instance=ExtResource("5_48cti")]
 layout_mode = 2
+cost = 2
+amount = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1038370011]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CenterContainer" unique_id=1647943248]
+layout_mode = 2
+theme_override_constants/separation = 52
+
+[node name="HealthBar" parent="CenterContainer/HBoxContainer2" unique_id=1056815235 instance=ExtResource("8_6f1ge")]
+custom_minimum_size = Vector2(68, 5)
+layout_mode = 2
+current_value = 82
+
+[node name="SanityBar" parent="CenterContainer/HBoxContainer2" unique_id=652258756 instance=ExtResource("9_4xovg")]
+layout_mode = 2
+max_value = 30
+current_value = 17
