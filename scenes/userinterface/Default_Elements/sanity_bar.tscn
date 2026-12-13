@@ -28,6 +28,7 @@ grow_vertical = 2
 script = ExtResource("1_qigf3")
 max_value = 100
 current_value = 25
+metadata/_edit_group_ = true
 
 [node name="prog_bar" type="TextureProgressBar" parent="." unique_id=512930133]
 layout_mode = 1

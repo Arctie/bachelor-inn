@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cwds3ttqfyb3p" path="res://scenes/userinterface/Default_Elements/ui_abilities.gd" id="1_ffffi"]
 [ext_resource type="Texture2D" uid="uid://do2h656k4iwdd" path="res://art/textures/UI/UI_Dark_Assets.png" id="1_k0w5w"]
 [ext_resource type="Texture2D" uid="uid://chlbluyv7ac22" path="res://art/textures/UI/Ability_Placeholder.png" id="2_ffffi"]
+[ext_resource type="PackedScene" uid="uid://dsai0ncoafm6o" path="res://scenes/userinterface/Default_Elements/ui_button_picker.tscn" id="4_22q3w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ffffi"]
 atlas = ExtResource("1_k0w5w")
@@ -30,6 +31,7 @@ script = ExtResource("1_ffffi")
 img = ExtResource("2_ffffi")
 cost = 3
 selected = true
+button_index = 4
 
 [node name="Not_selected" type="TextureRect" parent="." unique_id=857422573]
 layout_mode = 1
@@ -96,21 +98,30 @@ stretch_mode = 3
 [node name="ap_cost" type="HBoxContainer" parent="." unique_id=1259882351]
 custom_minimum_size = Vector2(22, 6)
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -11.0
+offset_left = -31.0
 offset_top = -5.0
-offset_right = 11.0
+offset_right = -9.0
 offset_bottom = 1.0
-grow_horizontal = 2
+grow_horizontal = 0
 grow_vertical = 0
 theme_override_constants/separation = 2
-alignment = 1
+alignment = 2
 
 [node name="ap_pip" type="TextureRect" parent="ap_cost" unique_id=725622911]
 visible = false
 layout_mode = 2
 texture = SubResource("AtlasTexture_k0w5w")
+
+[node name="Button_Picker" parent="." unique_id=1082681709 instance=ExtResource("4_22q3w")]
+custom_minimum_size = Vector2(11, 12)
+layout_mode = 1
+offset_left = 24.0
+offset_top = 23.0
+offset_right = 3.0
+offset_bottom = 3.0
+selected = 4

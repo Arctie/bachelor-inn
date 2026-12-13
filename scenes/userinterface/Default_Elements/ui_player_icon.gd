@@ -15,6 +15,10 @@ extends Control
 	set(value):
 		current_ap = clampi(value, 0, max_ap)
 		_update_ap()
+@export var current_level: int = 0:
+	set(value):
+		current_level = value
+		_update_level()
 
 @export var placeholder: CompressedTexture2D = preload("res://art/textures/Placeholder_Portrait_Normal.png")
 @export var ap_full: Texture2D
@@ -23,6 +27,7 @@ extends Control
 @onready var img_container: TextureRect = $Character_Texture
 @onready var ap_asset: TextureRect = %ap_usable 
 @onready var ap_container: HBoxContainer = $ActionPoints
+@onready var level_container: CanvasItem = %Level
 
 func _ready() -> void:
 	if ap_asset:
@@ -37,6 +42,10 @@ func _update_image() ->void:
 func _update_ap() -> void:
 	if is_node_ready():
 		_build_ap(current_ap, max_ap)
+
+func _update_level() -> void:
+	if is_node_ready() and level_container:
+		level_container.text = str(current_level)
 
 func _build_ap(current: int, total: int) -> void:
 	if not is_node_ready() or not ap_container or not ap_asset:

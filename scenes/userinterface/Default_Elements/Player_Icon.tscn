@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://duij3ao56hcp6" path="res://scenes/userinterface/Default_Elements/ui_player_icon.gd" id="1_47qeo"]
 [ext_resource type="Texture2D" uid="uid://do2h656k4iwdd" path="res://art/textures/UI/UI_Dark_Assets.png" id="2_47qeo"]
 [ext_resource type="Texture2D" uid="uid://bb65nig7oniqc" path="res://art/textures/Lucy_portrait.png" id="3_47qeo"]
+[ext_resource type="FontFile" uid="uid://ctd5pba6pfiqk" path="res://art/Fonts/Monocraft.ttc" id="4_ymfot"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qk0sg"]
 atlas = ExtResource("2_47qeo")
@@ -28,9 +29,9 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_47qeo")
 max_ap = 4
+current_level = null
 ap_full = SubResource("AtlasTexture_qk0sg")
 ap_consumed = SubResource("AtlasTexture_iw2il")
-metadata/_edit_group_ = true
 
 [node name="Character_Texture" type="TextureRect" parent="." unique_id=490525959]
 layout_mode = 1
@@ -85,3 +86,42 @@ visible = false
 layout_mode = 2
 size_flags_vertical = 4
 texture = SubResource("AtlasTexture_47qeo")
+
+[node name="Level_Holder" type="MarginContainer" parent="." unique_id=2026452795]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = 35.0
+offset_right = -6.0
+offset_bottom = 46.0
+grow_horizontal = 0
+metadata/_edit_group_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Level_Holder" unique_id=1746511363]
+layout_mode = 2
+texture = ExtResource("2_47qeo")
+region_rect = Rect2(435, 134, 9, 10)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Level_Holder" unique_id=1321806446]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="Level_Holder/MarginContainer" unique_id=1703946692]
+layout_mode = 2
+
+[node name="Level" type="Label" parent="Level_Holder/MarginContainer/CenterContainer" unique_id=1504677287]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_ymfot")
+theme_override_font_sizes/font_size = 9
+text = "5"
+horizontal_alignment = 2

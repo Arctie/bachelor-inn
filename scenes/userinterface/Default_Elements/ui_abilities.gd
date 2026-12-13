@@ -24,6 +24,10 @@ extends Control
 	set(value):
 		locked = value
 		_update_locked()
+@export var button_index: int = 0:
+	set(value):
+		button_index = value
+		_update_button_index()
 
 @onready var img_container: TextureRect = $Ability
 @onready var pip: TextureRect = $ap_cost/ap_pip
@@ -32,7 +36,7 @@ extends Control
 @onready var locked_indicator: CanvasItem = $Locked
 #@onready var amt_holder: Label = %Amount
 @onready var amt_parent: CanvasItem = $Amount_Holder
-
+@onready var button_picker: Control = $Button_Picker
 
 func _ready() -> void:
 	pip.visible = false
@@ -71,3 +75,6 @@ func _build_ap_cost(c: int) -> void:
 		var p: TextureRect = pip.duplicate()
 		p.visible = true
 		pip_holder.add_child(p)
+
+func _update_button_index() -> void:
+	button_picker.selected = button_index

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dsai0ncoafm6o"]
+
+[ext_resource type="Script" uid="uid://hccocttkjjqw" path="res://ui_dynamic_button_picker.gd" id="1_l06mv"]
+[ext_resource type="Texture2D" uid="uid://b7a1xuw5t4c8y" path="res://art/textures/UI/UI_Buttons_Atlas.png" id="2_l31l8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l06mv"]
+atlas = ExtResource("2_l31l8")
+region = Rect2(55, 0, 11, 12)
+
+[node name="Button_Picker" type="Control" unique_id=1082681709]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1909.0
+offset_bottom = -1068.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l06mv")
+selected = 5
+
+[node name="Button_UI" type="TextureRect" parent="." unique_id=475948568]
+custom_minimum_size = Vector2(11, 12)
+layout_mode = 0
+offset_right = 11.0
+offset_bottom = 12.0
+texture = SubResource("AtlasTexture_l06mv")
