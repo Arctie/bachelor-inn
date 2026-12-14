@@ -3,11 +3,36 @@
 [ext_resource type="Script" uid="uid://5s0gb00y5tdj" path="res://resizing_container.gd" id="1_abtgl"]
 [ext_resource type="PackedScene" uid="uid://de3v6d8ts70ch" path="res://scenes/userinterface/Default_Elements/weapon_container.tscn" id="2_542hs"]
 [ext_resource type="PackedScene" uid="uid://c4hsaxgqwox8y" path="res://scenes/userinterface/Default_Elements/ability_container.tscn" id="3_6gqrp"]
+[ext_resource type="Texture2D" uid="uid://who8ep602oa7" path="res://art/textures/UI/Abilities_Atlas.png" id="3_abtgl"]
 [ext_resource type="PackedScene" uid="uid://csfk616f3ycxk" path="res://scenes/userinterface/Default_Elements/Player_Icon.tscn" id="4_xym2j"]
+[ext_resource type="Texture2D" uid="uid://boyi2mqyjqo52" path="res://art/textures/Emil_portrait.png" id="6_542hs"]
 [ext_resource type="PackedScene" uid="uid://c40nnjvbash6h" path="res://scenes/userinterface/Default_Elements/item_container.tscn" id="6_iirug"]
-[ext_resource type="Texture2D" uid="uid://d0bbnievdodpp" path="res://art/textures/UI/Item_Placeholder.png" id="7_uh5i7"]
 [ext_resource type="PackedScene" uid="uid://cir4xc5r5ww1q" path="res://scenes/userinterface/Default_Elements/health_bar.tscn" id="8_a6gxo"]
 [ext_resource type="PackedScene" uid="uid://cxlrkghpstn5d" path="res://scenes/userinterface/Default_Elements/sanity_bar.tscn" id="9_a0isr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gqrp"]
+atlas = ExtResource("3_abtgl")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xym2j"]
+atlas = ExtResource("3_abtgl")
+region = Rect2(0, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0c0ce"]
+atlas = ExtResource("3_abtgl")
+region = Rect2(24, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iirug"]
+atlas = ExtResource("3_abtgl")
+region = Rect2(48, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uh5i7"]
+atlas = ExtResource("3_abtgl")
+region = Rect2(0, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6gxo"]
+atlas = ExtResource("3_abtgl")
+region = Rect2(0, 144, 24, 24)
 
 [node name="BottomBar" type="Container" unique_id=1640721025]
 script = ExtResource("1_abtgl")
@@ -18,44 +43,52 @@ layout_mode = 2
 
 [node name="WeaponContainer" parent="HBoxContainer" unique_id=1794763874 instance=ExtResource("2_542hs")]
 layout_mode = 2
+img = SubResource("AtlasTexture_6gqrp")
+cost = 0
 
 [node name="AbilityContainer" parent="HBoxContainer" unique_id=607745865 instance=ExtResource("3_6gqrp")]
 layout_mode = 2
+img = SubResource("AtlasTexture_xym2j")
 cost = 2
-button_index = 0
+button_prompt = "1"
 
 [node name="AbilityContainer4" parent="HBoxContainer" unique_id=1979329270 instance=ExtResource("3_6gqrp")]
 layout_mode = 2
-cost = 2
+img = SubResource("AtlasTexture_0c0ce")
 selected = false
-button_index = 1
+button_prompt = "2"
 
 [node name="PlayerIcon" parent="HBoxContainer" unique_id=1926412119 instance=ExtResource("4_xym2j")]
 layout_mode = 2
-max_ap = 6
+img = ExtResource("6_542hs")
 current_ap = 2
-current_level = 762
+current_level = 3
 
 [node name="AbilityContainer2" parent="HBoxContainer" unique_id=380898064 instance=ExtResource("3_6gqrp")]
 layout_mode = 2
+img = SubResource("AtlasTexture_iirug")
 cost = 2
 selected = false
-button_index = 2
+button_prompt = "3"
 
 [node name="AbilityContainer3" parent="HBoxContainer" unique_id=420604125 instance=ExtResource("3_6gqrp")]
 layout_mode = 2
+img = SubResource("AtlasTexture_uh5i7")
+cost = 2
 selected = false
-button_index = 3
+button_prompt = "4"
 
 [node name="ItemContainer" parent="HBoxContainer" unique_id=1956792380 instance=ExtResource("6_iirug")]
 layout_mode = 2
-img = ExtResource("7_uh5i7")
-amount = 25
+img = SubResource("AtlasTexture_a6gxo")
+amount = 11
+button_prompt = "5"
 
 [node name="ItemContainer2" parent="HBoxContainer" unique_id=2075416260 instance=ExtResource("6_iirug")]
 layout_mode = 2
-cost = 2
+cost = 0
 amount = 2
+button_prompt = "6"
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1038370011]
 custom_minimum_size = Vector2(260, 0)
@@ -68,9 +101,9 @@ theme_override_constants/separation = 52
 [node name="HealthBar" parent="CenterContainer/HBoxContainer2" unique_id=1056815235 instance=ExtResource("8_a6gxo")]
 custom_minimum_size = Vector2(68, 5)
 layout_mode = 2
-current_value = 82
+current_value = 92
 
 [node name="SanityBar" parent="CenterContainer/HBoxContainer2" unique_id=652258756 instance=ExtResource("9_a0isr")]
 layout_mode = 2
-max_value = 30
-current_value = 17
+max_value = 68
+current_value = 15

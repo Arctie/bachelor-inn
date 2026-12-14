@@ -34,6 +34,7 @@ func _ready() -> void:
 		ap_asset.visible = false
 	_update_image()
 	_update_ap()
+	_update_level()
 	
 func _update_image() ->void:
 	if is_node_ready() and img_container:

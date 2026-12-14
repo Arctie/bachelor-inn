@@ -31,7 +31,7 @@ script = ExtResource("1_ffffi")
 img = ExtResource("2_ffffi")
 cost = 3
 selected = true
-button_index = 4
+button_prompt = ""
 
 [node name="Not_selected" type="TextureRect" parent="." unique_id=857422573]
 layout_mode = 1
@@ -118,10 +118,14 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_k0w5w")
 
 [node name="Button_Picker" parent="." unique_id=1082681709 instance=ExtResource("4_22q3w")]
-custom_minimum_size = Vector2(11, 12)
 layout_mode = 1
-offset_left = 24.0
-offset_top = 23.0
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+offset_left = -8.0
+offset_top = -9.0
 offset_right = 3.0
 offset_bottom = 3.0
-selected = 4
+grow_horizontal = 0
+grow_vertical = 0
+button_prompt = ""

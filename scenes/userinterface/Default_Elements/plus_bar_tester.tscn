@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://crch8314wqhpo"]
+
+[ext_resource type="Script" uid="uid://5s0gb00y5tdj" path="res://resizing_container.gd" id="1_vdm10"]
+[ext_resource type="PackedScene" uid="uid://de3v6d8ts70ch" path="res://scenes/userinterface/Default_Elements/weapon_container.tscn" id="2_5u7s7"]
+[ext_resource type="PackedScene" uid="uid://c4hsaxgqwox8y" path="res://scenes/userinterface/Default_Elements/ability_container.tscn" id="3_jph2u"]
+[ext_resource type="PackedScene" uid="uid://csfk616f3ycxk" path="res://scenes/userinterface/Default_Elements/Player_Icon.tscn" id="4_pam13"]
+[ext_resource type="Texture2D" uid="uid://d3dyy3u5fy86d" path="res://art/textures/portrait_alfred.png" id="5_op0iw"]
+[ext_resource type="PackedScene" uid="uid://c40nnjvbash6h" path="res://scenes/userinterface/Default_Elements/item_container.tscn" id="6_3hxxm"]
+[ext_resource type="Texture2D" uid="uid://d0bbnievdodpp" path="res://art/textures/UI/Item_Placeholder.png" id="7_5opfx"]
+
+[node name="Control" type="Container" unique_id=173102287]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1910.0
+offset_bottom = -1070.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vdm10")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1487647844]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer" unique_id=398822068]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="WeaponContainer" parent="VBoxContainer/HBoxContainer3" unique_id=1794763874 instance=ExtResource("2_5u7s7")]
+layout_mode = 2
+button_prompt = ""
+
+[node name="AbilityContainer4" parent="VBoxContainer/HBoxContainer3" unique_id=607745865 instance=ExtResource("3_jph2u")]
+layout_mode = 2
+
+[node name="WeaponContainer2" parent="VBoxContainer/HBoxContainer3" unique_id=1748446107 instance=ExtResource("2_5u7s7")]
+layout_mode = 2
+button_prompt = ""
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=755350717]
+layout_mode = 2
+
+[node name="AbilityContainer3" parent="VBoxContainer/HBoxContainer" unique_id=1609874813 instance=ExtResource("3_jph2u")]
+layout_mode = 2
+
+[node name="PlayerIcon" parent="VBoxContainer/HBoxContainer" unique_id=1926412119 instance=ExtResource("4_pam13")]
+layout_mode = 2
+img = ExtResource("5_op0iw")
+current_ap = 2
+current_level = 1
+
+[node name="AbilityContainer2" parent="VBoxContainer/HBoxContainer" unique_id=268768187 instance=ExtResource("3_jph2u")]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=195126251]
+layout_mode = 2
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="ItemContainer" parent="VBoxContainer/HBoxContainer2" unique_id=1956792380 instance=ExtResource("6_3hxxm")]
+layout_mode = 2
+img = ExtResource("7_5opfx")
+
+[node name="AbilityContainer" parent="VBoxContainer/HBoxContainer2" unique_id=1663422054 instance=ExtResource("3_jph2u")]
+layout_mode = 2
+
+[node name="ItemContainer2" parent="VBoxContainer/HBoxContainer2" unique_id=1074231346 instance=ExtResource("6_3hxxm")]
+layout_mode = 2
+img = ExtResource("7_5opfx")

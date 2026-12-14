@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dto26vxos0x1a" path="res://scenes/userinterface/Default_Elements/ui_items.gd" id="1_fuucq"]
 [ext_resource type="Texture2D" uid="uid://do2h656k4iwdd" path="res://art/textures/UI/UI_Dark_Assets.png" id="1_nv6ot"]
-[ext_resource type="Texture2D" uid="uid://d0bbnievdodpp" path="res://art/textures/UI/Item_Placeholder.png" id="2_po00u"]
 [ext_resource type="Texture2D" uid="uid://bonmfg6cbehc6" path="res://art/textures/UI/Weapon_Placeholder.png" id="3_fuucq"]
 [ext_resource type="FontFile" uid="uid://ctd5pba6pfiqk" path="res://art/Fonts/Monocraft.ttc" id="3_po00u"]
+[ext_resource type="PackedScene" uid="uid://dsai0ncoafm6o" path="res://scenes/userinterface/Default_Elements/ui_button_picker.tscn" id="5_vi4x0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hqvbo"]
 atlas = ExtResource("1_nv6ot")
@@ -30,7 +30,9 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_fuucq")
 img = ExtResource("3_fuucq")
-amount = 5
+amount = 0
+button_prompt = ""
+metadata/_edit_group_ = true
 
 [node name="Container" type="TextureRect" parent="." unique_id=427182673]
 layout_mode = 1
@@ -92,7 +94,7 @@ offset_right = 12.0
 offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_po00u")
+texture = ExtResource("3_fuucq")
 stretch_mode = 3
 
 [node name="ap_cost" type="HBoxContainer" parent="." unique_id=1188229871]
@@ -103,14 +105,14 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -11.0
+offset_left = -15.0
 offset_top = -5.0
-offset_right = 11.0
+offset_right = 7.0
 offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 2
-alignment = 1
+alignment = 2
 
 [node name="ap_pip" type="TextureRect" parent="ap_cost" unique_id=118566830]
 visible = false
@@ -118,6 +120,7 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_vi4x0")
 
 [node name="Amount_Holder" type="MarginContainer" parent="." unique_id=2132678026]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -153,5 +156,13 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_po00u")
 theme_override_font_sizes/font_size = 9
-text = "5"
+text = "0"
 horizontal_alignment = 2
+
+[node name="Button_Picker" parent="." unique_id=1082681709 instance=ExtResource("5_vi4x0")]
+layout_mode = 1
+offset_left = 25.0
+offset_top = 23.0
+offset_right = 2.0
+offset_bottom = 3.0
+button_prompt = ""

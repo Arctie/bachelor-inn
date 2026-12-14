@@ -24,10 +24,10 @@ extends Control
 	set(value):
 		locked = value
 		_update_locked()
-@export var button_index: int = 0:
+@export var button_prompt: String = "0":
 	set(value):
-		button_index = value
-		_update_button_index()
+		button_prompt = value
+		_update_button_prompt()
 
 @onready var img_container: TextureRect = $Ability
 @onready var pip: TextureRect = $ap_cost/ap_pip
@@ -35,7 +35,7 @@ extends Control
 @onready var selected_indicator: CanvasItem = $Selected
 @onready var locked_indicator: CanvasItem = $Locked
 #@onready var amt_holder: Label = %Amount
-@onready var amt_parent: CanvasItem = $Amount_Holder
+#@onready var amt_parent: CanvasItem = $Amount_Holder
 @onready var button_picker: Control = $Button_Picker
 
 func _ready() -> void:
@@ -47,7 +47,7 @@ func _ready() -> void:
 	#_update_amount()
 	_update_selected()
 	_update_locked()
-
+	_update_button_prompt()
 func _update_image() -> void:
 	if is_node_ready() and img_container:
 		img_container.texture = img
@@ -64,7 +64,7 @@ func _update_locked() -> void:
 	if is_node_ready() and locked_indicator:
 		locked_indicator.visible = locked
 		img_container.visible = !locked
-		amt_parent.visible = !locked
+		#amt_parent.visible = !locked
 		pip_holder.visible = !locked
 
 func _build_ap_cost(c: int) -> void:
@@ -76,5 +76,6 @@ func _build_ap_cost(c: int) -> void:
 		p.visible = true
 		pip_holder.add_child(p)
 
-func _update_button_index() -> void:
-	button_picker.selected = button_index
+func _update_button_prompt() -> void:
+	if is_node_ready() and button_picker:
+		button_picker.button_prompt = button_prompt

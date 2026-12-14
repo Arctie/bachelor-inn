@@ -24,7 +24,12 @@ extends Control
 	set(value):
 		locked = value
 		_update_locked()
-
+@export var button_prompt: String = "0":
+	set(value):
+		button_prompt = value
+		_update_button_prompt()
+		
+@onready var button_picker: Control = $Button_Picker
 @onready var img_container: TextureRect = $Item
 @onready var pip: TextureRect = $ap_cost/ap_pip
 @onready var pip_holder: HBoxContainer = $ap_cost
@@ -42,7 +47,9 @@ func _ready() -> void:
 	_build_ap_cost(cost)
 	_update_amount()
 	_update_selected()
-
+	_update_locked()
+	_update_button_prompt()
+	
 func _update_image() -> void:
 	if is_node_ready() and img_container:
 		img_container.texture = img
@@ -50,7 +57,8 @@ func _update_image() -> void:
 func _update_amount() -> void:
 	if is_node_ready() and amt_holder:
 		amt_holder.text = str(amount)
-
+		amt_parent.visible = amount > 0
+		
 func _update_selected() -> void:
 	if is_node_ready() and selected_indicator:
 		selected_indicator.visible = selected
@@ -69,3 +77,7 @@ func _build_ap_cost(c: int) -> void:
 		var p: TextureRect = pip.duplicate()
 		p.visible = true
 		pip_holder.add_child(p)
+
+func _update_button_prompt() -> void:
+	if is_node_ready() and button_picker:
+		button_picker.button_prompt = button_prompt

@@ -1,27 +1,54 @@
 [gd_scene format=3 uid="uid://dsai0ncoafm6o"]
 
 [ext_resource type="Script" uid="uid://hccocttkjjqw" path="res://ui_dynamic_button_picker.gd" id="1_l06mv"]
-[ext_resource type="Texture2D" uid="uid://b7a1xuw5t4c8y" path="res://art/textures/UI/UI_Buttons_Atlas.png" id="2_l31l8"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l06mv"]
-atlas = ExtResource("2_l31l8")
-region = Rect2(55, 0, 11, 12)
+[ext_resource type="Texture2D" uid="uid://do2h656k4iwdd" path="res://art/textures/UI/UI_Dark_Assets.png" id="2_l31l8"]
+[ext_resource type="FontFile" uid="uid://ci2do6s87mlad" path="res://art/Fonts/Micro5-Regular.ttf" id="3_l31l8"]
 
 [node name="Button_Picker" type="Control" unique_id=1082681709]
+custom_minimum_size = Vector2(11, 12)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -1909.0
+offset_right = -1911.0
 offset_bottom = -1068.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l06mv")
-selected = 5
+button_prompt = "1"
+metadata/_edit_group_ = true
 
-[node name="Button_UI" type="TextureRect" parent="." unique_id=475948568]
-custom_minimum_size = Vector2(11, 12)
-layout_mode = 0
-offset_right = 11.0
-offset_bottom = 12.0
-texture = SubResource("AtlasTexture_l06mv")
+[node name="Amount_Holder" type="MarginContainer" parent="." unique_id=66852047]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Amount_Holder" unique_id=1167751914]
+layout_mode = 2
+texture = ExtResource("2_l31l8")
+region_rect = Rect2(146, 2, 12, 12)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Amount_Holder" unique_id=623767009]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = -1
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = -1
+
+[node name="CenterContainer" type="CenterContainer" parent="Amount_Holder/MarginContainer" unique_id=1602467241]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Amount_Holder/MarginContainer/CenterContainer" unique_id=443223695]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_l31l8")
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+vertical_alignment = 1
