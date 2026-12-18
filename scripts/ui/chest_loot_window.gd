@@ -72,7 +72,7 @@ func _update_slot_buttons(c: Character, t: LootEntry) -> void:
 		var b: Button = slot.find_child("AddButton", true, false) as Button
 		if b == null:
 			continue
-		slot.modulate = Color.WHITE if is_gear else COLOR_GRAY
+		#slot.modulate = Color.WHITE if is_gear else COLOR_GRAY
 		if not is_gear:
 			b.visible = false
 			continue
@@ -99,6 +99,7 @@ func _give_loot(entry: LootEntry, _unit: Character) -> void:
 		closed.emit("done")
 	else:
 		_set_focus_loot()
+	swap_panel.hide()
 
 #region Loot List
 func fill_loot_list(entries: Array[LootEntry]) -> void:
@@ -132,20 +133,6 @@ func _make_loot_row(e: LootEntry) -> Button:
 	row.pressed.connect(_on_loot_pressed.bind(e))
 	return row
 
-#func _get_loot_icon(e: LootEntry) -> Texture2D:
-	#if e.type == LootEntry.Type.WEAPON:
-		#var w: Weapon = WeaponRegistry.get_weapon(e.id)
-		#return w.weapon_icon if w != null else null
-	#var s: Skill = SkillRegistry.get_skill(e.id)
-	#return s.icon if s != null else null
-#
-#func _get_display_name(e: LootEntry) -> String:
-	#if e.type == LootEntry.Type.WEAPON:
-		#var w: Weapon = WeaponRegistry.get_weapon(e.id)
-		#return w.weapon_name if w != null else e.id
-	#var s: Skill = SkillRegistry.get_skill(e.id)
-	#return s.skill_name if s != null else e.id
-
 func _description_for(e: LootEntry) -> String:
 	if e.type == LootEntry.Type.WEAPON:
 		var w: Weapon = WeaponRegistry.get_weapon(e.id)
@@ -162,20 +149,21 @@ func _resolve_loot(e: LootEntry) -> void:
 		row.modulate = Color(0.5, 0.5, 0.5)
 
 func _on_loot_pressed(entry: LootEntry) -> void:
-	print("Selected loot entry: ", entry.id)
+	#print("Selected loot entry: ", entry.id)
 	entry_selected.emit(entry)
 	_selected_loot = entry
+	if _target != null:
+		_update_slot_buttons(_target, entry)
 	_highlight_matching_type(_selected_loot)
 	_open_name_list()
 #endregion
 
 #region Name List
 func _on_name_pressed(c: Character) -> void:
-	print("Pressed ", c.data.unit_name)
+	#print("Pressed ", c.data.unit_name)
 	_target = c
 	name_selected.emit(c)
 	_highlight_matching_type(_selected_loot)
-	_open_character_panel()
 
 func _open_name_list() -> void:
 	for child: Node in unit_list.get_children():
@@ -201,18 +189,13 @@ func _open_name_list() -> void:
 	if _target == null:
 		auto_focus_button.pressed.emit()
 
-func _open_character_panel() -> void:
-	print("Called Open Character Panel")
-	character_panel.show()
+#func _open_character_panel() -> void:
+	#print("Called Open Character Panel")
+	#character_panel.show()
 
 func _on_name_focused(c: Character) -> void:
-	print("Focused: ", c.data.unit_name)
+	#print("Focused: ", c.data.unit_name)
 	_show_character_panel(c)
-
-func _on_name_chosen(c: Character) -> void:
-	#print("Started to give ", _selected_loot.id, " to ", c.data.unit_name)
-	#character_panel.show()
-	print("Chosen: ", c.data.unit_name)
 #endregion
 
 #region Char Panel
@@ -222,6 +205,7 @@ func _show_character_panel(c: Character) -> void:
 	_set_wep_slot(c)
 	_update_char_panel(c)
 	_highlight_matching_type(_selected_loot)
+	_update_slot_buttons(c, _selected_loot)
 	character_panel.show()
 
 func _update_char_panel(c: Character) -> void:
@@ -304,14 +288,8 @@ func _on_item_given() -> void:
 	#window reads "replace 'current' with 'new'? YES/NO
 	pass
 
-func _on_ability_given(slot: int) -> void:
+func _on_ability_given(_slot: int) -> void:
 	#this runs when the player clicks the ability slot button
-	#if empty, then give - else, open swap window
-	#window reads "replace 'current' with 'new'? YES/NO
-	pass
-
-func _on_weapon_given() -> void:
-	#this runs when the player clicks the weapon slot button
 	#if empty, then give - else, open swap window
 	#window reads "replace 'current' with 'new'? YES/NO
 	pass
@@ -329,8 +307,8 @@ func _on_weapon_button_pressed() -> void:
 	if current_wep == null:
 		_equip_weapon(new_wep)
 	else:
-		#_open_swap_panel(current_wep, _selected_loot)
-		_open_swap_panel(LootEntry.Type.WEAPON, current_wep.weapon_id, LootEntry.Type.WEAPON, _selected_loot.id)
+		_open_swap_panel(current_wep, new_wep)
+		#_open_swap_panel(LootEntry.Type.WEAPON, current_wep.weapon_id, LootEntry.Type.WEAPON, _selected_loot.id)
 
 func _on_ability_slot_pressed(slot: int) -> void:
 	print("Ability slot pressed: ", slot)
@@ -345,67 +323,41 @@ func _equip_weapon(w: Weapon) -> void:
 	_set_wep_slot(_target)
 	_give_loot(_selected_loot, _target)
 
-func _run_confirmation_panel() -> void:
-	# Name got 'Loot'!
-	pass
-
 func _clear_panel() -> void:
 	portrait.texture = null
 #endregion
 
 #region Swap Panel
-func _open_swap_panel(cur_type: LootEntry.Type, cur_id: String, new_type: LootEntry.Type, new_id: String) -> void:
-	print("SwapPanel Should Open Now.")
-	_fill_swap_panel(cur_type, cur_id, new_type, new_id)
+func _open_swap_panel(current: Weapon, incoming: Weapon) -> void:
+	var cur_vals: Array[int] = [current.damage_modifier, current.min_range, current.max_range, current.weapon_critical]
+	var new_vals: Array[int] = [incoming.damage_modifier, incoming.min_range, incoming.max_range, incoming.weapon_critical]
+	var boxes: Array[VBoxContainer] = [current_stats, new_stats]
+	var weapons: Array[Weapon] = [current, incoming]
+	for side: int in 2:
+		var box: VBoxContainer = boxes[side]
+		var w: Weapon = weapons[side]
+		for child: Node in box.get_children():
+			box.remove_child(child)
+			child.queue_free()
+		var icon: TextureRect = TextureRect.new()
+		icon.texture = w.weapon_icon
+		icon.custom_minimum_size = Vector2(64, 64)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		box.add_child(icon)
+		var title: Label = Label.new()
+		title.text = w.weapon_name
+		box.add_child(title)
+		var vals: Array[int] = cur_vals if side == 0 else new_vals
+		for i: int in vals.size():
+			var l: Label = Label.new()
+			l.text = "%s: %d" % [WEAPON_STAT_NAMES[i], vals[i]]
+			if side == 1:
+				_tint(l, new_vals[i], cur_vals[i], WEAPON_HIGHER_IS_BETTER[i])
+			box.add_child(l)
 	swap_panel.show()
 	await get_tree().process_frame
 	confirm_button.grab_focus()
-
-#func _fill_swap_column(stats_box: Control, rows: Array[Dictionary], type: LootEntry.Type, id: String) -> void:
-	#var icon: TextureRect = column.find_child("Icon", true, false) as TextureRect
-	#var title: Label = column.find_child("Name", true, false) as Label
-	#if icon != null:
-		#icon.texture = _icon_for(type, id)
-	#if title != null:
-		#title.text = _name_for(type, id)
-	#for child: Node in stats_box.get_children():
-		#stats_box.remove_child(child)
-		#child.queue_free()
-	#for r: Dictionary in rows:
-		#var l: Label = Label.new()
-		#l.text = ("%s: %s" % [r["label"], r["value"]]) if r["label"] != "" else str(r["value"])
-		#stats_box.add_child(l)
-
-func _fill_swap_panel(cur_type: LootEntry.Type, cur_id: String, new_type: LootEntry.Type, new_id: String) -> void:
-	var old_rows: Array[Dictionary] = _stat_rows(cur_type, cur_id)
-	var new_rows: Array[Dictionary] = _stat_rows(new_type, new_id)
-	#_fill_swap_column(current_stats, old_rows, cur_type, cur_id)
-	#_fill_swap_column(new_stats, new_rows, new_type, new_id)
-	var labels: Array[Node] = new_stats.get_children()
-	for i: int in mini(old_rows.size(), new_rows.size()):
-		if new_rows[i]["compare"]:
-			_tint(labels[i] as Label, new_rows[i]["value"], old_rows[i]["value"], new_rows[i]["higher"])
-
-func _stat_rows(type: LootEntry.Type, id: String) -> Array[Dictionary]:
-	match type:
-		LootEntry.Type.WEAPON:
-			var w: Weapon = WeaponRegistry.get_weapon(id)
-			if w == null:
-				return []
-			return [
-				{"label": "DAMAGE", "value": w.damage_modifier, "higher": true, "compare": true},
-				{"label": "MIN RANGE", "value": w.min_range, "higher": false, "compare": true},
-				{"label": "MAX RANGE", "value": w.max_range, "higher": true, "compare": true},
-				{"label": "CRIT", "value": w.weapon_critical, "higher": true, "compare": true},
-			]
-		LootEntry.Type.SKILL, LootEntry.Type.ITEM:
-			var s: Skill = SkillRegistry.get_skill(id)
-			if s == null:
-				return []
-			return [
-				{"label": "", "value": s.tooltip, "higher": true, "compare": false},
-			]
-	return []
 
 func _icon_for(type: LootEntry.Type, id: String) -> Texture2D:
 	if type == LootEntry.Type.WEAPON:
@@ -428,11 +380,15 @@ func _get_display_name(e: LootEntry) -> String:
 	return _name_for(e.type, e.id)
 
 func _on_confirm_button_pressed() -> void:
-	_on_weapon_given()
+	swap_panel.hide()
+	if _selected_loot:
+		_equip_weapon(WeaponRegistry.get_weapon(_selected_loot.id))
+	else:
+		return
 
 func _on_cancel_button_pressed() -> void:
 	swap_panel.hide()
-
+	weapon_button.grab_focus()
 
 func _tint(l: Label, new_val: int, old_val: int, higher_is_better: bool) -> void:
 	if new_val == old_val:
@@ -471,11 +427,8 @@ func _set_focus_name() -> void:
 			return
 	#leave_button.grab_focus()
 
-func clear_focus() -> void:
-	pass
-
 func _on_leave_button_pressed() -> void:
-	pass # Replace with function body.
+	closed.emit("leave")
 
 
 
