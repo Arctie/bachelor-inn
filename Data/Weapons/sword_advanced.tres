@@ -7,7 +7,7 @@
 script = ExtResource("1_jprid")
 weapon_id = "sword_advanced"
 weapon_name = "Longsword"
-weapon_tooltip = "A honed longsword."
+weapon_tooltip = "A honed longsword in fairly good condition.."
 weapon_icon = ExtResource("2_q2unb")
 damage_modifier = 6
 is_melee = true
