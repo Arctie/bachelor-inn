@@ -98,8 +98,7 @@ func _give_loot(entry: LootEntry, _unit: Character) -> void:
 	if _entries.all(func(e: LootEntry) -> bool: return e.resolved):
 		closed.emit("done")
 	else:
-		_set_focus_loot()
-	swap_panel.hide()
+		_rebuild_loot_list()
 
 #region Loot List
 func fill_loot_list(entries: Array[LootEntry]) -> void:
@@ -381,10 +380,11 @@ func _get_display_name(e: LootEntry) -> String:
 
 func _on_confirm_button_pressed() -> void:
 	swap_panel.hide()
-	if _selected_loot:
-		_equip_weapon(WeaponRegistry.get_weapon(_selected_loot.id))
-	else:
+	if _selected_loot == null:
 		return
+	var w: Weapon = WeaponRegistry.get_weapon(_selected_loot.id)
+	if w != null:
+		_equip_weapon(w)
 
 func _on_cancel_button_pressed() -> void:
 	swap_panel.hide()

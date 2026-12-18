@@ -20,7 +20,8 @@ func prepare_chest_loot(chapter: int) -> bool:
 				push_error("Chest is random but has no loot table.")
 				is_opened = false
 				return false
-			entries = loot_table.roll_loot(1) # replace '1' with Main.level.chapter
+			## TODO: replace '1' with Main.level.chapter
+			entries = loot_table.roll_loot(1) 
 		else:
 			entries = _entries_from_drops(fixed_loot)
 		rolled = true
@@ -39,6 +40,7 @@ func _entries_from_drops(drops: Array[LootDrop]) -> Array[LootEntry]:
 			valid = SkillRegistry.get_skill(d.id) != null
 		if not valid:
 			push_warning("Fixed loot id not found in registry: " + d.id)
+			continue
 		var e: LootEntry = LootEntry.new()
 		e.type = d.type
 		e.id = d.id
@@ -46,10 +48,14 @@ func _entries_from_drops(drops: Array[LootDrop]) -> Array[LootEntry]:
 		out.append(e)
 	return out
 
-func delete_if_empty() -> void:
-	if not rolled:
-		return
+func is_empty() -> bool:
+	if not rolled or entries.is_empty():
+		return false
 	for e: LootEntry in entries:
 		if not e.resolved:
-			return
-	queue_free()
+			return false
+	return true
+
+func delete_if_empty() -> void:
+	if is_empty():
+		queue_free()
