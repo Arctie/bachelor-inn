@@ -214,7 +214,6 @@ func _highlight_selected_unit(c : Character, is_selected : bool) -> void:
 func calc_derived_stats() -> void:
 	if data == null:
 		return
-	
 	var was_full_health := state.current_health >= state.max_health
 	var was_full_sanity := state.current_sanity >= state.max_sanity
 	

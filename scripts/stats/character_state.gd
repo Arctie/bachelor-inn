@@ -25,7 +25,6 @@ signal level_changed(new_level: int)
 @export var next_level_experience: int = 1;
 @export var is_alive: bool = true;
 @export var is_moved :bool = false;
-var just_teleported: bool = false
 @export var has_preformed_action :bool = false;
 @export var is_ability_used :bool = false;
 @export var experience := 0 : set = _set_experience	
@@ -34,12 +33,16 @@ var just_teleported: bool = false
 @export var unspent_attribute_points : int = 0
 @export var hostile_when_attacked: bool = false
 @export var is_recruitable: bool = false
+var just_teleported: bool = false
 
-# --- SKILLS ---
+# --- ABILITIES & ITEMS ---
 @export var skills: Array[Skill] = []
+@export var items: Array[Skill] = []
 @export var active_effects: Array[Dictionary] = []
 @export var skill_cooldowns: Dictionary = {}
 @export var item_quantities: Dictionary = {}
+const MAX_ABILITY_SLOTS = 4
+const MAX_ITEM_SLOTS = 1
 
 # --- AI / BEHAVIOUR TREE ---
 @export var ai_mode: AIMode = AIMode.BEHAVIOUR_TREE
@@ -62,14 +65,11 @@ var just_teleported: bool = false
 @export var defense : int
 @export var resistance : int
 @export var movement_points_remaining : int
-var roam_steps: int = 0 # For tracking spell cool downs in Free Roam state
 @export var base_action_points : int = 1
 @export var action_points_remaining : int
+var roam_steps: int = 0 # For tracking spell cool downs in Free Roam state
 #endregion
 
-#var is_initialized: bool = false
-
-		
 #region methods
 func is_ally(in_faction: Faction = Faction.PLAYER) -> bool:
 	return faction == in_faction;
@@ -190,8 +190,8 @@ func clear_cooldowns() -> void:
 	skill_cooldowns.clear()
 	roam_steps = 0
 
-## This tics down spells and effects that lasts for more than 1 round.
 func tick_effects_end_round(owner: Character) -> void:
+## This tics down spells and effects that lasts for more than 1 round.
 	for i in range(active_effects.size() - 1, -1, -1):
 		var effect: Dictionary = active_effects[i]
 		print("Ticking effect: ", effect.get("id", "unknown"), " rounds left: ", effect.get("rounds", 0), " on: ", owner.data.unit_name)
