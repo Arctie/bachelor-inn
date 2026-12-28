@@ -112,6 +112,7 @@ func _on_skill_button_pressed(button: TextureButton) -> void:
 		skill_pressed.emit(s)
 
 func _on_ability_used() -> void:
+	#useless now
 	print("_on_ability_used() called, but it does nothing.")
 	pass
 
