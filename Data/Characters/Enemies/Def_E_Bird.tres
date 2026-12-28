@@ -16,7 +16,6 @@ script = ExtResource("1_4ifjk")
 unit_name = ""
 audio_hurt = ExtResource("2_uxtlp")
 audio_death = ExtResource("1_f2ojy")
-audio_move = ExtResource("3_uxtlp")
 audio_selected = ExtResource("4_dkhm6")
 audio_spawned_in = ExtResource("5_xtvyj")
 metadata/_custom_type_script = "uid://cfb66ehlpe84n"

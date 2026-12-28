@@ -1752,12 +1752,17 @@ func _on_chest_opened(pos: Vector3i) -> void:
 
 func _on_chest_loot_closed(chest: Chest) -> void:
 	chest.is_opened = false
-	chest.delete_if_empty()
-	#if chest.is_empty():
-		#chest.is_looted = true
-		#chests.erase(world_to_grid(chest.global_position))
-		#chest.delete_if_empty()
+	if chest.is_empty():
+		chest.is_looted = true
+		_forget_chest(chest)
+		chest.delete_if_empty()
 	state_machine.transition_to(StateFreeRoaming.new())
+
+func _forget_chest(c: Chest) -> void:
+	for key: Vector3i in chests.keys():
+		if chests[key] == c:
+			chests.erase(key)
+			return
 
 func _on_item_loot_choice(result: String, item: Skill, chest: Chest) -> void:
 	if result == "take" and is_instance_valid(selected_unit) \
