@@ -249,13 +249,13 @@ static func make_active_effect(skill: Skill, caster: Object) -> Dictionary:
 
 func save() -> Dictionary:
 	# Convert Skill resources -> Array[String] for JSON
-	var ids: Array[String] = []
-	for s: Skill in skills:
-		if s == null:
-			continue
-		if s.skill_id == "":
-			continue
-		ids.append(s.skill_id)
+	#var ids: Array[String] = []
+	#for s: Skill in skills:
+		#if s == null:
+			#continue
+		#if s.skill_id == "":
+			#continue
+		#ids.append(s.skill_id)
 	
 	return {
 		"faction": faction,
@@ -267,7 +267,15 @@ func save() -> Dictionary:
 		"current_health": current_health,
 		"current_sanity": current_sanity,
 		"weapon_id": weapon.weapon_id,
-		"skill_ids" : ids,
+		"skill_ids" : _skill_ids(skills),
+		"item_ids" : _skill_ids(items),
 		"item_quantities": item_quantities
 	}
+func _skill_ids(list: Array[Skill]) -> Array[String]:
+	var ids: Array[String] = []
+	for s: Skill in list:
+		if s == null or s.skill_id == "":
+			continue
+		ids.append(s.skill_id)
+	return ids
 #endregion
