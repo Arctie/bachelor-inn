@@ -1216,6 +1216,8 @@ func _on_ribbon_skill_pressed(skill: Skill) -> void:
 	if _is_roaming_context():
 		_start_roam_skill(skill)
 		return
+	if selected_unit == null:
+		return
 	if selected_unit != null and selected_unit.state.is_ability_used:
 		#print("Unit has already used their ability this turn.")
 		return
@@ -1224,13 +1226,11 @@ func _on_ribbon_skill_pressed(skill: Skill) -> void:
 		return
 	_exit_skill_target_mode()
 	movement_grid.clear()
-	if selected_unit == null:
-		return
 	active_skill = skill
 	skill_caster = selected_unit
 	
 	var reachable: Array[Vector3i] = []
-	for cmd in current_moves:
+	for cmd: Variant in current_moves:
 		if cmd is Move:
 			reachable.append(cmd.end_pos)
 	reachable.append(selected_unit.state.grid_position)
@@ -1798,8 +1798,6 @@ func _recruit_neutral_units() -> void:
 			for s: Skill in base.items:
 				if s != null:
 					c.state.add_item(s, int(base.item_quantities.get(s.skill_id, s.base_quantity)))
-			#c.state.skills = def.base_state.skills.duplicate()
-			#print("Loaded ", c.state.skills.size(), " skills for: ", c.data.unit_name)
 		else:
 			push_error("No definition found for: " + c.data.unit_name)
 		if party_is_full:

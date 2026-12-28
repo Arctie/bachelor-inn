@@ -222,6 +222,10 @@ func add_item(s: Skill, amount: int = -1) -> bool:
 	if s == null or not s.has_quantity:
 		return false
 	var qty: int = amount if amount > 0 else s.base_quantity
+	for i: int in range(items.size() - 1, -1, -1):
+		if int(item_quantities.get(items[i].skill_id, 0)) <= 0:
+			item_quantities.erase(items[i].skill_id)
+			items.remove_at(i)
 	if _has_skill_id(items, s.skill_id):
 		item_quantities[s.skill_id] = int(item_quantities.get(s.skill_id, 0)) + qty
 		return true
