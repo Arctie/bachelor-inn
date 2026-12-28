@@ -1784,7 +1784,21 @@ func _recruit_neutral_units() -> void:
 			Main.world.add_child(c)
 		var def: CharacterDefinition = Main.save.registry.characters.get(c.data.unit_name.to_lower(), null)
 		if def != null:
-			c.state.skills = def.base_state.skills.duplicate()
+			c.state.skills.clear()
+			c.state.items.clear()
+			c.state.item_quantities.clear()
+			var base: CharacterState = def.base_state
+			for s: Skill in base.skills:
+				if s == null:
+					continue
+				if s.has_quantity:
+					c.state.add_item(s, int(base.item_quantities.get(s.skill_id, s.base_quantity)))
+				else:
+					c.state.add_skill(s)
+			for s: Skill in base.items:
+				if s != null:
+					c.state.add_item(s, int(base.item_quantities.get(s.skill_id, s.base_quantity)))
+			#c.state.skills = def.base_state.skills.duplicate()
 			#print("Loaded ", c.state.skills.size(), " skills for: ", c.data.unit_name)
 		else:
 			push_error("No definition found for: " + c.data.unit_name)
