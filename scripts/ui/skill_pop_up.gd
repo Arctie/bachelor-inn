@@ -61,9 +61,9 @@ func _on_skill_selected(index: int) -> void:
 	if index >= _skills.size():
 		return
 	var chosen_skill : Skill = _skills[index]
-	
-	if _character.state.skills.size() < 5:
-		_character.state.skills.append(chosen_skill)
+	var added: bool = _character.state.add_item(chosen_skill) if chosen_skill.has_quantity \
+			else _character.state.add_skill(chosen_skill)
+	if added:
 		_finish()
 	else:
 		_show_replace_skill_ui()

@@ -253,15 +253,30 @@ func read(save_slot: int) -> bool:
 		
 		state.weapon = WeaponRegistry.get_weapon(state_dict["weapon_id"])
 		state.skills.clear()
-		var ids: Array = state_dict.get("skill_ids", [])
-		for id_any: String in ids:
-			var id: String = str(id_any)
-			var s: Skill = SkillRegistry.get_skill(id)
-			if s != null:
-				state.skills.append(s)
-				if s.has_quantity:
-					var saved_qty: int = state_dict.get("item_quantities", {}).get(s.skill_id, s.base_quantity)
-					state.item_quantities[s.skill_id] = saved_qty
+		state.items.clear()
+		var saved_quantities: Dictionary = state_dict.get("item_quantities", {})
+		var all_ids: Array = []
+		all_ids.append_array(state_dict.get("skill_ids", []))
+		all_ids.append_array(state_dict.get("item_ids", []))
+		for id_any: String in all_ids:
+			var s: Skill = SkillRegistry.get_skill(str(id_any))
+			if s == null:
+				continue
+			if s.has_quantity:
+				if state.add_item(s):
+					state.item_quantities[s.skill_id] = int(saved_quantities.get(s.skill_id, s.base_quantity))
+			else:
+				state.add_skill(s)
+		
+		#var ids: Array = state_dict.get("skill_ids", [])
+		#for id_any: String in ids:
+			#var id: String = str(id_any)
+			#var s: Skill = SkillRegistry.get_skill(id)
+			#if s != null:
+				#state.skills.append(s)
+				#if s.has_quantity:
+					#var saved_qty: int = state_dict.get("item_quantities", {}).get(s.skill_id, s.base_quantity)
+					#state.item_quantities[s.skill_id] = saved_qty
 		
 		character.data = data
 		character.state = state
