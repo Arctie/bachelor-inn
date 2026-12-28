@@ -9,15 +9,15 @@ extends Control
 @export var max_ap: int = 0:
 	set(value):
 		max_ap = maxi(value, 0)
-		current_ap = mini(current_ap, max_ap)
+		ap = mini(ap, max_ap)
 		_update_ap()
-@export var current_ap: int = 0:
+@export var ap: int = 0:
 	set(value):
-		current_ap = clampi(value, 0, max_ap)
+		ap = clampi(value, 0, max_ap)
 		_update_ap()
-@export var current_level: int = 0:
+@export var level: int = 0:
 	set(value):
-		current_level = value
+		level = value
 		_update_level()
 
 @export var placeholder: CompressedTexture2D = preload("res://art/textures/Placeholder_Portrait_Normal.png")
@@ -42,11 +42,11 @@ func _update_image() ->void:
 	
 func _update_ap() -> void:
 	if is_node_ready():
-		_build_ap(current_ap, max_ap)
+		_build_ap(ap, max_ap)
 
 func _update_level() -> void:
 	if is_node_ready() and level_container:
-		level_container.text = str(current_level)
+		level_container.text = str(level)
 
 func _build_ap(current: int, total: int) -> void:
 	if not is_node_ready() or not ap_container or not ap_asset:

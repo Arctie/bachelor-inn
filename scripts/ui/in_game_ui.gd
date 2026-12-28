@@ -31,13 +31,18 @@ func build_character_stats(character: Character) -> Dictionary:
 		"max_health": character.state.max_health,
 		"sanity": character.state.current_sanity,
 		"max_sanity": character.state.max_sanity,
-
+		"max_ap": character.state.base_action_points,
+		"current_ap": character.state.action_points_remaining,
+		
 		"strength": character.data.strength,
 		"mind": character.data.mind,
 		"speed": character.data.speed,
 		"focus": character.data.focus,
 		"endurance": character.data.endurance,
-
+		
+		"skills": character.state.skills,
+		"items": character.state.items,
+		
 		#"level": character.state.current_level,
 		"level": character.state.level,
 		"type": "%s %s" % [
