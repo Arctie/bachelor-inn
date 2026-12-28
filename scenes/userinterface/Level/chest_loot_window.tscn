@@ -409,7 +409,8 @@ size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "ADD"
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=856423917]
+[node name="CloseButton" type="Button" parent="VBoxContainer" unique_id=856423917]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 100)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -503,6 +504,6 @@ text = "CANCEL
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/LootPanel/VBoxContainer/EntryList/LeaveButton" to="." method="_on_leave_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/CharacterPanel/StatWindow/HBoxWeaponAndRibbon/WeaponButton" to="." method="_on_weapon_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
 [connection signal="pressed" from="SwapPanel/VBoxContainer/Confirm/YesButton" to="." method="_on_confirm_button_pressed"]
 [connection signal="pressed" from="SwapPanel/VBoxContainer/Confirm/NoButton" to="." method="_on_cancel_button_pressed"]

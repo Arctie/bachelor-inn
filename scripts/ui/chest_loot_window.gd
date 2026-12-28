@@ -4,6 +4,8 @@ class_name ChestLootWindow
 signal entry_selected(entry: LootEntry)
 signal name_selected(c: Character)
 
+enum SlotAction { NONE, ADD, REPLACE }
+
 const COLOR_BETTER: Color = Color(0.4, 0.7, 1.0)
 const COLOR_WORSE: Color = Color(1.0, 0.4, 0.4)
 const COLOR_GRAY: Color = Color(0.5, 0.5, 0.5)
@@ -30,6 +32,8 @@ const WEAPON_HIGHER_IS_BETTER: Array[bool] = [true, false, true, true]
 @onready var weapon_name: Label = %WeaponNameLabel
 @onready var weapon_stats_label: Label = %WeaponStatsLabel
 @onready var ability_bar: HBoxContainer = %AbilityBar
+@onready var close_button: Button = %CloseButton
+var _pending_slot : int = -1
 #SwapPAnel
 @onready var swap_panel: PanelContainer = $SwapPanel
 @onready var confirm_button: Button = %YesButton
@@ -63,42 +67,25 @@ func _update_slot_buttons(c: Character, t: LootEntry) -> void:
 	if t == null:
 		return
 	var slots: Array[Node] = ability_bar.get_children()
-	var is_gear: bool = t.type != LootEntry.Type.WEAPON
-	var loot_skill: Skill = SkillRegistry.get_skill(t.id) if is_gear else null
-	var count: int = c.state.skills.size()
-	var full: bool = count >= MAX_SLOTS
-	for i: int in mini(MAX_SLOTS, slots.size()):
-		var slot: Control = slots[i] as Control
-		var b: Button = slot.find_child("AddButton", true, false) as Button
+	for i: int in slots.size():
+		var b: Button = slots[i].find_child("AddButton", true, false) as Button
 		if b == null:
 			continue
-		#slot.modulate = Color.WHITE if is_gear else COLOR_GRAY
-		if not is_gear:
-			b.visible = false
-			continue
-		var filled: bool = i < count and c.state.skills[i] != null
-		var stacks: bool = filled and loot_skill != null and loot_skill.has_quantity \
-				and c.state.skills[i].skill_id == loot_skill.skill_id
-		if stacks or i == count:
-			b.visible = true
-			b.text = "Add"
-		elif full and filled:
-			b.visible = true
-			b.text = "Replace"
-		else:
-			b.visible = false
+		var action: SlotAction = _slot_action(c, t, i)
+		b.visible = action != SlotAction.NONE
+		b.text = "Replace" if action == SlotAction.REPLACE else "Add"
 
-func _give_loot(entry: LootEntry, _unit: Character) -> void:
+func _give_loot(entry: LootEntry, unit: Character) -> void:
 	entry.resolved = true
 	entry.taken = true
-	_resolve_loot(entry)
-	name_panel.hide()
-	character_panel.hide()
 	_selected_loot = null
-	if _entries.all(func(e: LootEntry) -> bool: return e.resolved):
-		closed.emit("done")
-	else:
-		_rebuild_loot_list()
+	_rebuild_loot_list()
+	_show_character_panel(unit)
+	#
+	#if _entries.all(func(e: LootEntry) -> bool: return e.resolved):
+		#closed.emit("done")
+	#else:
+		#_rebuild_loot_list()
 
 #region Loot List
 func fill_loot_list(entries: Array[LootEntry]) -> void:
@@ -120,6 +107,22 @@ func _rebuild_loot_list() -> void:
 			first = e
 	if first != null:
 		_on_loot_pressed(first)
+	else:
+		#name_panel.hide()
+		_lock_char_panel()
+		close_button.grab_focus()
+
+func _lock_char_panel() -> void:
+	#sets focus on the "close" button in the window
+	_set_enabled(weapon_button, false)
+	for node: Node in ability_bar.get_children():
+		var slot: Container = node as Container
+		if slot == null:
+			continue
+		slot.modulate = COLOR_GRAY
+		var b: Button = slot.find_child("AddButton", true, false) as Button
+		if b != null:
+			b.visible = false
 
 func _make_loot_row(e: LootEntry) -> Button:
 	var row: Button = loot_row_template.duplicate() as Button
@@ -168,7 +171,7 @@ func _open_name_list() -> void:
 	for child: Node in unit_list.get_children():
 		unit_list.remove_child(child)
 		child.queue_free()
-	var start_unit: Character = Main.level.selected_unit
+	var start_unit: Character = _target if _target != null else Main.level.selected_unit
 	var auto_focus_button: Button = null
 	for c: Character in Main.get_party():
 		var b: Button = name_button_template.duplicate() as Button
@@ -227,7 +230,7 @@ func _update_char_panel(c: Character) -> void:
 
 func _fill_action_bar(c: Character) -> void:
 	var slots: Array[Node] = ability_bar.get_children()
-	print("AbilityBar children: ", slots.size(), " | unit: ", c.data.unit_name, " skills: ", c.state.skills.size())
+	#print("AbilityBar children: ", slots.size(), " | unit: ", c.data.unit_name, " skills: ", c.state.skills.size())
 	for i: int in mini(MAX_SLOTS, slots.size()):
 		var slot: Control = slots[i] as Control
 		var icon: TextureRect = slot.find_child("Icon", true, false)
@@ -236,8 +239,8 @@ func _fill_action_bar(c: Character) -> void:
 		if icon == null:
 			push_error("Slot %d missing Icon or Quantity child: %s" % [i, slot.name])
 			continue
-		if i < c.state.skills.size() and c.state.skills[i] != null:
-			var s: Skill = c.state.skills[i]
+		var s: Skill = _slot_skill(c, i)
+		if s != null:
 			icon.texture = s.icon
 			slot.tooltip_text = "%s\n%s" % [s.skill_name, s.tooltip]
 			if quantity != null:
@@ -249,31 +252,67 @@ func _fill_action_bar(c: Character) -> void:
 			if quantity != null:
 				quantity.visible = false
 
+func _slot_skill(c: Character, slot: int) -> Skill:
+	var n: int = CharacterState.MAX_ABILITY_SLOTS
+	if slot < n:
+		if slot < c.state.skills.size():
+			return c.state.skills[slot]
+		return null
+	var j: int = slot - n
+	if j < c.state.items.size():
+		return c.state.items[j]
+	return null
+
+func _slot_action(c: Character, t: LootEntry, slot: int) -> SlotAction:
+	if t.type == LootEntry.Type.WEAPON:
+		return SlotAction.NONE
+	var is_item_slot: bool = slot >= CharacterState.MAX_ABILITY_SLOTS
+	if is_item_slot != (t.type == LootEntry.Type.ITEM):
+		return SlotAction.NONE
+	var loot_skill: Skill = SkillRegistry.get_skill(t.id)
+	if loot_skill == null:
+		return SlotAction.NONE
+	var current: Skill = _slot_skill(c, slot)
+	if current != null and is_item_slot and int(c.state.item_quantities.get(current.skill_id, 0)) <= 0:
+		current = null # a used-up item counts as an empty slot
+	if current == null:
+		return SlotAction.ADD
+	if current.skill_id == loot_skill.skill_id:
+		return SlotAction.ADD if is_item_slot else SlotAction.NONE
+	return SlotAction.REPLACE
+
 func _set_wep_slot(c: Character) -> void:
-	if c.state.weapon != null:
-		weapon_texture.texture = c.state.weapon.weapon_icon
-		weapon_name.text = c.state.weapon.weapon_name
-		weapon_stats_label.text = " %d\n %d\n %d\n %d\n" % [
-		c.state.weapon.damage_modifier,
-		c.state.weapon.min_range,
-		c.state.weapon.max_range,
-		c.state.weapon.weapon_critical,
-	]
-	else:
+	var w: Weapon = c.state.weapon
+	if w == null:
+		w = WeaponRegistry.get_weapon("unarmed")
+	if w == null:
 		weapon_texture.texture = null
 		weapon_name.text = "Unarmed"
-		weapon_stats_label.text = "1\n1\n1\n1\n"
+		weapon_stats_label.text = ""
+		return
+	weapon_texture.texture = w.weapon_icon
+	weapon_name.text = w.weapon_name
+	weapon_stats_label.text = " %d\n %d\n %d\n %d\n" % [
+		w.damage_modifier,
+		w.min_range,
+		w.max_range,
+		w.weapon_critical,
+	]
 
 func _highlight_matching_type(t: LootEntry) -> void:
-	#This disables parts of the char panel based on the loot type selected
 	if t == null:
 		return
 	var is_weapon: bool = t.type == LootEntry.Type.WEAPON
 	_set_enabled(weapon_button, is_weapon)
-	for node: Node in ability_bar.get_children():
-		var slot: Container = node as Container
-		if slot != null:
-			slot.modulate = COLOR_GRAY if is_weapon else Color.WHITE
+	var is_item: bool = t.type == LootEntry.Type.ITEM
+	var slots: Array[Node] = ability_bar.get_children()
+	for i: int in slots.size():
+		var slot: Container = slots[i] as Container
+		if slot == null:
+			continue
+		var is_item_slot: bool = i >= CharacterState.MAX_ABILITY_SLOTS
+		var slot_matches: bool = not is_weapon and (is_item == is_item_slot)
+		slot.modulate = Color.WHITE if slot_matches else COLOR_GRAY
 
 func _set_enabled(b: Button, on: bool) -> void:
 	if b == null:
@@ -287,11 +326,27 @@ func _on_item_given() -> void:
 	#window reads "replace 'current' with 'new'? YES/NO
 	pass
 
-func _on_ability_given(_slot: int) -> void:
-	#this runs when the player clicks the ability slot button
-	#if empty, then give - else, open swap window
-	#window reads "replace 'current' with 'new'? YES/NO
-	pass
+func _on_ability_given(slot: int) -> void:
+	if _selected_loot == null or _target == null:
+		return
+	var s: Skill = SkillRegistry.get_skill(_selected_loot.id)
+	if s == null:
+		return
+	var is_item: bool = _selected_loot.type == LootEntry.Type.ITEM
+	match _slot_action(_target, _selected_loot, slot):
+		SlotAction.ADD:
+			var ok: bool = false
+			if is_item:
+				ok = _target.state.add_item(s, _selected_loot.amount)
+			else:
+				ok = _target.state.add_skill(s)
+			if ok:
+				_give_loot(_selected_loot, _target)
+		SlotAction.REPLACE:
+			_pending_slot = slot
+			print("Replace in slot ", slot, " with ", s.skill_id)
+		SlotAction.NONE:
+			pass
 
 func _on_weapon_button_pressed() -> void:
 	if _selected_loot == null or _target == null:
@@ -430,7 +485,8 @@ func _set_focus_name() -> void:
 func _on_leave_button_pressed() -> void:
 	closed.emit("leave")
 
-
+func _on_close_button_pressed() -> void:
+	closed.emit("leave")
 
 ## Needs to:
 # show window
@@ -440,8 +496,3 @@ func _on_leave_button_pressed() -> void:
 # 
 # hold focus on item when clicked
 # swap inventory for said char
-# 
-
-
-func _on_close_button_pressed() -> void:
-	closed.emit("leave")
