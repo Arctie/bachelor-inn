@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://kgs7bwf1y7n7"]
+
+[ext_resource type="Script" uid="uid://byv46sl2j8qog" path="res://scripts/Other/loot_drop.gd" id="1_v3sid"]
+[ext_resource type="Script" uid="uid://dehnxgks3p7io" path="res://scripts/Other/loot_table.gd" id="2_8ax41"]
+
+[sub_resource type="Resource" id="Resource_v3sid"]
+script = ExtResource("1_v3sid")
+type = 1
+id = "fireball_basic"
+weight = 2.0
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[sub_resource type="Resource" id="Resource_8ax41"]
+script = ExtResource("1_v3sid")
+type = 1
+id = "heal_basic"
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[sub_resource type="Resource" id="Resource_30p1h"]
+script = ExtResource("1_v3sid")
+type = 1
+id = "haste_basic"
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[sub_resource type="Resource" id="Resource_flstm"]
+script = ExtResource("1_v3sid")
+type = 1
+id = "whirlwind"
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[resource]
+script = ExtResource("2_8ax41")
+loot = Array[ExtResource("1_v3sid")]([SubResource("Resource_v3sid"), SubResource("Resource_8ax41"), SubResource("Resource_30p1h"), SubResource("Resource_flstm")])
+metadata/_custom_type_script = "uid://dehnxgks3p7io"
