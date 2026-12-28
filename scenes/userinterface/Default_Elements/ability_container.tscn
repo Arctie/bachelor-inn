@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://do2h656k4iwdd" path="res://art/textures/UI/UI_Dark_Assets.png" id="1_k0w5w"]
 [ext_resource type="Texture2D" uid="uid://chlbluyv7ac22" path="res://art/textures/UI/Ability_Placeholder.png" id="2_ffffi"]
 [ext_resource type="PackedScene" uid="uid://dsai0ncoafm6o" path="res://scenes/userinterface/Default_Elements/ui_button_picker.tscn" id="4_22q3w"]
+[ext_resource type="FontFile" uid="uid://ctd5pba6pfiqk" path="res://art/Fonts/Monocraft.ttc" id="5_nythp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ffffi"]
 atlas = ExtResource("1_k0w5w")
@@ -30,6 +31,7 @@ size_flags_vertical = 4
 script = ExtResource("1_ffffi")
 img = ExtResource("2_ffffi")
 cost = 3
+amount = null
 selected = true
 button_prompt = ""
 
@@ -129,3 +131,42 @@ offset_bottom = 3.0
 grow_horizontal = 0
 grow_vertical = 0
 button_prompt = ""
+
+[node name="Amount_Holder" type="MarginContainer" parent="." unique_id=499729069]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -8.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 11.0
+grow_horizontal = 0
+metadata/_edit_group_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Amount_Holder" unique_id=87557448]
+layout_mode = 2
+texture = ExtResource("1_k0w5w")
+region_rect = Rect2(435, 134, 9, 10)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Amount_Holder" unique_id=225257821]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Amount_Holder/MarginContainer" unique_id=1039381621]
+layout_mode = 2
+
+[node name="Amount" type="Label" parent="Amount_Holder/MarginContainer/CenterContainer" unique_id=1608495993]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_nythp")
+theme_override_font_sizes/font_size = 9
+text = "0"
+horizontal_alignment = 2

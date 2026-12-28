@@ -52,8 +52,8 @@ func build_character_stats(character: Character) -> Dictionary:
 
 #Build character stats in in_game_ui script
 @onready var weapon_container: Control = %WeaponContainer
-@onready var array_ability_container: Array = [%AbilityContainer_1, %AbilityContainer_2, %AbilityContainer_3, %AbilityContainer_4]
-@onready var array_item_containers: Array = [%ItemContainer, %ItemContainer2]
+@onready var array_ability_container: Array[Control] = [%AbilityContainer_1, %AbilityContainer_2, %AbilityContainer_3, %AbilityContainer_4]
+@onready var array_item_containers: Array[Control] = [%ItemContainer, %ItemContainer2]
 @onready var player: Control = %PlayerIcon
 @onready var health_bar: Control = %HealthBar
 @onready var sanity_bar: Control = %SanityBar
@@ -73,14 +73,15 @@ func apply_actions(skills: Array[Skill], items: Array[Skill]) -> void:
 # locked
 # prompt
 
-#ability container get all of type ability and distribute in $BottomBar/HBoxContainer
+#ability container 
 # img 
 # cost
+# amount
 # selected
 # locked
 # prompt
 
-#item container, find all of type item and distribute in $BottomBar/HBoxContainer
+#item container
 # img 
 # cost
 # amount 

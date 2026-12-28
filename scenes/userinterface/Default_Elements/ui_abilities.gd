@@ -12,10 +12,10 @@ extends Control
 	set(value):
 		cost = max(0, value)
 		_build_ap_cost(value)
-#@export var amount: int = 1:
-	#set(value):
-		#amount = max(0, value)
-		#_update_amount()
+@export var amount: int = 1:
+	set(value):
+		amount = max(0, value)
+		_update_amount()
 @export var selected: bool = false:
 	set(value):
 		selected = value
@@ -34,8 +34,8 @@ extends Control
 @onready var pip_holder: HBoxContainer = $ap_cost
 @onready var selected_indicator: CanvasItem = $Selected
 @onready var locked_indicator: CanvasItem = $Locked
-#@onready var amt_holder: Label = %Amount
-#@onready var amt_parent: CanvasItem = $Amount_Holder
+@onready var amt_holder: Label = %Amount
+@onready var amt_parent: CanvasItem = $Amount_Holder
 @onready var button_picker: Control = $Button_Picker
 
 func _ready() -> void:
@@ -52,10 +52,10 @@ func _update_image() -> void:
 	if is_node_ready() and img_container:
 		img_container.texture = img
 		
-#func _update_amount() -> void:
-	#if is_node_ready() and amt_holder:
-		#amt_holder.text = str(amount)
-
+func _update_amount() -> void:
+	if is_node_ready() and amt_holder:
+		amt_holder.text = str(amount)
+		amt_parent.visible = amount > 0
 func _update_selected() -> void:
 	if is_node_ready() and selected_indicator:
 		selected_indicator.visible = selected
@@ -64,7 +64,7 @@ func _update_locked() -> void:
 	if is_node_ready() and locked_indicator:
 		locked_indicator.visible = locked
 		img_container.visible = !locked
-		#amt_parent.visible = !locked
+		amt_parent.visible = !locked
 		pip_holder.visible = !locked
 
 func _build_ap_cost(c: int) -> void:

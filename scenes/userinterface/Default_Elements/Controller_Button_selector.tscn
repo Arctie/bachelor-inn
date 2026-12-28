@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ch5up4sm0faa0"]
+
+[ext_resource type="Script" uid="uid://bubmb14hlvqop" path="res://scripts/Other/Define_Controller_icons.gd" id="1_2dhpl"]
+[ext_resource type="Texture2D" uid="uid://c2on30otnnra8" path="res://art/textures/UI/UI_Controller_Buttons_Atlas.png" id="2_b7e5e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dhpl"]
+atlas = ExtResource("2_b7e5e")
+region = Rect2(0, 0, 16, 16)
+
+[node name="Control" type="Control" unique_id=1926798849]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1904.0
+offset_bottom = -1064.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2dhpl")
+img_tiles = Vector2i(4, 5)
+region_size = Vector2i(16, 16)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=10126990]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = SubResource("AtlasTexture_2dhpl")
