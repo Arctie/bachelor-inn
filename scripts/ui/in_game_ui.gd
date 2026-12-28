@@ -76,7 +76,7 @@ func _on_preview_selected(character: Character) -> void:
 		if character.state.faction == CharacterState.Faction.PLAYER:
 			level.try_select_unit(character) 
 			ribbon.show()
-			ribbon.set_skills(character.state.skills)
+			ribbon.set_skills(character.state.skills, character.state.items)
 		else:
 			return
 
@@ -180,7 +180,7 @@ func _on_character_selected(character: Character) -> void:
 	player_stats.show()
 	#print("DEBUG SELECT:",character.data.unit_name, "effects", character.state.active_effects)
 	ribbon.show()
-	ribbon.set_skills(character.state.skills)
+	ribbon.set_skills(character.state.skills, character.state.items)
 	print("Selected Character passed in: ", character)
 	print("Total previews tracked: ", previews.size())
 	
@@ -227,7 +227,7 @@ func _on_character_stats_changed(character: Character) -> void:
 		#preview.update_effects_ui(character)
 	
 	if character == Main.level.selected_unit:
-		ribbon.set_skills(character.state.skills)
+		ribbon.set_skills(character.state.skills, character.state.items)
 
 
 func _on_party_updated(characters: Array[Character]) -> void:
