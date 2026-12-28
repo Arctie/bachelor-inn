@@ -19,6 +19,10 @@ extends Control
 	set(value):
 		level = value
 		_update_level()
+@export var unit_name: String = "name":
+	set(value):
+		unit_name = value
+		_update_name()
 
 @export var placeholder: CompressedTexture2D = preload("res://art/textures/Placeholder_Portrait_Normal.png")
 @export var ap_full: Texture2D
@@ -28,14 +32,14 @@ extends Control
 @onready var ap_asset: TextureRect = %ap_usable 
 @onready var ap_container: HBoxContainer = $ActionPoints
 @onready var level_container: CanvasItem = %Level
-
+@onready var name_container: Label = $CenterContainer/Name
 func _ready() -> void:
 	if ap_asset:
 		ap_asset.visible = false
 	_update_image()
 	_update_ap()
 	_update_level()
-	
+	_update_name()
 func _update_image() ->void:
 	if is_node_ready() and img_container:
 		img_container.texture = img if img != null else placeholder
@@ -47,6 +51,9 @@ func _update_ap() -> void:
 func _update_level() -> void:
 	if is_node_ready() and level_container:
 		level_container.text = str(level)
+func _update_name() -> void:
+	if is_node_ready():
+		name_container.text = unit_name
 
 func _build_ap(current: int, total: int) -> void:
 	if not is_node_ready() or not ap_container or not ap_asset:

@@ -64,15 +64,12 @@ unique_name_in_owner = true
 layout_mode = 2
 img = SubResource("AtlasTexture_xym2j")
 cost = 2
-amount = 1
 button_prompt = "1"
 
 [node name="AbilityContainer_2" parent="BottomBar/HBoxContainer" unique_id=1979329270 instance=ExtResource("3_6gqrp")]
 unique_name_in_owner = true
 layout_mode = 2
 img = SubResource("AtlasTexture_0c0ce")
-amount = 1
-selected = false
 button_prompt = "2"
 
 [node name="PlayerIcon" parent="BottomBar/HBoxContainer" unique_id=1926412119 instance=ExtResource("4_xym2j")]
@@ -80,14 +77,13 @@ unique_name_in_owner = true
 layout_mode = 2
 img = ExtResource("6_542hs")
 max_ap = 6
+unit_name = "Kar Karesen"
 
 [node name="AbilityContainer_3" parent="BottomBar/HBoxContainer" unique_id=380898064 instance=ExtResource("3_6gqrp")]
 unique_name_in_owner = true
 layout_mode = 2
 img = SubResource("AtlasTexture_iirug")
 cost = 2
-amount = 1
-selected = false
 button_prompt = "3"
 
 [node name="AbilityContainer_4" parent="BottomBar/HBoxContainer" unique_id=420604125 instance=ExtResource("3_6gqrp")]
@@ -95,8 +91,6 @@ unique_name_in_owner = true
 layout_mode = 2
 img = SubResource("AtlasTexture_uh5i7")
 cost = 2
-amount = 1
-selected = false
 button_prompt = "4"
 
 [node name="ItemContainer" parent="BottomBar/HBoxContainer" unique_id=1956792380 instance=ExtResource("6_iirug")]

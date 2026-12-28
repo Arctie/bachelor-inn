@@ -1,3 +1,4 @@
+@tool
 extends Control
 #Naming conventions
 
@@ -60,8 +61,19 @@ func build_character_stats(character: Character) -> Dictionary:
 
 func define_slots() -> void:
 	return
-func apply_stats(built_stats_dict: Dictionary) -> void:
-	return
+func apply_stats(stats: Dictionary) -> void:
+	player.img = stats.portrait
+	player.max_ap = stats.max_ap
+	player.ap = stats.current_ap
+	player.level = stats.level
+	player.name = stats.name
+	
+	health_bar.max_value = stats.max_health
+	health_bar.current = stats.health
+	sanity_bar.max_value = stats.max_sanity
+	sanity_bar.current = stats.sanity
+	apply_actions(stats.skills, stats.items)
+	
 func apply_actions(skills: Array[Skill], items: Array[Skill]) -> void:
 	return
 	
@@ -94,3 +106,4 @@ func apply_actions(skills: Array[Skill], items: Array[Skill]) -> void:
 # max ap
 # ap
 # level
+# name

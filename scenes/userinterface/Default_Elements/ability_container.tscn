@@ -31,8 +31,6 @@ size_flags_vertical = 4
 script = ExtResource("1_ffffi")
 img = ExtResource("2_ffffi")
 cost = 3
-amount = null
-selected = true
 button_prompt = ""
 
 [node name="Not_selected" type="TextureRect" parent="." unique_id=857422573]
@@ -51,6 +49,7 @@ grow_vertical = 2
 texture = SubResource("AtlasTexture_ffffi")
 
 [node name="Selected" type="TextureRect" parent="." unique_id=451136685]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

@@ -12,7 +12,7 @@ extends Control
 	set(value):
 		cost = max(0, value)
 		_build_ap_cost(value)
-@export var amount: int = 1:
+@export var amount: int = 0:
 	set(value):
 		amount = max(0, value)
 		_update_amount()
@@ -44,10 +44,11 @@ func _ready() -> void:
 	
 	_update_image()
 	_build_ap_cost(cost)
-	#_update_amount()
+	_update_amount()
 	_update_selected()
 	_update_locked()
 	_update_button_prompt()
+	
 func _update_image() -> void:
 	if is_node_ready() and img_container:
 		img_container.texture = img
@@ -56,6 +57,7 @@ func _update_amount() -> void:
 	if is_node_ready() and amt_holder:
 		amt_holder.text = str(amount)
 		amt_parent.visible = amount > 0
+		
 func _update_selected() -> void:
 	if is_node_ready() and selected_indicator:
 		selected_indicator.visible = selected
