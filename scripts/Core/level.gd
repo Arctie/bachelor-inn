@@ -1726,7 +1726,12 @@ func _register_chests() -> void:
 			#print("Registered chest at: ", grid_pos, " weapon: ", child.weapon_id)
 
 func find_chest_at(tile: Vector3i) -> Chest:
-	var c: Chest = chests.get(tile, null)
+	var instance:Variant = chests.get(tile, null)
+	if instance == null or not is_instance_valid(instance):
+		chests.erase(tile)
+		return null
+	#var c: Chest = chests.get(tile, null)
+	var c: Chest = instance as Chest
 	if c != null and not c.is_opened and not c.is_looted:
 		return c
 	return null
