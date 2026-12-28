@@ -19,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://cn5pdk1s745tx" path="res://scenes/userinterface/Level/chest_loot_window.tscn" id="17_yuxmn"]
 [ext_resource type="PackedScene" uid="uid://cxrc33gqig64w" path="res://scripts/Other/CombatVFXController.tscn" id="22_dypiu"]
 
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_ynwic"]
+
 [node name="Map3d2" type="Node3D" unique_id=656823534]
 script = ExtResource("1_yuxmn")
 
@@ -45,6 +47,7 @@ region_rect = Rect2(0, 0, 32, 32)
 
 [node name="Walk_Line" type="MeshInstance3D" parent="." unique_id=1163140260]
 visible = false
+mesh = SubResource("ImmediateMesh_ynwic")
 
 [node name="GridOverlays" type="Node3D" parent="." unique_id=1515842119]
 unique_name_in_owner = true
