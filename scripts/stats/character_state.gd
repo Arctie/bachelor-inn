@@ -208,18 +208,34 @@ func tick_effects_end_round(owner: Character) -> void:
 			active_effects.remove_at(i)
 			print("Effect removed: ", effect.get("id", "unknown"))
 
-func add_item(skill: Skill, amount: int = -1) -> bool:
-	if skill == null or not skill.has_quantity:
+func add_skill(s: Skill) -> bool:
+	if s == null or s.has_quantity:
 		return false
-	var qty: int = amount if amount > 0 else skill.base_quantity
-	if skills.has(skill):
-		item_quantities[skill.skill_id] = int(item_quantities.get(skill.skill_id, 0)) + qty
-		return true
-	if skills.size() >= 5:
+	if _has_skill_id(skills, s.skill_id):
 		return false
-	skills.append(skill)
-	item_quantities[skill.skill_id] = qty
+	if skills.size() >= MAX_ABILITY_SLOTS:
+		return false
+	skills.append(s)
 	return true
+
+func add_item(s: Skill, amount: int = -1) -> bool:
+	if s == null or not s.has_quantity:
+		return false
+	var qty: int = amount if amount > 0 else s.base_quantity
+	if _has_skill_id(items, s.skill_id):
+		item_quantities[s.skill_id] = int(item_quantities.get(s.skill_id, 0)) + qty
+		return true
+	if items.size() >= MAX_ITEM_SLOTS:
+		return false
+	items.append(s)
+	item_quantities[s.skill_id] = qty
+	return true
+
+func _has_skill_id(list: Array[Skill], id: String) -> bool:
+	for s: Skill in list:
+		if s != null and s.skill_id == id:
+			return true
+	return false
 
 static func make_active_effect(skill: Skill, caster: Object) -> Dictionary:
 	return {
