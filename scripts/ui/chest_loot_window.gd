@@ -441,3 +441,7 @@ func _on_leave_button_pressed() -> void:
 # hold focus on item when clicked
 # swap inventory for said char
 # 
+
+
+func _on_close_button_pressed() -> void:
+	closed.emit("leave")
