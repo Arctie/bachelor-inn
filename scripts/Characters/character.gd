@@ -217,7 +217,7 @@ func calc_derived_stats() -> void:
 	var was_full_health := state.current_health >= state.max_health
 	var was_full_sanity := state.current_sanity >= state.max_sanity
 	
-	state.defense = 4 + data.endurance
+	state.defense = 1 + data.endurance
 	state.resistance = 4 + floor(data.focus / 2.0) + floor(data.endurance / 2.0)
 	state.max_health = 4 + data.endurance + floor(data.strength / 2.0);
 	state.max_sanity = 20 + state.resistance + data.mind
