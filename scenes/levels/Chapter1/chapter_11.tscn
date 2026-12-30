@@ -345,9 +345,7 @@ spot_angle = 15.399274
 [node name="Teleporter" parent="Teleporters" parent_id_path=PackedInt32Array(1793230163) index="1" unique_id=845671447 instance=ExtResource("7_vtll4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 2, -17)
 linked_teleporter = NodePath("../Teleporter2")
-teleporter_grid_position = Vector3i(119, 3, -17)
 
 [node name="Teleporter2" parent="Teleporters" parent_id_path=PackedInt32Array(1793230163) index="2" unique_id=19486336 instance=ExtResource("7_vtll4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139, 3, -29)
 linked_teleporter = NodePath("../Teleporter")
-teleporter_grid_position = Vector3i(142, 3, -29)
