@@ -1,13 +1,19 @@
 [gd_resource type="Resource" script_class="Skill" format=3 uid="uid://b6okon5l2nwou"]
 
 [ext_resource type="Script" uid="uid://c3p07am3ababr" path="res://scripts/stats/skill.gd" id="1_hjawq"]
+[ext_resource type="Texture2D" uid="uid://d0o3l0nn5g8ta" path="res://art/textures/Orb.png" id="1_su6fq"]
 
 [resource]
 script = ExtResource("1_hjawq")
 skill_id = "healing_potion_basic"
-skill_name = "Small Healing Potion"
+skill_name = "Minor Healing Potion"
+tooltip = "A small healing potion that heals 3 health."
+icon = ExtResource("1_su6fq")
 effect_mods = {
 &"current_health": 3
 }
+max_range = 1
 target_faction = 3
+cooldown_duration_turns = 2
+has_quantity = true
 metadata/_custom_type_script = "uid://c3p07am3ababr"

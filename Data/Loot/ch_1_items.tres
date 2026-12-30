@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://dqr6gc8yytobv"]
+
+[ext_resource type="Script" uid="uid://byv46sl2j8qog" path="res://scripts/Other/loot_drop.gd" id="1_yf6tt"]
+[ext_resource type="Script" uid="uid://dehnxgks3p7io" path="res://scripts/Other/loot_table.gd" id="2_rhxc7"]
+
+[sub_resource type="Resource" id="Resource_yf6tt"]
+script = ExtResource("1_yf6tt")
+id = "bomb_basic"
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[sub_resource type="Resource" id="Resource_rhxc7"]
+script = ExtResource("1_yf6tt")
+id = "throwing_knife_basic"
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[sub_resource type="Resource" id="Resource_i4dao"]
+script = ExtResource("1_yf6tt")
+id = "healing_potion_basic"
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[resource]
+script = ExtResource("2_rhxc7")
+loot = Array[ExtResource("1_yf6tt")]([SubResource("Resource_yf6tt"), SubResource("Resource_rhxc7"), SubResource("Resource_i4dao")])
+metadata/_custom_type_script = "uid://dehnxgks3p7io"

@@ -11,7 +11,7 @@ region = Rect2(184, 56, 8, 8)
 
 [resource]
 script = ExtResource("1_ojpj5")
-skill_id = "whirlwind"
+skill_id = "whirlwind_basic"
 skill_name = "Whirlwind Attack"
 tooltip = "Whirl your weapon around you, attack all adjacent tiles."
 icon = SubResource("AtlasTexture_lpa0g")

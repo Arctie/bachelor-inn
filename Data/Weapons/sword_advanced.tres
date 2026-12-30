@@ -8,9 +8,9 @@
 script = ExtResource("1_jprid")
 weapon_id = "sword_advanced"
 weapon_name = "Longsword"
-weapon_tooltip = "A honed longsword in fairly good condition.."
+weapon_tooltip = "A honed longsword in fairly good condition which deals 10 damage."
 weapon_icon = ExtResource("2_q2unb")
 audio_attack = ExtResource("1_javs3")
-damage_modifier = 6
+damage_modifier = 10
 is_melee = true
 metadata/_custom_type_script = "uid://hhe2ydney01y"

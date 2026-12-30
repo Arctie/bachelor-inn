@@ -9,6 +9,7 @@
 script = ExtResource("1_e3fg3")
 weapon_id = "bow_basic"
 weapon_name = "Wooden Bow"
+weapon_tooltip = "A small bow that deals 6 damage."
 weapon_icon = ExtResource("4_oso0p")
 vfx_scene = ExtResource("2_2iway")
 audio_attack = ExtResource("1_qala5")
