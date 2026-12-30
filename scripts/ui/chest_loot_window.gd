@@ -4,7 +4,7 @@ class_name ChestLootWindow
 signal entry_selected(entry: LootEntry)
 signal name_selected(c: Character)
 
-enum SlotAction { NONE, ADD, REPLACE }
+enum SlotAction { NONE, ADD, REPLACE, KNOWN }
 
 const COLOR_BETTER: Color = Color(0.4, 0.7, 1.0)
 const COLOR_WORSE: Color = Color(1.0, 0.4, 0.4)
@@ -62,6 +62,7 @@ func _prepare_add_buttons() -> void:
 		var b: Button = slots[i].find_child("AddButton", true, false) as Button
 		if b != null:
 			b.pressed.connect(_on_ability_slot_pressed.bind(i))
+			b.add_theme_color_override("font_disabled_color", Color(0.8, 0.8, 0.8))
 
 func _update_slot_buttons(c: Character, t: LootEntry) -> void:
 	if t == null:
@@ -73,8 +74,17 @@ func _update_slot_buttons(c: Character, t: LootEntry) -> void:
 			continue
 		var action: SlotAction = _slot_action(c, t, i)
 		b.visible = action != SlotAction.NONE
-		b.text = "Replace" if action == SlotAction.REPLACE else "Add"
-
+		#b.disabled = action == SlotAction.KNOWN #"Replace" if action == SlotAction.REPLACE else "Add"
+		#print("slot ", i, " action=", action, " text=", b.text, " visible=", b.visible)
+		match action:
+			SlotAction.REPLACE:
+				b.text = "Replace"
+			SlotAction.KNOWN:
+				b.text = "Already\nknown"
+			_:
+				b.text = "Add"
+		print("slot ", i, " action=", action, " text=", b.text, " visible=", b.visible)
+		
 func _give_loot(entry: LootEntry, unit: Character) -> void:
 	entry.resolved = true
 	entry.taken = true
@@ -273,12 +283,16 @@ func _slot_action(c: Character, t: LootEntry, slot: int) -> SlotAction:
 	if loot_skill == null:
 		return SlotAction.NONE
 	var current: Skill = _slot_skill(c, slot)
+	if not is_item_slot and c.state.has_skill_id(c.state.skills, t.id):
+		if current != null and current.skill_id == t.id:
+			return SlotAction.KNOWN
+		return SlotAction.NONE
 	if current != null and is_item_slot and int(c.state.item_quantities.get(current.skill_id, 0)) <= 0:
-		current = null # a used-up item counts as an empty slot
+		current = null
 	if current == null:
 		return SlotAction.ADD
 	if current.skill_id == loot_skill.skill_id:
-		return SlotAction.ADD if is_item_slot else SlotAction.NONE
+		return SlotAction.ADD
 	return SlotAction.REPLACE
 
 func _set_wep_slot(c: Character) -> void:
@@ -345,7 +359,7 @@ func _on_ability_given(slot: int) -> void:
 		SlotAction.REPLACE:
 			_pending_slot = slot
 			print("Replace in slot ", slot, " with ", s.skill_id)
-		SlotAction.NONE:
+		SlotAction.NONE, SlotAction.KNOWN:
 			pass
 
 func _on_weapon_button_pressed() -> void:

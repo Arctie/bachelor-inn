@@ -17,8 +17,8 @@ region = Rect2(208, 48, 7, 7)
 [resource]
 script = ExtResource("1_wxe0v")
 skill_id = "heal_basic"
-skill_name = "heal basic"
-tooltip = "Heals the target units health."
+skill_name = "Minor Heal"
+tooltip = "Heals the target unit for 3 health."
 icon = SubResource("AtlasTexture_bj1s2")
 Vfx_Scene = ExtResource("1_bj1s2")
 effect_mods = {

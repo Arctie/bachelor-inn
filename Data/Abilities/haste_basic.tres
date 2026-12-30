@@ -18,7 +18,7 @@ region = Rect2(200, 48, 8, 7)
 [resource]
 script = ExtResource("1_xcv5g")
 skill_id = "haste_basic"
-skill_name = "haste_basic"
+skill_name = "Minor Haste"
 tooltip = "Increases the movement range of a target unit."
 icon = SubResource("AtlasTexture_7cx8k")
 Vfx_Scene = ExtResource("1_udv1o")

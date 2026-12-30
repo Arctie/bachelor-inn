@@ -211,7 +211,7 @@ func tick_effects_end_round(owner: Character) -> void:
 func add_skill(s: Skill) -> bool:
 	if s == null or s.has_quantity:
 		return false
-	if _has_skill_id(skills, s.skill_id):
+	if has_skill_id(skills, s.skill_id):
 		return false
 	if skills.size() >= MAX_ABILITY_SLOTS:
 		return false
@@ -226,7 +226,7 @@ func add_item(s: Skill, amount: int = -1) -> bool:
 		if int(item_quantities.get(items[i].skill_id, 0)) <= 0:
 			item_quantities.erase(items[i].skill_id)
 			items.remove_at(i)
-	if _has_skill_id(items, s.skill_id):
+	if has_skill_id(items, s.skill_id):
 		item_quantities[s.skill_id] = int(item_quantities.get(s.skill_id, 0)) + qty
 		return true
 	if items.size() >= MAX_ITEM_SLOTS:
@@ -235,7 +235,7 @@ func add_item(s: Skill, amount: int = -1) -> bool:
 	item_quantities[s.skill_id] = qty
 	return true
 
-func _has_skill_id(list: Array[Skill], id: String) -> bool:
+func has_skill_id(list: Array[Skill], id: String) -> bool:
 	for s: Skill in list:
 		if s != null and s.skill_id == id:
 			return true
