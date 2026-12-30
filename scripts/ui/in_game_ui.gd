@@ -287,6 +287,15 @@ func remove_character_preview(character: Character) -> void:
 		entity_ui.queue_free()
 	_refresh_topbar_layout()
 
+func clear_dead_previews() -> void:
+	for c: Variant in previews.keys():
+		if not is_instance_valid(c) or not c.state.is_alive:
+			var entity_ui: Variant = previews[c]
+			if is_instance_valid(entity_ui):
+				entity_ui.queue_free()
+			previews.erase(c)
+	_refresh_topbar_layout()
+
 func _on_end_turn_button_pressed() -> void:
 	if not Main.level.is_player_turn and not Main.level.is_divine_turn:
 		return
