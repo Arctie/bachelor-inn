@@ -241,6 +241,24 @@ func has_skill_id(list: Array[Skill], id: String) -> bool:
 			return true
 	return false
 
+func replace_skill(index: int, s: Skill) -> Skill:
+	if s == null or s.has_quantity or index < 0 or index >= skills.size():
+		return null
+	if has_skill_id(skills, s.skill_id):
+		return null
+	var old: Skill = skills[index]
+	skills[index] = s
+	return old
+
+func replace_item(index: int, s: Skill, amount: int = -1) -> Skill:
+	if s == null or not s.has_quantity or index < 0 or index >= items.size():
+		return null
+	var old: Skill = items[index]
+	item_quantities.erase(old.skill_id)
+	items[index] = s
+	item_quantities[s.skill_id] = amount if amount > 0 else s.base_quantity
+	return old
+
 static func make_active_effect(skill: Skill, caster: Object) -> Dictionary:
 	return {
 		"skill": skill,

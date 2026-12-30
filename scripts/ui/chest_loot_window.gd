@@ -358,9 +358,41 @@ func _on_ability_given(slot: int) -> void:
 				_give_loot(_selected_loot, _target)
 		SlotAction.REPLACE:
 			_pending_slot = slot
-			print("Replace in slot ", slot, " with ", s.skill_id)
+			_open_skill_swap_panel(_slot_skill(_target, slot), s)
 		SlotAction.NONE, SlotAction.KNOWN:
 			pass
+
+func _open_skill_swap_panel(current: Skill, incoming: Skill) -> void:
+	var cur_qty: int = -1
+	if current.has_quantity:
+		cur_qty = int(_target.state.item_quantities.get(current.skill_id, 0))
+	var new_qty: int = -1
+	if incoming.has_quantity:
+		new_qty = _selected_loot.amount if _selected_loot.amount > 0 else incoming.base_quantity
+	_fill_swap_box(current_stats, current, cur_qty)
+	_fill_swap_box(new_stats, incoming, new_qty)
+	swap_panel.show()
+	await get_tree().process_frame
+	confirm_button.grab_focus()
+
+func _fill_swap_box(box: VBoxContainer, s: Skill, qty: int) -> void:
+	for child: Node in box.get_children():
+		box.remove_child(child)
+		child.queue_free()
+	var icon: TextureRect = TextureRect.new()
+	icon.texture = s.icon
+	icon.custom_minimum_size = Vector2(64, 64)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	box.add_child(icon)
+	var title: Label = Label.new()
+	title.text = s.skill_name if qty < 0 else "%s x%d" % [s.skill_name, qty]
+	box.add_child(title)
+	var desc: Label = Label.new()
+	desc.text = s.tooltip
+	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc.custom_minimum_size = Vector2(200, 0)
+	box.add_child(desc)
 
 func _on_weapon_button_pressed() -> void:
 	if _selected_loot == null or _target == null:
@@ -451,13 +483,46 @@ func _on_confirm_button_pressed() -> void:
 	swap_panel.hide()
 	if _selected_loot == null:
 		return
-	var w: Weapon = WeaponRegistry.get_weapon(_selected_loot.id)
-	if w != null:
-		_equip_weapon(w)
+	if _selected_loot.type == LootEntry.Type.WEAPON:
+		var w: Weapon = WeaponRegistry.get_weapon(_selected_loot.id)
+		if w != null:
+			_equip_weapon(w)
+	else:
+		_confirm_skill_replace()
 
 func _on_cancel_button_pressed() -> void:
 	swap_panel.hide()
-	weapon_button.grab_focus()
+	if _selected_loot != null and _selected_loot.type != LootEntry.Type.WEAPON and _pending_slot >= 0:
+		var b: Button = ability_bar.get_child(_pending_slot).find_child("AddButton", true, false) as Button
+		if b != null:
+			b.grab_focus()
+	else:
+		weapon_button.grab_focus()
+	_pending_slot = -1
+
+func _confirm_skill_replace() -> void:
+	if _selected_loot == null or _target == null or _pending_slot < 0:
+		return
+	var s: Skill = SkillRegistry.get_skill(_selected_loot.id)
+	var old: Skill = _slot_skill(_target, _pending_slot)
+	if s == null or old == null:
+		return
+	var is_item: bool = _selected_loot.type == LootEntry.Type.ITEM
+	var old_qty: int = int(_target.state.item_quantities.get(old.skill_id, 0))
+	var replaced: Skill = null
+	if is_item:
+		replaced = _target.state.replace_item(_pending_slot - CharacterState.MAX_ABILITY_SLOTS, s, _selected_loot.amount)
+	else:
+		replaced = _target.state.replace_skill(_pending_slot, s)
+	if replaced == null:
+		return
+	var back: LootEntry = LootEntry.new()
+	back.type = LootEntry.Type.ITEM if is_item else LootEntry.Type.SKILL
+	back.id = replaced.skill_id
+	back.amount = old_qty if is_item and old_qty > 0 else 1
+	_entries.append(back)
+	_pending_slot = -1
+	_give_loot(_selected_loot, _target)
 
 func _tint(l: Label, new_val: int, old_val: int, higher_is_better: bool) -> void:
 	if new_val == old_val:
