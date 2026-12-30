@@ -243,17 +243,23 @@ randomize_loot = true
 loot_table = ExtResource("27_sydwe")
 
 [node name="Chest5" parent="Chests" parent_id_path=PackedInt32Array(2019346901) index="4" unique_id=903149754 instance=ExtResource("5_wexu5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.5, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.5, -5)
 randomize_loot = true
 loot_table = ExtResource("27_wlkka")
 fixed_loot = Array[ExtResource("28_ou7x1")]([SubResource("Resource_tb544")])
 
-[node name="Chest6" parent="Chests" parent_id_path=PackedInt32Array(2019346901) index="5" unique_id=119395926 instance=ExtResource("5_wexu5")]
+[node name="Chest8" parent="Chests" parent_id_path=PackedInt32Array(2019346901) index="5" unique_id=898429650 instance=ExtResource("5_wexu5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.5, -5)
+randomize_loot = true
+loot_table = ExtResource("27_sydwe")
+fixed_loot = Array[ExtResource("28_ou7x1")]([SubResource("Resource_tb544")])
+
+[node name="Chest6" parent="Chests" parent_id_path=PackedInt32Array(2019346901) index="6" unique_id=119395926 instance=ExtResource("5_wexu5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 0.5, -3)
 randomize_loot = true
 loot_table = ExtResource("27_sydwe")
 
-[node name="Chest7" parent="Chests" parent_id_path=PackedInt32Array(2019346901) index="6" unique_id=1998577080 instance=ExtResource("5_wexu5")]
+[node name="Chest7" parent="Chests" parent_id_path=PackedInt32Array(2019346901) index="7" unique_id=1998577080 instance=ExtResource("5_wexu5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.5, -5)
 randomize_loot = true
 loot_table = ExtResource("29_wbk7d")

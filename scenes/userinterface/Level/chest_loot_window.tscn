@@ -288,7 +288,7 @@ layout_mode = 2
 size_flags_vertical = 0
 stretch_mode = 5
 
-[node name="Quanity" type="Label" parent="VBoxContainer/HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot1/VBoxContainer" unique_id=310728271]
+[node name="Quantity" type="Label" parent="VBoxContainer/HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot1/VBoxContainer" unique_id=310728271]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
@@ -315,7 +315,7 @@ layout_mode = 2
 size_flags_vertical = 0
 stretch_mode = 5
 
-[node name="Quanity" type="Label" parent="VBoxContainer/HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=183134658]
+[node name="Quantity" type="Label" parent="VBoxContainer/HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot2/VBoxContainer" unique_id=183134658]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
@@ -342,7 +342,7 @@ layout_mode = 2
 size_flags_vertical = 0
 stretch_mode = 5
 
-[node name="Quanity" type="Label" parent="VBoxContainer/HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=626028237]
+[node name="Quantity" type="Label" parent="VBoxContainer/HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot3/VBoxContainer" unique_id=626028237]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
@@ -369,7 +369,7 @@ layout_mode = 2
 size_flags_vertical = 0
 stretch_mode = 5
 
-[node name="Quanity" type="Label" parent="VBoxContainer/HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=1498074800]
+[node name="Quantity" type="Label" parent="VBoxContainer/HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot4/VBoxContainer" unique_id=1498074800]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
@@ -396,7 +396,7 @@ layout_mode = 2
 size_flags_vertical = 0
 stretch_mode = 5
 
-[node name="Quanity" type="Label" parent="VBoxContainer/HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=717729248]
+[node name="Quantity" type="Label" parent="VBoxContainer/HBoxContainer/CharacterPanel/StatWindow/AbilityBar/Slot5/VBoxContainer" unique_id=717729248]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
