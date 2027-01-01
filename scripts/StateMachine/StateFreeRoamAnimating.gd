@@ -30,7 +30,7 @@ func exit(_level: Node) -> void:
 	print("EXIT STATE: StateFreeRoamAnimating.")
 	AudioManager2d.stop_character_loop()
 
-func _handle_input(_level: Node, event: InputEvent) -> void:
+func _handle_input(_level: Node, _event: InputEvent) -> void:
 	# Block all input when animating
 	pass
 

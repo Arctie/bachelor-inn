@@ -41,7 +41,7 @@ func enter(level: Node) -> void:
 	#Main.level.ribbon.set_roaming_attack_visible(true)
 	#print("Selected unit is: ", _leader, ". And camera is following.")
 
-func exit(level: Node) -> void:
+func exit(_level: Node) -> void:
 	print("EXIT STATE: StateFreeRoaming")
 
 func _set_path(pos: Vector3i) -> void:
@@ -73,7 +73,7 @@ func _pick_leader() -> Character:
 	return null
 
 func set_leader(leader: Character) -> Character:
-	var _leader: Character = leader
+	_leader = leader
 	return leader
 
 func _next_leader() -> void:

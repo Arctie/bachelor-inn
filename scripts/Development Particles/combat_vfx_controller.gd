@@ -58,7 +58,7 @@ func play_skill(result : AttackResult) -> void:
 			vfx.queue_free()
 	return
 
-func spawn_vfx_at(vfx_scene: PackedScene, position: Vector3i, show_hit_effects: bool = false, target: Character = null) -> void:
+func spawn_vfx_at(vfx_scene: PackedScene, position: Vector3i, _show_hit_effects: bool = false, _target: Character = null) -> void:
 	if vfx_scene == null:
 		return
 	var vfx: Node3D = vfx_scene.instantiate()
@@ -70,7 +70,7 @@ func spawn_vfx_at(vfx_scene: PackedScene, position: Vector3i, show_hit_effects: 
 		await get_tree().create_timer(0.5).timeout
 		vfx.queue_free()
 
-func _play_skill_aftereffects(vfx: Node3D, result: AttackResult) -> void:
+func _play_skill_aftereffects(vfx: Node3D, _result: AttackResult) -> void:
 	if vfx.has_method("play"):
 		await vfx.play()
 	else:
@@ -96,15 +96,14 @@ func _spawn_dmg_number_scene(result : AttackResult) -> void:
 ## TODO: 	Expand func spawn_damage_number with paramete rdamage_type 
 ## 			spawn_damage_number(amount: int, position: Vector3, is_critical: bool = false, damage_type) -> void:
 ##			This will add an icon beside the damage numbers
-func spawn_damage_number(amount: int, position: Vector3, is_critical: bool = false) -> void:
+func spawn_damage_number(amount: int, pos: Vector3, is_critical: bool = false) -> void:
 	if not damage_number_scene:
 		return
 	var dmg: Node3D = damage_number_scene.instantiate()
 	#get_tree().current_scene.add_child(dmg)
 	Main.level.add_child(dmg)
-	dmg.global_position = position + Vector3(0, 1, 0)
+	dmg.global_position = pos + Vector3(0, 1, 0)
 	dmg.set_value(amount, is_critical)
-
 
 func _spawn_hit_particles(target : Character) -> void:
 	if not hit_particles_scene:

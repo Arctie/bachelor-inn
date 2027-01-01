@@ -29,10 +29,10 @@ func enter(level: Node) -> void:
 	if not level._level_complete:
 		_next.call()
 
-func exit(level: Node) -> void:
+func exit(_level: Node) -> void:
 	print("EXIT STATE: StateAggroAlert.")
 
-func handle_input(level: Node, event: InputEvent) -> void:
+func handle_input(_level: Node, _event: InputEvent) -> void:
 	pass  # block everything during the alert
 
 func _spawn_alert(level: Node, unit: Character) -> void:

@@ -11,7 +11,7 @@ func _init(inStartPos: Vector3i, inEndPos: Vector3i, inTargetPos: Vector3i, inSk
 	target_pos = inTargetPos
 	skill = inSkill
 	
-func prepare(state: GameState, simulate_only: bool = false) -> void:
+func prepare(state: GameState, _simulate_only: bool = false) -> void:
 	result = AttackResult.new()
 	var y_offset: float = 10.0 if skill.cast_from_divine else 1.0 ## NOTE: Offset should be set on skill, not a state check
 	var caster: Character = state.get_unit(end_pos)
@@ -42,7 +42,7 @@ func prepare(state: GameState, simulate_only: bool = false) -> void:
 	#if skill.effect_mods != null and skill.effect_mods.has("damage") and target != null:
 		#result.damage = skill.effect_mods.get("damage", 0)
 
-func apply_damage(state: GameState, simulate_only: bool = false) -> void:
+func apply_damage(_state: GameState, simulate_only: bool = false) -> void:
 	var caster: Character = result.aggressor
 	for o: SkillOutcome in _outcomes:
 		if simulate_only and (not o.is_primary or o.type == SkillOutcome.Type.EFFECT):

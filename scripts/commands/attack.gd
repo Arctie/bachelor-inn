@@ -31,7 +31,7 @@ func prepare(state : GameState, simulate_only: bool = false) -> void:
 		#weapons
 	var weapon_damage : int;
 	var weapon_crit : int;
-	var weapon_name : String;
+	#var weapon_name : String;
 
 	if aggressor.state.weapon:
 		weapon_damage = aggressor.state.weapon.damage_modifier;

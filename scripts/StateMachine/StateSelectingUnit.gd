@@ -12,7 +12,7 @@ func enter(level: Node) -> void:
 	print("ENTER STATE: StateSelectingUnit. from: ", get_stack())
 	level._clear_selection()
 
-func exit(level: Node) -> void:
+func exit(_level: Node) -> void:
 	print("EXIT STATE: StateSelectingUnit.")
 	pass
 
