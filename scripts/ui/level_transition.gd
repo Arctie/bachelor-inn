@@ -14,7 +14,7 @@ func _setup_ui() -> void:
 	$VBoxContainer/HBoxContainer/FlavorText.text = entry.flavor_text#Main.level_flavor_texts.get(level_name, "")
 	
 	## TODO: FIll in the "card slots" for each unit
-	for c in Main.characters:
+	for c in Main.get_party():
 		if c == null:
 			continue
 		c.state.unspent_attribute_points += c.state.attribute_points_per_level
@@ -24,16 +24,19 @@ func _setup_ui() -> void:
 
 func _on_continue_button_pressed() -> void:
 	print("Continue pressed")
-	for c in Main.characters:
+	for c in Main.get_party():
 		if c == null:
 			continue
 		if c.state.unspent_attribute_points > 0:
 			return
 	Main.transition_screen.queue_free()
 	Main.transition_screen = null
-	Main.next_level()
+	Main.current_game_location = Main.GameLocation.CAMP
+	Main.save.save_progress(Main.current_save_slot, Main.current_level_index +1)
+	Main.go_to_hub_scene()
+	#Main.next_level()
 
 func update_continue_button() -> void:
-	for c in Main.characters:
+	for c in Main.get_party():
 		c.state.level += 1
 		print("Level up! " + c.data.unit_name + " is now level " + str(c.state.level))

@@ -15,8 +15,10 @@ class_name Character
 @onready var audio_player: AudioStreamPlayer3D = $AudioPlayer
 
 @export_category("UI")
-@export var portrait : Texture2D
-@export var portrait_big : Texture2D
+@export var portrait : Texture2D #tanker om at denne bare er players tekstur
+	#get: return data.portrait if data != null else null
+@export var portrait_big : Texture2D #og denne er faktiske big portrait? da kan begge brukes i UI
+	#get: return data.portrait_big if data != null else null
 
 @export_category("Model")
 @export var data : CharacterData
@@ -24,6 +26,7 @@ class_name Character
 @export var scene_id : String = ""
 
 @export var bloodColor : Color
+@export var death_vfx : PackedScene = preload("res://scenes/Development/Particles/Death_Particle.tscn")
 ### SIGNALS
 
 signal sanity_flipped(character: Character)
@@ -53,12 +56,7 @@ var my_outline_material : ShaderMaterial = null
 #region inferred variables
 var camera : Camera3D
 var health_bar : HealthBar
-#var level_up_popup : LevelUpPopUp
-#var skill_choose_popup : SkillChoose
-#var health_bar_ally : HealthBar
-#var health_bar_enemy : HealthBar
 #endregion
-
 
 func play(anim : SpriteAnim) -> void:
 	if anim == null:
@@ -102,11 +100,9 @@ func play(anim : SpriteAnim) -> void:
 	my_outline_material.set_shader_parameter("frame_columns", current_animation.frame_columns)
 	my_outline_material.set_shader_parameter("frame_rows", current_animation.frame_rows)
 
-
 func pause_anim() -> void:
 	audio_player.stop()
 	play(idle_animation)
-
 
 func clone() -> Character:
 	var c := Character.new()
@@ -118,25 +114,23 @@ func clone() -> Character:
 
 	return c
 
-
 func _on_sanity_changed(_in_sanity : int) -> void:
 	if !(state.current_sanity <= 0 and state.is_alive):
 		return
-	
+	## TODO: Use duplicate() state instead of pre_corrupted lines - if we want to carry over stuff.
 	var pos : Vector3i = state.grid_position
 	var pre_corrupted_data : CharacterData = data
 	var pre_corrupted_state : CharacterState = state
-	die(false);
+	die(false); ## NOTE: This triggers
 	var CorruptedChar : Character = Main.level.spawn_corrupted_character(pos)
 	CorruptedChar.data = pre_corrupted_data
 	CorruptedChar.state = pre_corrupted_state
 	CorruptedChar.state.current_health = CorruptedChar.state.max_health
-	CorruptedChar.state.faction = CorruptedChar.state.Faction.ENEMY;
+	CorruptedChar.state.faction = CharacterState.Faction.ENEMY;
 	CorruptedChar.state.is_alive = true;
 	CorruptedChar.state.is_moved = true;
 	CorruptedChar.state.is_ability_used = false;
 	CorruptedChar.data.unit_name += "'thulhu"
-
 
 func get_random_unaquired_skill(ignore_skill : Skill = null) -> Skill:
 	var new_skill : Skill = null;
@@ -155,6 +149,9 @@ func get_random_unaquired_skill(ignore_skill : Skill = null) -> Skill:
 		return ignore_skill;
 	return new_skill;
 
+func _highlight_selected_unit(_c : Character, is_selected : bool) -> void:
+	my_material.set_shader_parameter("is_selected", is_selected)
+	print("Highlighted selected unit")
 
 #func _on_experience_changed(in_experience: int) -> void:
 	#pass
@@ -214,15 +211,13 @@ func get_random_unaquired_skill(ignore_skill : Skill = null) -> Skill:
 #	level_up_popup.strength = data.strength;
 #	level_up_popup.endurance = data.endurance;
 
-
 func calc_derived_stats() -> void:
 	if data == null:
 		return
-	
 	var was_full_health := state.current_health >= state.max_health
 	var was_full_sanity := state.current_sanity >= state.max_sanity
 	
-	state.defense = 4 + data.endurance
+	state.defense = 1 + data.endurance
 	state.resistance = 4 + floor(data.focus / 2.0) + floor(data.endurance / 2.0)
 	state.max_health = 4 + data.endurance + floor(data.strength / 2.0);
 	state.max_sanity = 20 + state.resistance + data.mind
@@ -240,15 +235,20 @@ func calc_derived_stats() -> void:
 		#var weapon_id := get_default_weapon_id()
 		#state.weapon = WeaponRegistry.get_weapon(weapon_id)
 
-
 func update_derived_stats_after_level_up() -> void:
 	calc_derived_stats()
 
 func _ready() -> void:
+	if outline:
+		outline.visible = true #$Outline.visible = true
+	if sprite:
+		sprite.visible = true #$Sprite.visible = true
 	if placeholder_sprite:
-		placeholder_sprite.hide() # TODO: Remove this before release
+		placeholder_sprite.hide() # TODO: Remove the placeholder sprite from base scene before release
 	if state:
 		state.sanity_changed.connect(_on_sanity_changed)
+	if state != null and state.weapon == null and state.faction != CharacterState.Faction.DIVINE:
+		state.weapon = WeaponRegistry.get_weapon("unarmed")
 	calc_derived_stats()
 	if not state.is_playable() and state.faction != CharacterState.Faction.NEUTRAL:
 		state.faction = CharacterState.Faction.ENEMY;
@@ -283,17 +283,26 @@ func move_to(pos: Vector3i, simulate_only: bool = false) -> void:
 		Main.level.occupancy_map.set_cell_item(state.grid_position, grid_code);
 		Main.level.emit_signal("character_stats_changed", self)
 
-
 func reset() -> void:
 	state.is_alive = true;
+	var keys: Array = state.skill_cooldowns.keys()
 	if state.is_playable():
 		state.is_ability_used = false
 		state.movement_points_remaining = state.movement
 		state.action_points_remaining = state.base_action_points
 	show();
 	state.is_moved = false;
+	## Decrease skill cooldown
+	for id: String in keys:
+		state.skill_cooldowns[id] -= 1
+		if state.skill_cooldowns[id] <= 0:
+			state.skill_cooldowns.erase(id)
+	for s: Skill in state.skills:
+		if s == null:
+			continue
+		if s.cooldown_duration_turns > 0:
+			print("Skill: ", s.skill_id, " cooldown remaining: ", state.skill_cooldowns.get(s.skill_id, 0), "/", s.cooldown_duration_turns)
 	Main.level.emit_signal("character_stats_changed", self)
-
 
 ## TODO: Import this to attack.gd?
 func apply_damage(amount: int, simulate_only: bool = false, 
@@ -305,7 +314,7 @@ func apply_damage(amount: int, simulate_only: bool = false,
 		#print("apply_damage - audio_player: ", audio_player, " audio_hurt: ", data.audio_hurt)
 		play_audio_hurt()
 	
-	# Turn hostile if attacked
+	# Turn hostile if attackedcharacter
 	if not simulate_only and state.hostile_when_attacked:
 		if state.faction == CharacterState.Faction.NEUTRAL:
 			state.faction = CharacterState.Faction.ENEMY
@@ -329,37 +338,46 @@ func apply_damage(amount: int, simulate_only: bool = false,
 	if killed:
 		play_audio_death()
 		die(simulate_only)
-
+		
 	return killed
 
 func flash_hit(crit : bool) -> void:
 	if my_material == null:
 		return
-
 	#var color := Vector3(1.0, 1.0, 1.0)
 	var strength := 1.0
-
 	if crit:
 		#color = Vector3(1.0, 0.3, 0.3)
 		strength = 1.0
-
 	#my_material.set_shader_parameter("hit_effect_color", color)
 	my_material.set_shader_parameter("hit_effect", strength)
-
 	var tween := create_tween()
 	tween.tween_property(my_material,"shader_parameter/hit_effect",0.0,0.2)
+	
+func _play_death_vfx() -> void:
+	if not death_vfx:
+		return
+	var vfx := death_vfx.instantiate() as Node3D
+	Main.level.add_child(vfx)
+	vfx.global_position = global_position
+	if vfx.has_method("play"):
+		vfx.play()
 
 func die(simulate_only : bool) -> void:
 	state.is_alive = false
 	if simulate_only == false:
 		#AudioManager2d.play_loop(SoundEffect.SOUND_EFFECT_TYPE.UNIT_DEATH)
+		#Main.divine.divine_resource += 10 TODO: make faction check
 		play_audio_death()
+		_play_death_vfx()
 		Main.level.emit_signal("character_stats_changed", self)
 		Main.level.emit_signal("character_died", self)
 		if state.is_playable():
 			Main.characters.erase(self)
 			Main.active_party.erase(scene_id)
+			Main.full_roster.erase(scene_id)
 		Main.level.characters.erase(self)
+		Main.level.aggroed_enemies.erase(self)
 		Main.level.enemy_characters.erase(self)
 		Main.level.neutral_characters.erase(self)
 		Main.level.player_characters.erase(self)

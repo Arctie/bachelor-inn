@@ -26,11 +26,11 @@ func play_attack(result : AttackResult) -> void:
 func play_skill(result : AttackResult) -> void:
 	if result == null:
 		return
+	if result.vfx_scene == null:
+		return
 	var dmg : int = result.damage if result.damage != null else 0
-	## Moved to cast_skill.gd
-	#if dmg > 0:  #and result.Skill.skill_aoe_shape == Skill.AoEShape.NONE:
-		#_spawn_dmg_number_scene(result)
-		#
+	if dmg == 0 and (result.victim == null or not is_instance_valid(result.victim)):
+		return
 	var effect : PackedScene = result.vfx_scene
 	if effect == null:
 		return
@@ -46,14 +46,6 @@ func play_skill(result : AttackResult) -> void:
 		var tween := vfx.create_tween()
 		tween.tween_property(vfx, "global_position", result.victim.global_position + Vector3(0,0.5,0), 0.25)
 		await tween.finished
-		## Moved to own function
-		#if vfx.has_method("play"):
-			#await vfx.play()
-		#else:
-			#await get_tree().create_timer(0.5).timeout
-			#vfx.queue_free()
-		#_spawn_hit_particles(result.victim)
-		#_trigger_hit_flash(result.victim, result.was_critical)
 		_spawn_hit_particles(result.victim)
 		_trigger_hit_flash(result.victim, result.was_critical)
 		_play_skill_aftereffects(vfx, result)
@@ -66,8 +58,19 @@ func play_skill(result : AttackResult) -> void:
 			vfx.queue_free()
 	return
 
+func spawn_vfx_at(vfx_scene: PackedScene, position: Vector3i, _show_hit_effects: bool = false, _target: Character = null) -> void:
+	if vfx_scene == null:
+		return
+	var vfx: Node3D = vfx_scene.instantiate()
+	Main.level.add_child(vfx)
+	vfx.global_position = position
+	if vfx.has_method("play"):
+		vfx.play()
+	else:
+		await get_tree().create_timer(0.5).timeout
+		vfx.queue_free()
 
-func _play_skill_aftereffects(vfx: Node3D, result: AttackResult) -> void:
+func _play_skill_aftereffects(vfx: Node3D, _result: AttackResult) -> void:
 	if vfx.has_method("play"):
 		await vfx.play()
 	else:
@@ -90,29 +93,27 @@ func _spawn_dmg_number_scene(result : AttackResult) -> void:
 		result.was_critical
 	)
 
-
-func spawn_damage_number(amount: int, position: Vector3, is_critical: bool = false) -> void:
+## TODO: 	Expand func spawn_damage_number with paramete rdamage_type 
+## 			spawn_damage_number(amount: int, position: Vector3, is_critical: bool = false, damage_type) -> void:
+##			This will add an icon beside the damage numbers
+func spawn_damage_number(amount: int, pos: Vector3, is_critical: bool = false) -> void:
 	if not damage_number_scene:
 		return
 	var dmg: Node3D = damage_number_scene.instantiate()
 	#get_tree().current_scene.add_child(dmg)
 	Main.level.add_child(dmg)
-	dmg.global_position = position + Vector3(0, 1, 0)
+	dmg.global_position = pos + Vector3(0, 1, 0)
 	dmg.set_value(amount, is_critical)
-
 
 func _spawn_hit_particles(target : Character) -> void:
 	if not hit_particles_scene:
 		return
-
 	var vfx : Node3D = hit_particles_scene.instantiate()
 	target.add_child(vfx)
 	vfx.position = Vector3.ZERO
-
 	if vfx.has_method("play"):
 		vfx.play()
 
-	
 func _trigger_hit_flash(target : Character, crit : bool) -> void:
 	if target.has_method("flash_hit"):
 		target.flash_hit(crit)
@@ -191,10 +192,7 @@ func _spawn_ranged_attack(attacker : Character, target : Character, result: Atta
 	var projectile_scene: PackedScene = result.vfx_scene if result.vfx_scene != null else ranged_attack_scene
 	if not ranged_attack_scene:
 		return
-	
-	#var projectile := ranged_attack_scene.instantiate()
 	var projectile := projectile_scene.instantiate()
-	#get_tree().current_scene.add_child(projectile)
 	Main.level.add_child(projectile) 
 	
 	var start_pos: = attacker.global_position + Vector3(0, 1, 0)

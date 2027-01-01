@@ -4,7 +4,7 @@ class_name CharacterState
 ## No scene or node access should happen here.
 
 #region enums
-enum Faction { PLAYER, ENEMY, NEUTRAL }
+enum Faction { PLAYER, ENEMY, NEUTRAL, DIVINE }
 enum AIMode { BEHAVIOUR_TREE, MINIMAX }
 enum BTProfile { DEFAULT, BRUTE, SNIPER }
 enum SanityState { CALM, UNEASY, DISTORTED, OBSESSED, DISSOCIATED }
@@ -18,33 +18,39 @@ signal level_changed(new_level: int)
 #endregion
 
 #region variables
-@export var weapon : Weapon = WeaponRegistry.get_weapon("unarmed");
-@export var faction : Faction = Faction.PLAYER;
-@export var connections : Array[int] = [];
-@export var grid_position: Vector3i;
-@export var next_level_experience: int = 1;
-@export var is_alive: bool = true;
-@export var is_moved :bool = false;
-var just_teleported: bool = false
-@export var has_preformed_action :bool = false;
-@export var is_ability_used :bool = false;
-@export var experience := 0 : set = _set_experience	
+@export var weapon: Weapon = null
+@export var faction : Faction = Faction.PLAYER
+@export var connections : Array[int] = []
+@export var grid_position: Vector3i
+@export var next_level_experience: int = 1
+@export var is_alive: bool = true
+@export var is_moved :bool = false
+@export var has_preformed_action :bool = false
+@export var is_ability_used :bool = false
+@export var experience := 0 : set = _set_experience
 @export var level := 1
 @export var attribute_points_per_level : = 3
 @export var unspent_attribute_points : int = 0
 @export var hostile_when_attacked: bool = false
 @export var is_recruitable: bool = false
+var just_teleported: bool = false
 
-# --- SKILLS ---
+# --- ABILITIES & ITEMS ---
 @export var skills: Array[Skill] = []
+@export var items: Array[Skill] = []
 @export var active_effects: Array[Dictionary] = []
+@export var skill_cooldowns: Dictionary = {}
+@export var item_quantities: Dictionary = {}
+const MAX_ABILITY_SLOTS = 4
+const MAX_ITEM_SLOTS = 1
 
 # --- AI / BEHAVIOUR TREE ---
 @export var ai_mode: AIMode = AIMode.BEHAVIOUR_TREE
 @export var bt_profile: BTProfile = BTProfile.DEFAULT
 @export var search_depth: int = 2
 @export var aggro_state: AggroState = AggroState.FROZEN
-@export var aggro_range : int = 10
+@export var aggro_range: int = 6
+@export var aggro_group_index: int = 0 
 @export var patrol_index: int = 0 # Patrol not implemented, and probably will not be due to game play design
 #endregion
 
@@ -61,12 +67,9 @@ var just_teleported: bool = false
 @export var movement_points_remaining : int
 @export var base_action_points : int = 1
 @export var action_points_remaining : int
-@export var item_quantities: Dictionary = {}
+var roam_steps: int = 0 # For tracking spell cool downs in Free Roam state
 #endregion
 
-#var is_initialized: bool = false
-
-		
 #region methods
 func is_ally(in_faction: Faction = Faction.PLAYER) -> bool:
 	return faction == in_faction;
@@ -112,6 +115,7 @@ func apply_skill_effect(skill: Skill) -> void:
 	if skill == null:
 		return
 	var mods: Dictionary = {}
+	## TODO: Add Damage Type Icon to Dictionary 
 	if skill.effect_mods != null:
 		for k:String in skill.effect_mods.keys():
 			if k in ["damage", "dot_tick_damage"]:
@@ -174,8 +178,20 @@ func get_effective_movement() -> int:
 	# Optional: emit signal / set dead flag / etc.
 	# if hp == 0: is_dead = true
 
-## This tics down spells and effects that lasts for more than 1 round.
+func tick_cooldowns() -> void:
+	print("Tick cooldowns called.")
+	for id: String in skill_cooldowns.keys():
+		skill_cooldowns[id] -= 1
+		if skill_cooldowns[id] <= 0:
+			print("Skill cooldown erased. No id fetched.")
+			skill_cooldowns.erase(id)
+
+func clear_cooldowns() -> void:
+	skill_cooldowns.clear()
+	roam_steps = 0
+
 func tick_effects_end_round(owner: Character) -> void:
+## This tics down spells and effects that lasts for more than 1 round.
 	for i in range(active_effects.size() - 1, -1, -1):
 		var effect: Dictionary = active_effects[i]
 		print("Ticking effect: ", effect.get("id", "unknown"), " rounds left: ", effect.get("rounds", 0), " on: ", owner.data.unit_name)
@@ -192,6 +208,57 @@ func tick_effects_end_round(owner: Character) -> void:
 			active_effects.remove_at(i)
 			print("Effect removed: ", effect.get("id", "unknown"))
 
+func add_skill(s: Skill) -> bool:
+	if s == null or s.has_quantity:
+		return false
+	if has_skill_id(skills, s.skill_id):
+		return false
+	if skills.size() >= MAX_ABILITY_SLOTS:
+		return false
+	skills.append(s)
+	return true
+
+func add_item(s: Skill, amount: int = -1) -> bool:
+	if s == null or not s.has_quantity:
+		return false
+	var qty: int = amount if amount > 0 else s.base_quantity
+	for i: int in range(items.size() - 1, -1, -1):
+		if int(item_quantities.get(items[i].skill_id, 0)) <= 0:
+			item_quantities.erase(items[i].skill_id)
+			items.remove_at(i)
+	if has_skill_id(items, s.skill_id):
+		item_quantities[s.skill_id] = int(item_quantities.get(s.skill_id, 0)) + qty
+		return true
+	if items.size() >= MAX_ITEM_SLOTS:
+		return false
+	items.append(s)
+	item_quantities[s.skill_id] = qty
+	return true
+
+func has_skill_id(list: Array[Skill], id: String) -> bool:
+	for s: Skill in list:
+		if s != null and s.skill_id == id:
+			return true
+	return false
+
+func replace_skill(index: int, s: Skill) -> Skill:
+	if s == null or s.has_quantity or index < 0 or index >= skills.size():
+		return null
+	if has_skill_id(skills, s.skill_id):
+		return null
+	var old: Skill = skills[index]
+	skills[index] = s
+	return old
+
+func replace_item(index: int, s: Skill, amount: int = -1) -> Skill:
+	if s == null or not s.has_quantity or index < 0 or index >= items.size():
+		return null
+	var old: Skill = items[index]
+	item_quantities.erase(old.skill_id)
+	items[index] = s
+	item_quantities[s.skill_id] = amount if amount > 0 else s.base_quantity
+	return old
+
 static func make_active_effect(skill: Skill, caster: Object) -> Dictionary:
 	return {
 		"skill": skill,
@@ -204,13 +271,13 @@ static func make_active_effect(skill: Skill, caster: Object) -> Dictionary:
 
 func save() -> Dictionary:
 	# Convert Skill resources -> Array[String] for JSON
-	var ids: Array[String] = []
-	for s: Skill in skills:
-		if s == null:
-			continue
-		if s.skill_id == "":
-			continue
-		ids.append(s.skill_id)
+	#var ids: Array[String] = []
+	#for s: Skill in skills:
+		#if s == null:
+			#continue
+		#if s.skill_id == "":
+			#continue
+		#ids.append(s.skill_id)
 	
 	return {
 		"faction": faction,
@@ -222,7 +289,15 @@ func save() -> Dictionary:
 		"current_health": current_health,
 		"current_sanity": current_sanity,
 		"weapon_id": weapon.weapon_id,
-		"skill_ids" : ids,
+		"skill_ids" : _skill_ids(skills),
+		"item_ids" : _skill_ids(items),
 		"item_quantities": item_quantities
 	}
+func _skill_ids(list: Array[Skill]) -> Array[String]:
+	var ids: Array[String] = []
+	for s: Skill in list:
+		if s == null or s.skill_id == "":
+			continue
+		ids.append(s.skill_id)
+	return ids
 #endregion

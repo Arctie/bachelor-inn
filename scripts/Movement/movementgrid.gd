@@ -42,6 +42,9 @@ func fill_from_commands(commands : Array[Command], state : GameState) -> void:
 		var weight := state.get_tile_cost(command.end_pos)
 		
 		if command is Attack:
+			var victim: Character = state.get_unit(command.attack_pos)
+			if victim != null and not victim.visible:
+				continue
 			tile = GridTile.new(command.attack_pos, GridTile.Type.ATTACK, 9999999)
 		
 		elif command is Heal:
@@ -149,7 +152,7 @@ func get_path(start : Vector3i, goal : Vector3i) -> Array[Vector3i]:
 	return []
 
 static func find_path(start: Vector3i, goal: Vector3i, weights_map: GridMap, occupancy_map: GridMap = null) -> Array[Vector3i]:
-	print("find_path: ", start, " -> ", goal)
+	#print("find_path: ", start, " -> ", goal)
 	var open_set := [start]
 	var came_from := {}
 	var g_score := {start: 0.0}

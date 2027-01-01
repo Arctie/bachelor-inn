@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cir4xc5r5ww1q"]
+
+[ext_resource type="Texture2D" uid="uid://do2h656k4iwdd" path="res://art/textures/UI/UI_Dark_Assets.png" id="1_v342t"]
+[ext_resource type="Script" uid="uid://bghtt8ep468yx" path="res://scenes/userinterface/Default_Elements/ui_percentile_bar.gd" id="1_ye5pj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ye5pj"]
+atlas = ExtResource("1_v342t")
+region = Rect2(466, 139, 4, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qp5cc"]
+atlas = ExtResource("1_v342t")
+region = Rect2(457, 139, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kou3"]
+atlas = ExtResource("1_v342t")
+region = Rect2(462, 139, 4, 5)
+
+[node name="HealthBar" type="Control" unique_id=1056815235]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 58.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ye5pj")
+max_value = 100
+current_value = 55
+metadata/_edit_group_ = true
+
+[node name="prog_bar" type="TextureProgressBar" parent="." unique_id=1190345821]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 55.0
+nine_patch_stretch = true
+stretch_margin_left = 1
+stretch_margin_top = 1
+stretch_margin_right = 1
+stretch_margin_bottom = 1
+texture_under = SubResource("AtlasTexture_ye5pj")
+texture_over = SubResource("AtlasTexture_qp5cc")
+texture_progress = SubResource("AtlasTexture_3kou3")

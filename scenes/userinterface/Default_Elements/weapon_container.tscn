@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://de3v6d8ts70ch"]
+
+[ext_resource type="Texture2D" uid="uid://do2h656k4iwdd" path="res://art/textures/UI/UI_Dark_Assets.png" id="1_0uqe4"]
+[ext_resource type="Script" uid="uid://beiolyfjn3p2n" path="res://scenes/userinterface/Default_Elements/ui_weapons.gd" id="1_mcqx2"]
+[ext_resource type="Texture2D" uid="uid://bonmfg6cbehc6" path="res://art/textures/UI/Weapon_Placeholder.png" id="2_yd1qb"]
+[ext_resource type="PackedScene" uid="uid://dsai0ncoafm6o" path="res://scenes/userinterface/Default_Elements/ui_button_picker.tscn" id="3_yd1qb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcqx2"]
+atlas = ExtResource("1_0uqe4")
+region = Rect2(576, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1m6r"]
+atlas = ExtResource("1_0uqe4")
+region = Rect2(576, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i40h8"]
+atlas = ExtResource("1_0uqe4")
+region = Rect2(576, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwulq"]
+atlas = ExtResource("1_0uqe4")
+region = Rect2(576, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yd1qb"]
+atlas = ExtResource("1_0uqe4")
+region = Rect2(423, 138, 4, 6)
+
+[node name="WeaponContainer" type="Control" unique_id=1794763874]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_mcqx2")
+img = ExtResource("2_yd1qb")
+button_prompt = "E"
+
+[node name="Container" type="TextureRect" parent="." unique_id=137386907]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_mcqx2")
+
+[node name="Selected" type="TextureRect" parent="." unique_id=501487342]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_w1m6r")
+
+[node name="Locked" type="TextureRect" parent="." unique_id=1171310230]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_i40h8")
+
+[node name="Container2" type="TextureRect" parent="." unique_id=1472027184]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_vwulq")
+
+[node name="Weapon" type="TextureRect" parent="." unique_id=1423669721]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_yd1qb")
+stretch_mode = 3
+
+[node name="Button_Picker" parent="." unique_id=1082681709 instance=ExtResource("3_yd1qb")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+offset_left = -8.0
+offset_top = -9.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 0
+grow_vertical = 0
+button_prompt = ""
+
+[node name="ap_cost" type="HBoxContainer" parent="." unique_id=661709439]
+custom_minimum_size = Vector2(22, 6)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -15.0
+offset_top = -5.0
+offset_right = 7.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="ap_pip" type="TextureRect" parent="ap_cost" unique_id=286035376]
+visible = false
+layout_mode = 2
+texture = SubResource("AtlasTexture_yd1qb")

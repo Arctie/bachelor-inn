@@ -1,13 +1,16 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://bvybjxd018cdo"]
 
+[ext_resource type="AudioStream" uid="uid://m1ijwg4l7qht" path="res://audio/Weapons/SwordAttack.wav" id="1_javs3"]
 [ext_resource type="Script" uid="uid://hhe2ydney01y" path="res://scripts/stats/weapon.gd" id="1_jprid"]
 [ext_resource type="Texture2D" uid="uid://ddogsq0mua2ft" path="res://art/textures/cursor_sword.png" id="2_q2unb"]
 
 [resource]
 script = ExtResource("1_jprid")
 weapon_id = "sword_advanced"
-weapon_name = "A strong longsword."
+weapon_name = "Longsword"
+weapon_tooltip = "A honed longsword in fairly good condition which deals 10 damage."
 weapon_icon = ExtResource("2_q2unb")
-damage_modifier = 6
+audio_attack = ExtResource("1_javs3")
+damage_modifier = 10
 is_melee = true
 metadata/_custom_type_script = "uid://hhe2ydney01y"

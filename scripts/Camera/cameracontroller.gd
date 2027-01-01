@@ -1,8 +1,5 @@
-# Author: Alan & Alexander
-
-## Class to control a camera.
-## Design is to set a destination to the
-class_name CameraController extends Node3D
+extends Node3D
+class_name CameraController 
 
 @onready var _pre_drag_mouse_pos : Vector2 = get_viewport().get_mouse_position()
 
@@ -10,6 +7,7 @@ class_name CameraController extends Node3D
 @onready var springarm : Node3D = %Springarm
 @onready var camera : Camera3D = %Camera
 @onready var pivot : Node3D = %Pivot
+@export var freeroam_springarm_length: float = 15.0
 #endregion
 
 #region Variables
@@ -24,6 +22,7 @@ enum CameraStates {
 	FOCUS_UNIT, ## interpolating to a unit
 	LOCKED, ## Camera will not recieve new positions, but will interpolate to existing targets
 	NOT_IN_LEVEL,
+	FREE_ROAM
 }
 var _camera_mode : CameraStates = CameraStates.NOT_IN_LEVEL;
 var _unlock_camera_mode : CameraStates = _camera_mode
@@ -137,12 +136,17 @@ func _toggle_tactical_view(event: InputEvent) -> void:
 		_tactical_view = true
 		_stored_angle = pivot.rotation
 		_pivot_target_transform.basis = Basis.from_euler(_TACTICAL_ANGLE)
-#endregion
 
+func move_camera_in_freemode(input: Vector3i, speed: float) -> void:
+	#your_camera.get_global_transform().basis.z
+	#Z in basis is your Vector3 forward.
+	#camera.world_position += input * speed
+	pass
+#endregion
 
 #region _process
 func _process(delta: float) -> void:
-	if(_camera_mode == CameraStates.FOCUS_UNIT):
+	if(_camera_mode == CameraStates.FOCUS_UNIT or _camera_mode == CameraStates.FREE_ROAM):
 		_process_focus_unit(delta)
 	if(_camera_mode == CameraStates.FREE):
 		_process_input_pivot(delta)
@@ -150,7 +154,6 @@ func _process(delta: float) -> void:
 	delta = min(delta, 0.04)
 	_process_springarm(delta)
 	_process_pivot(delta)
-
 
 func _process_pivot(delta: float) -> void:
 	var weight: float = 1 - pow(_lerp_weight, delta)
@@ -177,12 +180,10 @@ func _process_springarm(delta: float) -> void:
 	var weight: float = 1 - pow(_lerp_weight, delta)
 	springarm.transform.origin = springarm.transform.origin.lerp(Vector3(0, 0, _springarm_target_length), weight)
 
-
 func _process_focus_unit(_dt: float) -> void:
-	if(_focused_unit == null):
+	if not is_instance_valid(_focused_unit):
 		return
 	set_pivot_target_translate(_focused_unit.transform.origin)
-
 
 #region _process_input
 func _process_input_pivot(delta: float) -> void:
@@ -218,7 +219,6 @@ func _process_input_springarm(delta: float) -> void:
 	add_springarm_target_length(_zoom_factor)
 	_zoom_factor = 0
 #endregion
-#endregion
 
 #region Setup functions
 func setup_minmax_positions(minimum_x: float, maximum_x: float, minimum_z: float, maximum_z: float) -> void:
@@ -226,6 +226,27 @@ func setup_minmax_positions(minimum_x: float, maximum_x: float, minimum_z: float
 	_pivot_max_x = maximum_x
 	_pivot_min_z = minimum_z
 	_pivot_max_z = maximum_z
+
+func start_roaming(unit: Node3D) -> void:
+	if freeze_camera_mode or not is_instance_valid(unit):
+		return
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_stop_drag()
+	if _tactical_view:
+		_tactical_view = false
+		_pivot_target_transform.basis = Basis.from_euler(_stored_angle)
+	_zoom_factor = 0.0
+	_focused_unit = unit
+	_camera_mode = CameraStates.FREE_ROAM
+	set_springarm_length(freeroam_springarm_length)
+
+func set_roam_target(unit: Node3D) -> void:
+	if _camera_mode == CameraStates.FREE_ROAM and is_instance_valid(unit):
+		_focused_unit = unit
+
+func end_roaming() -> void:
+	if _camera_mode == CameraStates.FREE_ROAM:
+		_camera_mode = CameraStates.FREE
 
 ##TODO
 #func setup_springarm()
@@ -235,11 +256,9 @@ func setup_minmax_positions(minimum_x: float, maximum_x: float, minimum_z: float
 #region Camera functions
 func make_current() -> void:
 	camera.make_current()
-	
-	
+
 func clear_current() -> void:
 	camera.clear_current()
-
 
 ## Returns a 3D position in world space, that is the result of projecting 
 ## a point on the Viewport rectangle by the inverse camera projection. 
@@ -403,6 +422,8 @@ func focus_camera(unit: Node3D) -> bool:
 
 
 func free_camera() -> void:
+	if _camera_mode == CameraStates.FREE_ROAM:
+		return
 	if freeze_camera_mode:
 		return
 	_camera_mode = CameraStates.FREE

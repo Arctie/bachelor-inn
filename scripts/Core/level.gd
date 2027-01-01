@@ -19,11 +19,13 @@ signal ability_used
 signal character_stats_changed(character: Character)
 signal party_updated(characters: Array[Character])
 signal character_died(character: Character)
-#region end
+#endregion
 
 @onready var combat_vfx : CombatVFXController = $CombatVFXController
 @export var level_name: String
+@export var chapter_level: int = 1
 @export var level_music: MusicTrack.TRACK_TYPE = MusicTrack.TRACK_TYPE.LEVEL_DEFAULT
+@export var Do_Draw_Line: bool = true
 #@export var level_music: AudioStream
 
 var ai_controller: AIController = AIController.new()
@@ -44,28 +46,37 @@ var state_machine: StateMachine
 @onready var cursor_boot : Texture2D = preload("res://art/textures/cursor_boot.png") #
 @onready var cursor_wand : Texture2D = preload("res://art/textures/cursor_wand.png")
 var _last_hovered_pos: Vector3i = Vector3i(-999, -999, -999)
-#region end
+#endregion
 
 @onready var terrain_map: GridMap = %TerrainGrid
 @onready var occupancy_map: GridMap = %OccupancyOverlay
 @onready var movement_map: GridMap = %MovementOverlay
 @onready var movement_weights_map: GridMap = %MovementWeightsGrid
 @onready var trigger_map: GridMap = %TriggerOverlay
-@onready var path_map: GridMap = $PathOverlay
-@onready var fog_map: GridMap = $FogOverlay
+@onready var path_map: GridMap = %PathOverlay
+@onready var fog_map: GridMap = %FogOverlay
 var aoe_preview_map: GridMap
 
-@onready var turn_transition: CanvasLayer = $TurnTransition/CanvasLayer
-@onready var turn_transition_animation_player: AnimationPlayer = $TurnTransition/AnimationPlayer
-@onready var player_label: Label = $TurnTransition/CanvasLayer/VBoxContainer/ColorRect3/playerLabel
-@onready var enemy_label: Label = $TurnTransition/CanvasLayer/VBoxContainer/ColorRect3/enemyLabel
+@onready var story_cards: StoryCards = %StoryCards
+@onready var objective_complete_popup: ObjectiveCompletePopup = %ObjectiveCompletePopup
+@onready var turn_transition: CanvasLayer = $UI_Elements/TurnTransition/CanvasLayer
+@onready var turn_transition_animation_player: AnimationPlayer = $UI_Elements/TurnTransition/AnimationPlayer
+@onready var player_label: Label = $UI_Elements/TurnTransition/CanvasLayer/VBoxContainer/ColorRect3/playerLabel
+@onready var enemy_label: Label = $UI_Elements/TurnTransition/CanvasLayer/VBoxContainer/ColorRect3/enemyLabel
+@onready var divine_label: Label = $UI_Elements/TurnTransition/CanvasLayer/VBoxContainer/ColorRect3/divineLabel
+#@onready var item_loot_popup: ItemLootPopup = %ItemLootPopup
+@onready var loot_pop_up_item: ItemLootPopup = %LootPopUpItem
+@onready var chest_loot_window: ChestLootWindow = %ChestLootWindow
 
-var _level_complete : bool = false
+var _level_complete: bool = false
+var objectives_met: bool = false
 var level_has_victory_trigger: bool = false
-var has_window_open : bool = false
+var has_window_open: bool = false
 var mission_context: MissionContext = MissionContext.new()
 var player_characters: Array[Character] = []   # refs to Main.characters, placed this level
 var enemy_characters: Array[Character] = []    # enemies, destroyed at level end
+var aggroed_enemies: Array[Character] = [] 	   # List of currently aggressive enemies
+var pending_alert: Array[Character] = []       # Agressive state just flipped - waiting for feedback
 var neutral_characters: Array[Character] = []  # escorts, NPCs etc
 var characters: Array[Character] = []          # all of the above combined, for systems that need everything
 
@@ -76,7 +87,8 @@ var skill_caster: Character = null
 var skill_target_pos: Vector3i 
 var is_choosing_skill_target: bool = false
 var is_choosing_skill_attack_origin: bool = false
-var valid_skill_target_tiles: Dictionary = {} 
+var valid_skill_target_tiles: Dictionary = {}
+var valid_attack_tiles: Dictionary = {}
 var completed_moves :Array[Command];
 var triggered_positions: Array[Vector3i] = [] ## NOTE: For avoiding double triggers with TriggerOverlay and Dialogic
 
@@ -91,10 +103,10 @@ const GHOST_ENEMY: PackedScene  = preload("res://scenes/Characters/Enemy/Ghost_E
 const HORROR_ENEMY: PackedScene = preload("res://scenes/Characters/Enemy/Horror_Scene.tscn")
 const CORRUPTED_PLAYER_RED: PackedScene = preload("res://scenes/Characters/Enemy/Char_Corrupted_Player_Orange.tscn")
 const PORTRAIT_POPUP = preload("res://scenes/userinterface/Level/PortraitPopUp.tscn")
-const LOOT_POP_UP = preload("res://scenes/userinterface/Level/LootPopUp.tscn")
+const LOOT_POP_UP = preload("res://scenes/userinterface/Level/LootPopUpWeapon.tscn")
 const SKILL_POP_UP = preload("res://scenes/userinterface/Level/SkillPopUp.tscn")
 const GAME_OVER = preload("res://scenes/states/game_over.tscn")
-const FADE_OVERLAY = preload("res://scenes/userinterface/Level/fade_to_black.tscn")
+#const FADE_OVERLAY = preload("res://scenes/userinterface/Level/fade_to_black.tscn")
 const PAUSE_MENU = preload("res://scenes/states/pause_menu.tscn")
 const HEALTH_BAR_ENEMY := preload("res://scenes/userinterface/Level/health_bar_enemy_overhead.tscn")
 var enemy_registry: EnemyRegistry = load("res://Data/Characters/CurrentEnemyRegistry.tres")
@@ -103,13 +115,15 @@ var loot_popup : LootPopup
 var skill_loot_popup : SkillPopup
 var pause_menu: PauseMenu
 var game_over_screen: CanvasLayer
-var fade_overlay: CanvasLayer
-#region end
+#var fade_overlay: CanvasLayer
+#endregion
 
 var game_state : GameState;
 var animation_path :Array[Vector3];
 var patrol_paths: Dictionary[String, PatrolPath] = {}
 var chests: Dictionary = {}
+var pending_chest: Chest = null
+var pending_teleporter: Teleporter = null
 #var pending_chest_weapon: Weapon = null
 var is_in_menu: bool = false
 var active_move: Command
@@ -117,7 +131,9 @@ var moves_stack: Array[Command]
 
 var current_moves: Array[Command]
 var is_player_turn: bool = true
+var is_divine_turn: bool = false
 var unit_pos: Vector3
+var divine_cast_position: Vector3i = Vector3i(-999, -999, -999)
 var player_code: int = 0
 var player_code_done: int = 3
 var enemy_code: int = 1
@@ -164,7 +180,26 @@ func _ready() -> void:
 	
 	await get_tree().process_frame
 	_debug_terrain()
-	state_machine.transition_to(StateTurnTransition.new(true))
+	## Change this to StateStoryCards
+	state_machine.transition_to(StateStoryCards.new(story_cards, false))
+	#state_machine.transition_to(StateTurnTransition.new(true))
+	
+	## FOR TESTING ##
+	_test_loot_table()
+	## TESTING END ##
+
+func _test_loot_table() -> void:
+	var table: LootTable = load("res://Data/Loot/ch_1_loot_table.tres")
+	if table == null:
+		print("LOOT TEST: table not found, check the path")
+		return
+
+	for i in 10:
+		var entries: Array[LootEntry] = table.roll_loot(1)
+		var ids: Array[String] = []
+		for e: LootEntry in entries:
+			ids.append("%d:%s" % [e.type, e.id])
+		print("chest ", i, ": ", ids)
 
 func _set_up_grids() -> void:
 	cursor.hide()
@@ -185,10 +220,16 @@ func _set_up_grids() -> void:
 	aoe_preview_map = path_map.duplicate()
 	aoe_preview_map.clear()
 	add_child(aoe_preview_map)
-
+	for c: Character in player_characters:
+		if is_instance_valid(c) and c.state.is_alive:
+			select_unit(c)
+			print("Selected the unit: ", c.data.unit_name, " in level's ready()")
+			break
 	Dialogic.signal_event.connect(_on_dialogic_signal)
 
 func _place_player_units() -> void:
+	print("_place_player_units - Main.characters size: ", Main.characters.size())
+	var party: Array[Character] = get_party_characters()
 	var spawn_points: Array[Vector3i] = occupancy_map.get_used_cells()
 	var characters_placed := 0
 	#print("Loading new level, number of playable characters: ", Main.characters.size())
@@ -198,14 +239,19 @@ func _place_player_units() -> void:
 		if get_unit_name(pos) != "00_Unit":
 			occupancy_map.set_cell_item(pos, GridMap.INVALID_CELL_ITEM)
 			continue
-		if characters_placed >= Main.characters.size():
+		if characters_placed >= party.size():
 			occupancy_map.set_cell_item(pos, GridMap.INVALID_CELL_ITEM)
 			continue
-		var new_unit: Character = Main.characters[characters_placed]
+		var new_unit: Character = party[characters_placed]
 		characters_placed += 1
 		new_unit.camera = get_viewport().get_camera_3d()
 		new_unit.position = grid_to_world(pos)
 		new_unit.state.grid_position = pos
+		new_unit.show()
+		for c: Character in Main.characters:
+			if is_instance_valid(c) and not party.has(c):
+				c.hide()
+				c.position = Vector3(0, -100, 0)
 		new_unit.state.is_moved = false
 		new_unit.state.is_ability_used = false
 		if new_unit.get_parent() != Main.world:
@@ -214,20 +260,22 @@ func _place_player_units() -> void:
 			new_unit.sanity_flipped.connect(_on_character_sanity_flipped)
 		player_characters.append(new_unit)
 		characters.append(new_unit)
-		
-	for c in player_characters:
-		print("Player audio check - ", c.data.unit_name, 
-			  " audio_player: ", c.audio_player,
-			  " audio_hurt: ", c.data.audio_hurt)
+	
+	## NOTE: PRINT TESTing
+	#for c in player_characters:
+		#print("Player audio check - ", c.data.unit_name, 
+			  #" audio_player: ", c.audio_player,
+			  #" audio_hurt: ", c.data.audio_hurt)
 
 func _register_enemies() -> void:
 	for child in find_children("*", "Character", true, false):
-		print("Enemy found: ", child.name, 
-		  " scene_id: ", child.scene_id,
-		  " data: ", child.data,
-		  " audio_hurt: ", child.data.audio_hurt if child.data else "no data")
+		#print("Enemy found: ", child.name, 
+		  #" scene_id: ", child.scene_id,
+		  #" data: ", child.data,
+		  #" audio_hurt: ", child.data.audio_hurt if child.data else "no data")
 		if not child is Character or child.state == null:
 			continue
+		#print(child.name, " group: ", child.state.aggro_group_index)
 		if child.scene_id != "":
 			if enemy_registry.enemies.has(child.scene_id):
 				var char_def: EnemyDefinitions = enemy_registry.enemies[child.scene_id]
@@ -284,9 +332,9 @@ func _set_up_ui() -> void:
 	game_over_screen.hide()
 	add_child(game_over_screen)
 	
-	fade_overlay = FADE_OVERLAY.instantiate()
+	#fade_overlay = FADE_OVERLAY.instantiate()
 	#fade_overlay.hide()
-	add_child(fade_overlay)
+	#add_child(fade_overlay)
 	
 	get_viewport().gui_release_focus() 
 
@@ -343,8 +391,12 @@ func get_selectable_characters() -> Array[Character]:
 	#return result
 	return unmoved if not unmoved.is_empty()  else result
 
+func get_party_characters() -> Array[Character]:
+	return Main.get_party()
 
 func select_next_character() -> void:
+	if state_machine.current is StateDivineTurn:
+		return
 	var list := get_selectable_characters()
 	#print("select_next_character - list size: ", list.size(), " selected: ", selected_unit.data.unit_name if selected_unit else "null")
 	if list.is_empty():
@@ -383,8 +435,9 @@ func get_grid_cell_from_mouse() -> Vector3i:
 		var y: int = int(floor(check_pos.y / cell_size.y))
 		var z: int = int(floor(check_pos.z / cell_size.z))
 		var candidate: Vector3i = Vector3i(x, y, z)
-
-		if movement_weights_map.get_used_cells().has(candidate):
+		
+		#if movement_weights_map.get_used_cells().has(candidate):
+		if movement_weights_map.get_cell_item(candidate) != GridMap.INVALID_CELL_ITEM:
 			best_cell = candidate
 			is_best_cell = true
 			break
@@ -436,6 +489,19 @@ func get_trigger_name(pos : Vector3) -> String:
 	
 	return trigger_map.mesh_library.get_item_name(trigger_id)
 
+func get_melee_neighbour_tiles(origin: Vector3i) -> Array[Vector3i]:
+	var out: Array[Vector3i] = []
+	for dx: int in [-1, 0, 1]:
+		for dz: int in [-1, 0, 1]:
+			if dx == 0 and dz == 0:
+				continue
+			for t: Vector3i in game_state.get_tiles_at_xz(origin.x + dx, origin.z + dz):
+				if absi(t.y - origin.y) <= 1:
+					out.append(t)
+	return out
+
+func get_loot_chapter() -> int:
+	return maxi(chapter_level, 1)
 
 func _show_attack_tiles(pos: Vector3i) -> void:
 	is_choosing_skill_attack_origin = true
@@ -467,6 +533,8 @@ func _show_attack_tiles(pos: Vector3i) -> void:
 
 func _show_skill_origin_tiles(target_pos: Vector3i, skill: Skill) -> void:
 	path_map.clear()
+	if skill_caster == null:
+		return
 	var reachable: Array[Vector3i] = []
 	for cmd in current_moves:
 		if cmd is Move:
@@ -483,8 +551,15 @@ func _show_skill_origin_tiles(target_pos: Vector3i, skill: Skill) -> void:
 		path_map.set_cell_item(tile, 0)
 
 func _can_handle_input(event: InputEvent) -> bool:
-	if not is_player_turn:
-		return false	
+	if _level_complete:
+		return false
+	if is_divine_turn:
+		if not (state_machine.current is StateDivineTurn or
+				state_machine.current is StateChoosingSkillTarget or
+				state_machine.current is StateChoosingSkillOrigin):
+					return false
+	if not is_player_turn and not is_divine_turn:
+		return false
 	if state_machine.current is StateAnimating:
 		return false
 	if is_in_menu:
@@ -496,10 +571,9 @@ func _can_handle_input(event: InputEvent) -> bool:
 			return false
 		if Input.is_action_pressed("enable_dragging"):
 			return false
-		#if get_grid_cell_from_mouse() == Vector3i(-999, -999, -999):
-			#return false
+		if get_grid_cell_from_mouse() == Vector3i(-999, -999, -999):
+			return false
 	return true
-
 
 func _update_cursor(pos: Vector3i) -> void:
 	var world_pos := grid_to_world(pos)
@@ -508,18 +582,15 @@ func _update_cursor(pos: Vector3i) -> void:
 
 
 func _handle_skill(pos : Vector3i) -> void:
+	#print("_handle_skill called from: ", get_stack())
+	## NOTE: _handle_skill() is dead. Replaced by statemachine.
 	var used_skill : Skill = active_skill
 	var caster: Character = skill_caster
-	# Normalize to same plane your maps/skills use
-	##TODO make _handle_skill use height. Fixed?
-	#var p := Vector3i(pos.x, 0, pos.z)
-	
 	var p : Vector3i = Vector3i(pos)
 	var target: Character = get_unit(p)
-		
-	print("SKILL CLICK p=", p,
-			" in_valid=", valid_skill_target_tiles.has(p),
-			" target=", target)
+	#print("SKILL CLICK p=", p,
+			#" in_valid=", valid_skill_target_tiles.has(p),
+			#" target=", target)
 	
 	## checks to see if skills should be cancelled
 	var exit_skill : bool = false
@@ -538,15 +609,11 @@ func _handle_skill(pos : Vector3i) -> void:
 		return
 	
 	## begin executing skill, flag caster as 'has used ability'
-	print("Casting ", used_skill.skill_id, " from ", skill_caster.data.unit_name, " to ", target.data.unit_name if target != null else "ground")
-	#var caster : Character = skill_caster
+	#print("Casting ", used_skill.skill_id, " from ", skill_caster.data.unit_name, " to ", target.data.unit_name if target != null else "ground")
 	if used_skill.uses_action:
 		caster.state.is_ability_used = true
-		# cast a signal to Ribbon here to gray out ability bar
-		print("emitting ability_used signal")
 		emit_signal("ability_used")
 		emit_signal("character_stats_changed", skill_caster)
-		#print("Flag set, is_ability_used: ", caster.state.is_ability_used)
 		
 	## Take all the stuff and compile a list of the results as AttackResult! 
 	var result: AttackResult = AttackResult.new()
@@ -558,10 +625,10 @@ func _handle_skill(pos : Vector3i) -> void:
 		result.damage = used_skill.effect_mods.get("damage", 0)
 	
 	## VFX - Show visual
-	print("Skill result - aggressor: ", result.aggressor)
-	print("Skill result - victim: ", result.victim)
-	print("Skill result - vfx_scene: ", result.vfx_scene)
-	print("Skill result - damage: ", result.damage)
+	#print("Skill result - aggressor: ", result.aggressor)
+	#print("Skill result - victim: ", result.victim)
+	#print("Skill result - vfx_scene: ", result.vfx_scene)
+	#print("Skill result - damage: ", result.damage)
 	await combat_vfx.play_skill(result)
 	
 	## Apply damage to primary target
@@ -573,36 +640,30 @@ func _handle_skill(pos : Vector3i) -> void:
 	if target != null and used_skill.effect_mods != null and used_skill.effect_mods.has("current_health"):
 		var heal := int(used_skill.effect_mods["current_health"])
 		target.state.current_health = min(target.state.current_health + heal, target.state.max_health)#(dmg, false, skill_caster, used_skill.skill_name)
-		print("Healed ", target.data.unit_name, " to ", target.state.current_health, "/", target.state.max_health)
+		#print("Healed ", target.data.unit_name, " to ", target.state.current_health, "/", target.state.max_health)
 		emit_signal("character_stats_changed", target)
-	
-
-	
-	## TODO: fix crash here if used_skill is null
-	#var used_action : bool = used_skill.uses_action
 	
 	## AoE does not mean every spell cast is AoE, it just checks for AoE effects
 	var aoe_tiles := _get_aoe_tiles(p, used_skill, caster)
-	print("AoE center: ", p, " shape: ", used_skill.aoe_shape, " size: ", used_skill.aoe_size, " tiles: ", aoe_tiles.size())
+	#print("AoE center: ", p, " shape: ", used_skill.aoe_shape, " size: ", used_skill.aoe_size, " tiles: ", aoe_tiles.size())
 	for aoe_pos in aoe_tiles:
 		if aoe_pos == p:
 			continue
 		var aoe_target: Character = get_unit(aoe_pos)
-		## TODO: Change this 'aoe_target == null' if we want to be able to cast skills on ground.
-		print("  tile: ", aoe_pos, " target: ", aoe_target)
+		#print("  tile: ", aoe_pos, " target: ", aoe_target)
 		if aoe_target == null: 
 			continue
 		if not _is_valid_target(aoe_target, used_skill, skill_caster):
 			print("  invalid target")
 			continue
 		if used_skill.effect_mods != null and used_skill.effect_mods.has("damage"):
-			print("Applying damage to: ", aoe_target.data.unit_name)
+			#print("Applying damage to: ", aoe_target.data.unit_name)
 			var dmg := int(used_skill.effect_mods["damage"])
 			aoe_target.apply_damage(dmg, false, skill_caster, used_skill.skill_name)
 			if aoe_pos != p:
 				combat_vfx.spawn_damage_number(dmg, aoe_target.global_position)
 		if used_skill.effect_mods != null and used_skill.effect_mods.has("current_health"):
-			print("Healing ", aoe_target.data.unit.name)
+			#print("Healing ", aoe_target.data.unit.name)
 			var heal := int(used_skill.effect_mods["current_health"])
 			aoe_target.state.current_health = min(aoe_target.state.current_health + heal, aoe_target.state.max_health)
 		
@@ -621,13 +682,15 @@ func _handle_skill(pos : Vector3i) -> void:
 		#print("Item used: ", used_skill.skill_id, " remaining: ", caster.state.item_quantities[used_skill.skill_id])
 
 	_exit_skill_target_mode()
-	print("is_ability_used after exit: ", caster.state.is_ability_used)
+	#print("is_ability_used after exit: ", caster.state.is_ability_used)
 	if is_instance_valid(caster):
 		state_machine.transition_to(StateSelectingMove.new())
 	else:
 		state_machine.transition_to(StateSelectingUnit.new())
 
 func _handle_attack_choice(pos: Vector3i) -> void:
+	#print("handle_attack_choise in level.gd called from", get_stack())
+	## TODO: refactor into StateChoosingAttack
 	active_move.end_pos = pos
 	moves_stack.append(active_move)
 	
@@ -657,8 +720,7 @@ func can_handle_ui_input() -> bool:
 	var valid_states: Array[Script] = [
 		StateSelectingUnit, 
 		StateSelectingMove, 
-		StateChoosingAttack, 
-		StateChoosingSkill, 
+		StateChoosingAttack,
 		StateChoosingSkillTarget,
 		StateChoosingSkillOrigin
 		]
@@ -671,15 +733,37 @@ func can_handle_ui_input() -> bool:
 
 
 func try_select_unit(unit: Character) -> void:
-	print("try_select_unit: ", unit.data.unit_name, " can_handle: ", can_handle_ui_input())
+	if state_machine.current is StateDivineTurn:
+		return
+	if state_machine.current is StateFreeRoaming:
+		(state_machine.current as StateFreeRoaming).set_leader(unit)
+		last_selected_unit = unit
+		state_machine.transition_to(StateFreeRoaming.new())
+		#select_unit(unit)
+		return
+	if state_machine.current is StateFreeRoamAnimating:
+		return          # ignore portrait clicks while the party is walking
 	if not can_handle_ui_input():
 		return
 	select_unit(unit)
 
-
 func select_unit(unit: Character) -> void:
+	#print("select_unit called - current state: ", state_machine.current.get_script().resource_path if state_machine.current else "null")
+	#print("select_unit called from: ", get_stack())
+	if is_divine_turn:
+		return
+	if state_machine.current is StateDivineTurn:
+		return
+	if state_machine.current is StateChoosingSkillTarget:
+		return
+	if state_machine.current is StateChoosingSkillOrigin:
+		return
+	if state_machine.current is StateFreeRoaming:
+		return
+	if state_machine.current is StateFreeRoamAnimating:
+		return
 	# Switching unit
-	#_clear_selection()
+	_clear_selection()
 	
 	last_selected_unit = unit
 	selected_unit = unit
@@ -695,15 +779,31 @@ func select_unit(unit: Character) -> void:
 	# Adding 'true' as a 3rd arg in fill_from_commands exludes attacks
 	# current_moves = MoveGenerator.generate(selected_unit, game_state, true)
 	movement_grid.fill_from_commands(current_moves, game_state)
-
+	#Highlight selected will give them a outline
+	selected_unit._highlight_selected_unit(selected_unit, true)
+	
+	if Main.level.level_name.begins_with("tutorial") == true:
+		#print("Level name matches: ", Main.level.name)
+		Tutorial.tutorial_unit_selected()
+	## DIALOGIC
+	#if (Main.level.name == "tutorial_1"):
+	#	print("DIALOGIC TEST")
+	#	Dialogic.start_timeline("tutorialpc2")
+	#get_viewport().gui_release_focus()
+	# Set character set_shader_parameter("is_selected", True)
+	
 
 func _handle_player_click(pos: Vector3i) -> void:
+	if state_machine.current is StateDivineTurn:
+		return
 	unit_pos = pos
 	movement_map.clear()
 	select_unit(get_unit(pos))
 
 
 func _handle_action_tile_click(pos: Vector3i) -> String:
+	#if state_machine.current is StateDivineTurn:
+		#return
 	active_move = null
 
 	var found_move : Move = null
@@ -714,13 +814,13 @@ func _handle_action_tile_click(pos: Vector3i) -> String:
 			found_move = cmd
 		elif cmd is Attack and cmd.attack_pos == pos:
 			found_attack = cmd
-	print("Clicked: ", pos, " found_move: ", found_move != null, " found_attack: ", found_attack != null)
+	#print("Clicked: ", pos, " found_move: ", found_move != null, " found_attack: ", found_attack != null)
 	movement_map.clear()
 
 	# MOVE HAS PRIORITY
 	if found_move != null:
-		print("Executing MOVE to: ", pos, " total_cost: ", found_move.total_cost)
-		print("Current MP before: ", selected_unit.state.movement_points_remaining)
+		#print("Executing MOVE to: ", pos, " total_cost: ", found_move.total_cost)
+		#print("Current MP before: ", selected_unit.state.movement_points_remaining)
 		# Deduct movement points (MP) from chosen move 
 		if selected_unit.state.is_playable():
 			selected_unit.state.movement_points_remaining -= found_move.total_cost
@@ -731,11 +831,11 @@ func _handle_action_tile_click(pos: Vector3i) -> String:
 		path_map.clear()
 		#var cost: int = MoveGenerator.get_move_cost(level.active_move.start_pos, level.active_move.end_pos, level.game_state)
 		#level.selected_unit.state.movement_points_remaining -= cost
-		print("Current MP afer: ", selected_unit.state.movement_points_remaining)
+		#print("Current MP afer: ", selected_unit.state.movement_points_remaining)
 		return "move"
 
 	elif found_attack != null:
-		print("Executing ATTACK on: ", pos)
+		#print("Executing ATTACK on: ", pos)
 		active_move = found_attack
 		_show_attack_tiles(pos)
 		return "attack"
@@ -743,11 +843,13 @@ func _handle_action_tile_click(pos: Vector3i) -> String:
 
 
 func _clear_selection() -> void:
-	emit_signal("character_deselected")		#Hides UI of ribbon and preview
-	emit_signal("enemy_deselected")			#Unused
+	emit_signal("character_deselected")
+	emit_signal("enemy_deselected")
 	_exit_skill_target_mode()
 	movement_map.clear()
 	path_map.clear()
+	if is_instance_valid(selected_unit):
+		selected_unit._highlight_selected_unit(selected_unit, false)
 	selected_unit = null
 	cursor.hide()
 
@@ -784,18 +886,28 @@ func _input(event: InputEvent) -> void:
 					func() -> void: 
 						if is_player_turn and not (state_machine.current is StateAnimating): 
 							game_over_screen._load_retry())
+				#KEY_H:
+					#var ui: Control = get_tree().get_first_node_in_group("ui_controller")
+					#if ui._is_hidden:
+						#ui.hide()
+					#else:
+						#ui.show()
 				KEY_ESCAPE:
 					if _level_complete or has_window_open:
 						print("Pressed ESC while another window is open.")
 						pass
-					elif state_machine.current is StateMenu:
+					elif state_machine.current is StateInPauseMenu:
 						pass
 					elif state_machine.current is StateAnimating:
 						pass
 					elif state_machine.current is StateLevelComplete:
 						pass
+					elif state_machine.current is StateChoosingSkillOrigin:
+						pass
+					elif state_machine.current is StateChoosingSkillTarget:
+						pass
 					else:
-						state_machine.push(StateMenu.new())
+						state_machine.push(StateInPauseMenu.new())
 						get_viewport().set_input_as_handled() ## block multiple instances of input
 		
 		else:
@@ -856,7 +968,7 @@ func create_path(start : Vector3i, end : Vector3i) -> void:
 	#
 	##var path := movement_grid.get_path(start, end)
 	var path: Array[Vector3i] = MovementGrid.find_path(start, end,movement_weights_map, occupancy_map)
-	print("create_path result: ", path.size(), " points")
+	#print("create_path result: ", path.size(), " points")
 	#print("Path found: ", path.size(), " points from ", start, " to ", end)
 	#print("movement_grid used_cells: ", movement_grid.used_cells.size())
 
@@ -886,34 +998,36 @@ func reset_all_units() -> void:
 
 func MoveSingleAI() -> void:
 	print("MoveSingleAI() in level.gd called. Routing to ai_controller.run_enemy_turn()")
-	await ai_controller.run_enemy_turn(self)
+	await AIController.run_enemy_turn(self)
 
 func _continue_enemy_turn() -> void:
 	print("_continue_enemy_turn() in level.gd called. Routing to ai_controller.run_enemy_turn()")
-	await ai_controller.run_enemy_turn(self)
+	await AIController.run_enemy_turn(self)
+	#await ai_controller.run_enemy_turn(self)
 
-func _end_enemy_turn() -> void:
-	tick_all_units_end_round()
-	for c in characters:
-		if c == null:
-			continue
-		emit_signal("character_stats_changed", c)
-	reset_all_units()
-	is_player_turn = true
-	check_aggro()
-	hide_inactive_characters()
-	camera_controller.free_camera()
-	state_machine.transition_to(StateTurnTransition.new(true))
+#func _end_enemy_turn() -> void:
+	#tick_all_units_end_round()
+	#for c in characters:
+		#if c == null:
+			#continue
+		#emit_signal("character_stats_changed", c)
+	#reset_all_units()
+	#is_player_turn = true
+	#check_aggro()
+	#hide_inactive_characters()
+	#camera_controller.free_camera()
+	#state_machine.transition_to(StateTurnTransition.new(true))
 
 func check_trigger_conditions() -> void:
 	if selected_unit == null:
 		return
-	
 	var pos := selected_unit.state.grid_position
-	var cell_item := occupancy_map.get_cell_item(pos)
-	
-	if cell_item != player_code and cell_item != player_code_done:
-		return
+	var roaming: bool = state_machine.current is StateFreeRoaming \
+			or state_machine.current is StateFreeRoamAnimating
+	if not roaming:
+		var cell_item := occupancy_map.get_cell_item(pos)
+		if cell_item != player_code and cell_item != player_code_done:
+			return
 	
 	## Trigger check if a player has landed ontop of a trigger
 	if get_trigger_name(pos) == "02_Trigger2": ## This is interact trigger
@@ -929,8 +1043,8 @@ func check_trigger_conditions() -> void:
 	elif get_trigger_name(pos) == "04_Trigger4":
 		if not selected_unit:
 			return
-		_recruit_neutral_units()
 		print("Recruit trigger activated.")
+		_recruit_neutral_units()
 	elif get_trigger_name(pos) == "00_Victory":
 		print("Victory tile triggered by: ", selected_unit.data.unit_name if selected_unit else "null")
 		if not selected_unit:
@@ -939,6 +1053,7 @@ func check_trigger_conditions() -> void:
 		if objectives.is_empty():
 			next_level()	# NOTE: If no objectives in level, just trigger victory.
 			return
+		# Manual check for objectives
 		for o in objectives:
 			if o is ObjectiveEscortNpc:
 				if selected_unit.data.unit_name != o.target_npc_name:
@@ -959,32 +1074,32 @@ func check_trigger_conditions() -> void:
 			]
 	
 	## Loop to check if a char landed next to a chest - if we want / need.
-	for adj : Vector3i in adjacent:
-		if get_trigger_name(adj) == "02_Chest":
-			var c : Chest = chests.get(adj, null)
-			if c == null or c.is_looted or c.is_opened:
-				continue
-			if not selected_unit or not selected_unit.state.is_moved:
-				continue
-			_on_chest_opened(adj)
+	#for adj : Vector3i in adjacent:
+		#if get_trigger_name(adj) == "02_Chest":
+			#var c : Chest = chests.get(adj, null)
+			#if c == null or c.is_looted or c.is_opened:
+				#continue
+			#if not selected_unit or not selected_unit.state.is_moved:
+				#continue
+			#_on_chest_opened(adj)
 
 func check_victory_conditions() -> void:
 	# Check for defeat of all player units
+	print("Victory check, met: ", objectives_met)
 	if player_characters.is_empty():
 		trigger_game_over()
 		return
-	
-	# Check for mission objectives complete
+	if objectives_met:
+		return 
 	var objectives := get_tree().get_nodes_in_group("objectives")
 	if objectives.is_empty():
 		return
-	
 	var groups: Dictionary = {}
 	for o in objectives:
 		if not groups.has(o.objective_group):
 			groups[o.objective_group] = []
-		groups[o.objective_group].append(o)#o.is_optional and not o.is_complete:
-	
+		groups[o.objective_group].append(o) ## NOTE: o.is_optional and not o.is_complete:
+		print("objectives found: ", objectives.size())
 	for group: Array in groups.values():
 		var group_complete := false
 		for o: ObjectiveBase in group:
@@ -993,31 +1108,57 @@ func check_victory_conditions() -> void:
 				break
 		if not group_complete:
 			return
-	
-	next_level()
+	print("all groups complete")
+	objectives_met = true	
+	pause_menu.show_finish_level_button()
+	show_level_complete_prompt()
+	#next_level()
 
 func next_level() -> void:
-	if _level_complete:
-		return
+	## NOTE: This is a clean up function that moves the level forward
+	print("next level called.")
+	if _level_complete: return
 	_level_complete = true
-	
 	var objectives := get_tree().get_nodes_in_group("objectives")
 	for o in objectives:
 		o.disconnect_signals()
-		
 	if Main.is_standalone_test:
 		print("Standalone test complete - returning to menu")
 		get_tree().change_scene_to_file("res://scenes/userinterface/Menus/main_menu.tscn")
 		return
-		
 	await get_tree().create_timer(1.0).timeout
-	
-	for c in Main.characters:
+	for c in player_characters:
 		if is_instance_valid(c):
 			c.calc_derived_stats()
-	Main.save.save_progress(Main.current_save_slot, Main.current_level_index +1)
-	Main.go_to_transition_screen()
-	
+	var rebuilt: Array[Character] = []
+	for c in Main.characters:
+		if is_instance_valid(c) and c.state.is_alive:
+			rebuilt.append(c)
+	Main.characters = rebuilt
+	print("Characters appended to Main. Playing outro.")
+	state_machine.transition_to(StateStoryCards.new(story_cards, true))
+
+func show_level_complete_prompt() -> void:
+	print("popup node: ", objective_complete_popup)
+	if Tutorial.in_tutorial:
+		next_level()
+		return
+	state_machine.transition_to(StateUIPopup.new(objective_complete_popup, _on_level_complete_choice))
+
+func _on_level_complete_choice(result: String) -> void:
+	if result == "finish":
+		next_level()
+	elif has_active_threat():
+		resume_player_turn()
+	else:
+		state_machine.transition_to(StateFreeRoaming.new())
+
+func cleanup_level() -> void:
+	player_characters.clear()
+	enemy_characters.clear()
+	neutral_characters.clear()
+	characters.clear()
+
 func trigger_game_over() -> void:
 	state_machine.transition_to(StateGameOver.new())
 
@@ -1043,19 +1184,7 @@ func tick_all_units_end_round() -> void:
 		if not (c is Character):
 			continue
 		if c.state and c.state.is_alive == false:
-			continue 	
-	#var c : Character = null
-	#for index : int in range(characters.size()):
-		#if(characters.get(index) == null):
-			#push_warning("Character with index %d in characters array was null at end of tick" % index)
-			#continue
-		#c = characters.get(index)
-		#if not is_instance_valid(c):
-			#continue
-		#if not (c is Character):
-			#continue
-		#if c.state and c.state.is_alive == false:
-			#continue
+			continue 
 		
 		var health_before := c.state.current_health
 		var sanity_before := c.state.current_sanity
@@ -1065,28 +1194,43 @@ func tick_all_units_end_round() -> void:
 		var sanity_diff := c.state.current_sanity - sanity_before
 		if health_diff != 0:
 			combat_vfx.spawn_damage_number(health_diff, c.global_position)
+			## TODO: Add VFX 
 		if sanity_diff != 0:
 			combat_vfx.spawn_damage_number(sanity_diff, c.global_position + Vector3(0,0.5,0))
 
-
 func _on_ribbon_skill_pressed(skill: Skill) -> void:
-	#if not (state_machine.current is StateSelectingMove):
-		#return
+	if state_machine.current is StateDivineTurn:
+		if skill.divine_resource_cost > 0 and Main.divine.divine_resource < skill.divine_resource_cost:
+			print("Not enough divine resource")
+			return
+		#_exit_skill_target_mode()
+		active_skill = skill
+		#print("About to show skill target tiles")
+		#skill_caster = Main.divine.character
+		var reachable: Array[Vector3i] = movement_weights_map.get_used_cells()
+		_show_skill_target_tiles(reachable, active_skill)
+		#print("About to transition to StateChoosingSkillTarget")	
+		state_machine.transition_to(StateChoosingSkillTarget.new())
+		#print("Transitioned")
+		return
+	if _is_roaming_context():
+		_start_roam_skill(skill)
+		return
+	if selected_unit == null:
+		return
 	if selected_unit != null and selected_unit.state.is_ability_used:
-		print("Unit has already used their ability this turn.")
+		#print("Unit has already used their ability this turn.")
 		return
 	if skill.has_quantity and selected_unit.state.item_quantities.get(skill.skill_id, 0) <= 0:
-		print("No uses remaining for: ", skill.skill_id)
+		#print("No uses remaining for: ", skill.skill_id)
 		return
 	_exit_skill_target_mode()
 	movement_grid.clear()
-	if selected_unit == null:
-		return
 	active_skill = skill
 	skill_caster = selected_unit
 	
 	var reachable: Array[Vector3i] = []
-	for cmd in current_moves:
+	for cmd: Variant in current_moves:
 		if cmd is Move:
 			reachable.append(cmd.end_pos)
 	reachable.append(selected_unit.state.grid_position)
@@ -1094,7 +1238,43 @@ func _on_ribbon_skill_pressed(skill: Skill) -> void:
 	_show_skill_target_tiles(reachable, active_skill)
 	#print("Entered skill target mode: ", active_skill.skill_id, ". Caster: ", skill_caster.data.unit_name)
 	state_machine.transition_to(StateChoosingSkillTarget.new())
+
+func _on_roam_attack_pressed() -> void:
+	if not (state_machine.current is StateFreeRoaming):
+		return
+	var attacker: Character = selected_unit
+	if not is_instance_valid(attacker) or not attacker.state.is_alive:
+		return
 	
+	valid_attack_tiles.clear()
+	path_map.clear()
+	var origin: Vector3i = attacker.state.grid_position
+	var weapon: Weapon = attacker.state.weapon
+
+	var candidates: Array[Vector3i] = []
+	if weapon == null or weapon.is_melee:
+		candidates = get_melee_neighbour_tiles(origin)
+	else:
+		candidates = Math._get_tiles_in_manhattan_range(origin, weapon.min_range, weapon.max_range)
+
+	for t: Vector3i in candidates:
+		var target: Character = get_unit(t)
+		if target == null or target == attacker or not target.state.is_alive:
+			continue
+		if target.state.faction == attacker.state.faction:
+			continue 
+		if target.state.faction == CharacterState.Faction.DIVINE:
+			continue
+		if not target.visible:
+			continue
+		if not has_line_of_sight(origin, t):
+			continue
+		valid_attack_tiles[t] = true
+		path_map.set_cell_item(t, skill_target_code)
+
+	if valid_attack_tiles.is_empty():
+		return
+	state_machine.transition_to(StateRoamWeaponAttack.new())
 
 func _show_skill_target_tiles(reachable: Array[Vector3i], skill: Skill) -> void:
 	valid_skill_target_tiles.clear()
@@ -1129,8 +1309,45 @@ func _exit_skill_target_mode() -> void:
 	clear_aoe_preview()
 	path_map.clear()
 	if is_instance_valid(caster):
-		print("Selecting caster: " + caster.name)
+		#print("Selecting caster: " + caster.name)
 		select_unit(caster)
+
+func _is_roaming_context() -> bool:
+	var cur: LevelState = state_machine.current
+	if cur is StateFreeRoaming:
+		return true
+	return cur is StateChoosingSkillTarget and (cur as StateChoosingSkillTarget).from_roaming
+
+func _start_roam_skill(skill: Skill) -> void:
+	var caster: Character = selected_unit
+	if not is_instance_valid(caster) or not caster.state.is_alive:
+		return
+	if skill.has_quantity and caster.state.item_quantities.get(skill.skill_id, 0) <= 0:
+		return
+	if caster.state.skill_cooldowns.get(skill.skill_id, 0) > 0:
+		return
+	valid_skill_target_tiles.clear()
+	path_map.clear()
+	clear_aoe_preview()
+	active_skill = skill
+	skill_caster = caster
+	var origin: Array[Vector3i] = [caster.state.grid_position]
+	_show_skill_target_tiles(origin, skill)
+	print("Pressed skill in FreeRoam mode.")
+	print("roam targets: ", valid_skill_target_tiles.keys())
+	state_machine.transition_to(StateChoosingSkillTarget.new(true))
+
+func end_of_roam_action() -> void:
+	if _level_complete:
+		return
+	var alerted: Array[Character] = check_aggro()
+	if alerted.is_empty():
+		state_machine.transition_to(StateFreeRoaming.new())
+		return
+	camera_controller.end_roaming()
+	hide_inactive_characters()
+	emit_signal("party_updated", characters)
+	state_machine.transition_to(StateAggroAlert.new(alerted, begin_combat))
 
 func _is_valid_target(unit: Character, skill: Skill, caster: Character) -> bool:
 	if unit == null or skill == null or caster == null:
@@ -1185,6 +1402,42 @@ func get_screen_position(sprite: Sprite3D) -> Vector2:
 		return Vector2(-9999, -9999) # or hide UI
 
 	return camera.unproject_position(sprite.global_position)
+	
+func _draw_line_between(pos1: Vector3, pos2: Vector3, w: float, h: float) -> void:
+	#Settings
+	var thickness: float = w
+	var points: int = 3
+	#calc line
+	var trail: Vector3 = pos2 - pos1
+	var direction: Vector3 = trail.normalized()
+	var distance: float = trail.length()
+	var dir90: Vector3 = direction.rotated(Vector3.UP, TAU/4)
+	#Curve
+	var p1: Vector3 = pos1.lerp(pos2, 0.5) + Vector3(0.0, h, 0.0)
+	#W
+	var width: Vector3 = thickness * dir90
+		
+	#Mesh and failsafe :D
+	var line_mesh: MeshInstance3D = $Walk_Line
+	if line_mesh.mesh == null:
+		line_mesh.mesh = ImmediateMesh.new()
+	line_mesh.mesh.clear_surfaces()
+	line_mesh.mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	
+	for i in range(0, points + 1):
+		var x: float = float(i) / float(points)
+		var inv_x: float = 1.0 - x
+		var d: Vector3 = (inv_x * inv_x) * pos1 + (2.0 * inv_x * x) * p1 + (x * x) * pos2 - pos1
+		
+		line_mesh.mesh.surface_set_normal(Vector3.UP)
+		line_mesh.mesh.surface_set_uv(Vector2(1.0, x))
+		line_mesh.mesh.surface_add_vertex(pos1 + d - width)
+		
+		line_mesh.mesh.surface_set_normal(Vector3.UP)
+		line_mesh.mesh.surface_set_uv(Vector2(0.0, x))
+		line_mesh.mesh.surface_add_vertex(pos1 + d + width)
+	line_mesh.mesh.surface_end()
+
 
 func _draw_path_arrow() -> void:
 	#if state == States.PLAYING and selected_unit and is_in_menu == false:
@@ -1192,15 +1445,58 @@ func _draw_path_arrow() -> void:
 		var pos :Vector3i = get_grid_cell_from_mouse();
 		if movement_map.get_cell_item(pos) != GridMap.INVALID_CELL_ITEM:
 			path_map.clear()
-			var points : Array[Vector3i] = movement_grid.get_path(selected_unit.state.grid_position, pos)
-			for point : Vector3i in points:
-				path_map.set_cell_item(point, 3) #SET PATH MAP TO BE THE TILE IN ARRAY WHEN DRAWING PATH ARROW
+			if Do_Draw_Line:
+				var sp: Vector3 = selected_unit.global_position
+				var ep: Vector3 = movement_map.to_global(movement_map.map_to_local(pos))
+				sp.y = sp.y + 0.5
+				ep.y = sp.y + 0.5
+				_draw_line_between(sp, ep, 0.1, 2.0)
+			else:
+				var points : Array[Vector3i] = movement_grid.get_path(selected_unit.state.grid_position, pos)
+				for point : Vector3i in points:
+					path_map.set_cell_item(point, 3) #SET PATH MAP TO BE THE TILE IN ARRAY WHEN DRAWING PATH ARROW
+
+func begin_combat() -> void:
+	if _level_complete:
+		return
+	var ui := get_tree().get_first_node_in_group("ui_controller")
+	if ui:
+		ui.show_end_turn_button()
+		ui.ribbon.set_roaming_attack_visible(false)
+	# TODO: Add resolved_stacked_units() to move units to free locations
+	for c: Character in player_characters:
+		if not is_instance_valid(c) or not c.state.is_alive:
+			continue
+		c.state.movement_points_remaining = c.state.movement
+		c.state.action_points_remaining = c.state.base_action_points
+		c.state.is_moved = false
+		c.state.is_ability_used = false
+		occupancy_map.set_cell_item(c.state.grid_position, player_code)
+	resume_player_turn()
+
+func has_active_threat() -> bool:
+	var alive: Array[Character] = []
+	for e: Character in aggroed_enemies:
+		if is_instance_valid(e) and e.state.is_alive:
+			alive.append(e)
+	aggroed_enemies = alive
+	return not aggroed_enemies.is_empty()
+
+func try_return_to_roaming() -> bool:
+	if _level_complete or has_active_threat():
+		return false
+	#for c: Character in player_characters:
+		#if is_instance_valid(c):
+			#c.state.clear_cooldowns()
+	state_machine.transition_to(StateFreeRoaming.new())
+	return true 
 
 func end_player_turn() -> bool:
+	#print("end_player_turn called from: ", get_stack()[1])
 	if not combat_vfx.is_finished():
-		print("BLOCKED: combat vfx not finished")
+		print("End Player Turn Blocked - Combat vfx not finished")
 		return false
-	if state_machine.current is StateMenu:
+	if state_machine.current is StateInPauseMenu:
 		return false
 	if not (state_machine.current is StateSelectingUnit or state_machine.current is StateSelectingMove):
 		return false
@@ -1217,11 +1513,38 @@ func end_player_turn() -> bool:
 	state_machine.transition_to(StateTurnTransition.new(false))
 	return true
 
+func end_of_player_action() -> void:
+	if _level_complete:
+		return
+	var alerted: Array[Character] = check_aggro()
+	if alerted.is_empty():
+		if not try_return_to_roaming():
+			resume_player_turn()
+		return
+	hide_inactive_characters()
+	emit_signal("party_updated", characters)
+	state_machine.transition_to(StateAggroAlert.new(alerted, resume_player_turn))
+
+func resume_player_turn() -> void:
+	if _level_complete:
+		return
+	if is_instance_valid(last_selected_unit):
+		var unit: Character = last_selected_unit
+		if unit.state.is_playable() and (unit.state.movement_points_remaining > 0 or unit.state.action_points_remaining > 0):
+			select_unit(last_selected_unit)
+			state_machine.transition_to(StateSelectingMove.new())
+			return
+	var selectables: Array[Character] = get_selectable_characters()
+	if not selectables.is_empty():
+		select_unit(selectables.front())
+		state_machine.transition_to(StateSelectingMove.new())
+	else:
+		state_machine.transition_to(StateSelectingUnit.new())
 
 func _update_cursor_on_hover() -> void:
 	#Input.set_custom_mouse_cursor(cursor_sword, Input.CURSOR_ARROW, Vector2(8, 8))
 	#print("cursor update called, texture is null: ", cursor_sword == null)
-	var valid_states: Array = [StateSelectingUnit, StateSelectingMove, StateChoosingAttack, StateChoosingSkill]
+	var valid_states: Array = [StateSelectingUnit, StateSelectingMove, StateChoosingAttack]
 	var is_interactive: bool = false
 	for s: Script in valid_states: ## :Script instead of LevelState for broader use
 		if is_instance_of(state_machine.current, s):
@@ -1311,29 +1634,54 @@ func _register_patrol_paths() -> void:
 			print("Registered patrol path for: ", child.enemy_name, " waypoints: ", child.get_waypoints(self))
 
 
-func check_aggro() -> void:
-	print("Check_Aggro() called")
-	for unit in characters:
-		if unit == null:
-			continue
-		if not unit.state.is_enemy():
+func check_aggro() -> Array[Character]:
+	#print("Check_Aggro() called")
+	var newly_aggroed: Array[Character] = []
+	for unit: Character in enemy_characters:
+		#print(unit.name, " alive: ", unit.state.is_alive, " state: ", unit.state.aggro_state)
+		if not is_instance_valid(unit) or not unit.state.is_alive:
 			continue
 		if unit.state.aggro_state == CharacterState.AggroState.AGGRESSIVE:
 			continue
-			
-		for player_unit in characters:
-			if player_unit == null:
-				continue
-			if player_unit.state.faction != CharacterState.Faction.PLAYER:
-				continue
-			
-			var distx : int = abs(unit.state.grid_position.x - player_unit.state.grid_position.x)
-			var distz : int = abs(unit.state.grid_position.z - player_unit.state.grid_position.z)
-			var dist : int = distx + distz
-			if dist <= unit.state.aggro_range:
-				unit.state.aggro_state = CharacterState.AggroState.AGGRESSIVE
-				print(unit.data.unit_name, " has aggro")
-				break
+		if _player_in_aggro_range(unit):
+			_set_aggressive(unit, newly_aggroed)
+			#print("Aggroed units: " + unit.name, " alive: ", unit.state.is_alive, " state: ", unit.state.aggro_state)
+	return newly_aggroed
+
+func _set_aggressive(unit: Character, changed: Array[Character]) -> void:
+	unit.state.aggro_state = CharacterState.AggroState.AGGRESSIVE
+	changed.append(unit)
+	if not aggroed_enemies.has(unit):
+		aggroed_enemies.append(unit)
+	var group: int = unit.state.aggro_group_index
+	if group == 0:
+		return
+	for other: Character in enemy_characters:
+		if other == unit or not is_instance_valid(other) or not other.state.is_alive:
+			continue
+		if other.state.aggro_group_index != group:
+			continue
+		if other.state.aggro_state == CharacterState.AggroState.AGGRESSIVE:
+			continue
+		other.state.aggro_state = CharacterState.AggroState.AGGRESSIVE
+		changed.append(other)
+		if not aggroed_enemies.has(other):
+			aggroed_enemies.append(other)
+
+func _player_in_aggro_range(unit: Character) -> bool:
+	for p: Character in player_characters:
+		if not is_instance_valid(p) or p.state.faction != CharacterState.Faction.PLAYER:
+			continue
+		var d: Vector3i = unit.state.grid_position - p.state.grid_position
+		var dist: int = absi(d.x) + absi(d.z)
+		#print("  vs ", p.data.unit_name, " pos ", p.state.grid_position, " dist ", dist)
+		if dist > unit.state.aggro_range:
+			continue
+		if not has_line_of_sight(unit.state.grid_position, p.state.grid_position):
+			#print("    in range but no line of sight")
+			continue
+		return true
+	return false
 
 func hide_inactive_characters() -> void:
 	for unit in characters:
@@ -1368,13 +1716,25 @@ func hide_inactive_characters() -> void:
 #region register functions
 ## REGISTER FUNCTIONS
 func _register_chests() -> void:
-	for child in get_children():
-		if child is Chest:
-			var grid_pos := world_to_grid(child.global_position)
-			chests[grid_pos] = child
-			print("Registered chest at: ", grid_pos, " weapon: ", child.weapon_id)
+	for child in find_children("*", "Chest", true, false):
+		var grid_pos := world_to_grid(child.global_position)
+		chests[grid_pos] = child
+	#for child in get_children():
+		#if child is Chest:
+			#var grid_pos := world_to_grid(child.global_position)
+			#chests[grid_pos] = child
+			#print("Registered chest at: ", grid_pos, " weapon: ", child.weapon_id)
 
-
+func find_chest_at(tile: Vector3i) -> Chest:
+	var instance:Variant = chests.get(tile, null)
+	if instance == null or not is_instance_valid(instance):
+		chests.erase(tile)
+		return null
+	#var c: Chest = chests.get(tile, null)
+	var c: Chest = instance as Chest
+	if c != null and not c.is_opened and not c.is_looted:
+		return c
+	return null
 
 func _on_chest_opened(pos: Vector3i) -> void:
 	var c: Chest = chests.get(pos, null)
@@ -1383,72 +1743,87 @@ func _on_chest_opened(pos: Vector3i) -> void:
 		return
 	if c.is_opened or c.is_looted:
 		return
+	if not c.prepare_chest_loot(get_loot_chapter()):
+		return
 	c.is_opened = true
-	
-	match c.loot_type:
-		Chest.LootType.WEAPON:
-			var new_weapon : Weapon = WeaponRegistry.get_weapon(c.weapon_id)
-			if new_weapon == null:
-				push_error(c.weapon_id + " Weapon in chest not found.")
-				return
-			else:
-				var current_weapon : Weapon = selected_unit.state.weapon if selected_unit != null else null
-				is_in_menu = true
-				has_window_open = true
-				loot_popup.show_loot(current_weapon, new_weapon, selected_unit, c)
-		Chest.LootType.SKILL:
-			## TODO: For random skills, we need to add a "get_all_skills()" function to SkillRegistry. 
-			var new_skills : Array[Skill] = [] #SkillRegistry.get_skill(c.skill_id)
-			for id : String in [c.skill_id_1, c.skill_id_2, c.skill_id_3]:
-				if id != "":
-					var skill := SkillRegistry.get_skill(id)
-					if skill != null:
-						new_skills.append(skill)
-			is_in_menu = true
-			has_window_open = true
-			skill_loot_popup.show_skill_loot(new_skills, selected_unit, c)
-	
-	if Tutorial.in_tutorial and Tutorial.chest_open == false:
-		Tutorial.chest_open = true
-		Tutorial.can_advance_timeline = true
-		Tutorial.advance_timeline()
+	chest_loot_window.fill_loot_list(c.entries)
+	state_machine.transition_to(StateUIPopup.new(chest_loot_window,
+			func(_result: String) -> void: _on_chest_loot_closed(c)))
 
+func _on_chest_loot_closed(chest: Chest) -> void:
+	chest.is_opened = false
+	if chest.is_empty():
+		chest.is_looted = true
+		_forget_chest(chest)
+		chest.delete_if_empty()
+	state_machine.transition_to(StateFreeRoaming.new())
+
+func _forget_chest(c: Chest) -> void:
+	for key: Vector3i in chests.keys():
+		if chests[key] == c:
+			chests.erase(key)
+			return
+
+func _on_item_loot_choice(result: String, item: Skill, chest: Chest) -> void:
+	if result == "take" and is_instance_valid(selected_unit) \
+			and selected_unit.state.add_item(item, chest.item_amount):
+		chest.is_looted = true
+		emit_signal("character_stats_changed", selected_unit)
+		chest.delete_if_empty()
+	else:
+		chest.is_opened = false          # left, or no room: the chest can be opened again
+	state_machine.transition_to(StateFreeRoaming.new())
 
 func _recruit_neutral_units() -> void:
-	print("recruit_neutral_units() triggered")
 	var player_chars: Array[Character] = []
-	
-	for c in characters:
+	var party_is_full: bool = Main.active_party.size() >= 4
+	for c: Character in characters.duplicate():
 		if c == null:
-			print("null c in characters found.")
 			continue
 		if c.state.faction != CharacterState.Faction.NEUTRAL:
 			continue
 		if not c.state.is_recruitable:
 			continue
-		
 		c.state.is_recruitable = false  # prevent double recruit
 		c.state.faction = CharacterState.Faction.PLAYER
-		Main.level.emit_signal("character_stats_changed", c)
 		c.scene_id = c.data.unit_name.to_lower()
-		player_characters.append(c)  # add to dedicated player array
-		if not Main.full_roster.has(c.scene_id):
-			Main.full_roster.append(c.scene_id)
-		Main.active_party.append(c.scene_id)
-		Main.characters.append(c)
-		occupancy_map.set_cell_item(c.state.grid_position, player_code)
-		
+		if not Main.full_roster.has(c.scene_id): Main.full_roster.append(c.scene_id)
+		if not Main.characters.has(c): Main.characters.append(c)
 		if c.get_parent() != Main.world:
 			c.get_parent().remove_child(c)
 			Main.world.add_child(c)
-		
 		var def: CharacterDefinition = Main.save.registry.characters.get(c.data.unit_name.to_lower(), null)
 		if def != null:
-			c.state.skills = def.base_state.skills.duplicate()
-			print("Loaded ", c.state.skills.size(), " skills for: ", c.data.unit_name)
+			c.state.skills.clear()
+			c.state.items.clear()
+			c.state.item_quantities.clear()
+			var base: CharacterState = def.base_state
+			for s: Skill in base.skills:
+				if s == null:
+					continue
+				if s.has_quantity:
+					c.state.add_item(s, int(base.item_quantities.get(s.skill_id, s.base_quantity)))
+				else:
+					c.state.add_skill(s)
+			for s: Skill in base.items:
+				if s != null:
+					c.state.add_item(s, int(base.item_quantities.get(s.skill_id, s.base_quantity)))
 		else:
 			push_error("No definition found for: " + c.data.unit_name)
-		
+		if party_is_full:
+			Main.current_garrison.append(c.scene_id)
+			Main.characters.append(c)
+			occupancy_map.set_cell_item(c.state.grid_position, GridMap.INVALID_CELL_ITEM)
+			characters.erase(c)
+			c.hide()
+			c.position = Vector3(0, -100, 0) #hide
+			continue
+		Main.active_party.append(c.scene_id)
+		player_characters.append(c)
+		var roaming: bool = state_machine.current is StateFreeRoaming or state_machine.current is StateFreeRoamAnimating
+		if not roaming:
+			occupancy_map.set_cell_item(c.state.grid_position, player_code)
+		emit_signal("character_stats_changed", c)
 		print("Recruited: ", c.data.unit_name)
 		
 	game_state = GameState.from_level(self)
@@ -1524,15 +1899,15 @@ func _get_aoe_tiles(center: Vector3i, skill: Skill, caster: Character = null) ->
 			tiles.append(Vector3i(center.x + 1, center.y, center.z - 1))
 		Skill.AoEShape.THREE_TILES_LINE:
 			## Made for melee swipe attack
-			if skill_caster == null:
+			if caster == null:
 				return tiles
 			var caster_pos := caster.state.grid_position
-			# To the right or left
+			# Attack to the right or left
 			if center.z == caster_pos.z and center != caster_pos:
 				tiles.append(Vector3i(center))
 				tiles.append(Vector3i(center.x, center.y, center.z + 1))
 				tiles.append(Vector3i(center.x, center.y, center.z - 1))
-			# Up or down
+			# Attack up or down
 			if center.x == caster_pos.x and center != caster_pos:
 				tiles.append(Vector3i(center))
 				tiles.append(Vector3i(center.x +1, center.y, center.z))
@@ -1572,18 +1947,17 @@ func _debug_terrain() -> void:
 		]
 	for pos: Vector3i in test_positions:
 		var cell := terrain_map.get_cell_item(pos)
-		var name := ""
+		#var name := ""
 		if cell != GridMap.INVALID_CELL_ITEM:
 			name = terrain_map.mesh_library.get_item_name(cell)
-			print("Terrain at ", pos, " cell: ", cell, " name: ", name)
+			#print("Terrain at ", pos, " cell: ", cell, " name: ", name)
 
-	# Also print where your player units actually are
-	for c in player_characters:
-		print("Unit ", c.data.unit_name, " at grid: ", c.state.grid_position, 
-		" world: ", c.position)
+	#for c in player_characters:
+		#print("Unit ", c.data.unit_name, " at grid: ", c.state.grid_position, 
+		#" world: ", c.position)
 	
 func has_line_of_sight(from: Vector3i, to: Vector3i) -> bool:
-	# Bresenham's line algorithm
+	## NOTE: This is Bresenham's line (of sight) algorithm
 	#print("LoS check from: ", from, " to: ", to)
 	#var _from := Vector3i.ZERO
 	#var _to := Vector3i.ZERO
@@ -1634,44 +2008,49 @@ func has_line_of_sight(from: Vector3i, to: Vector3i) -> bool:
 	return true
 
 func _execute_teleport(portal: Teleporter, unit: Character) -> void:
+	if has_active_threat():
+		print("Tried to teleport in combat - thats not allowed")
+		#state_machine.transition_to(StateFreeRoaming.new())
+		return
 	var destination: Node = portal.get_linked_portal()
-	print("Teleporter: ", name, " grid pos: ", Main.level.world_to_grid(global_position))
-
+	#print("Teleporter: ", name, " grid pos: ", Main.level.world_to_grid(global_position))
 	if destination == null:
 		push_error("TeleportPortal: no linked portal found for " + portal.name)
+		state_machine.transition_to(StateFreeRoaming.new())
 		return
 	
-	var dest_grid_pos: Vector3i = destination.get("teleporter_grid_position")
-	print("Teleporting ", unit.data.unit_name, " to grid: ", dest_grid_pos, " world: ", grid_to_world(dest_grid_pos))
+	var destination_pos: Vector3i = destination.get("teleporter_grid_position")
+	#print("Teleporting ", unit.data.unit_name, " to grid: ", dest_grid_pos, " world: ", grid_to_world(dest_grid_pos))
 	
 	# Check if destination is occupied
-	if occupancy_map.get_cell_item(dest_grid_pos) != GridMap.INVALID_CELL_ITEM:
-		# Destination occupied — don't teleport
+	if occupancy_map.get_cell_item(destination_pos) != GridMap.INVALID_CELL_ITEM:
+		#TODO: Add Destination occupied message — don't teleport
 		unit.state.just_teleported = true  # prevent retry
 		select_unit(unit)
-		state_machine.transition_to(StateSelectingMove.new())
+		state_machine.transition_to(StateFreeRoaming.new())
 		return
 	
-	# Fade out
-	await fade_overlay.fade_out()
+	await FadeToBlack.fade_out()
 
 	# Update occupancy map — clear old position
 	occupancy_map.set_cell_item(unit.state.grid_position, GridMap.INVALID_CELL_ITEM)
 
 	# Move unit to destination
-	unit.position = grid_to_world(dest_grid_pos)
-	unit.state.grid_position = dest_grid_pos
-	unit.state.just_teleported = true
+	for c: Character in player_characters:
+		if is_instance_valid(c) and c.state.is_alive:
+			c.position = grid_to_world(destination_pos)
+			c.state.grid_position = destination_pos
+			c.state.just_teleported = true
 
-	occupancy_map.set_cell_item(dest_grid_pos, player_code)
+	#occupancy_map.set_cell_item(destination_pos, player_code)
 
-	camera_controller.free_camera()
+	#camera_controller.free_camera()
 	camera_controller.set_pivot_target_translate(unit.position)
 
-	await fade_overlay.fade_in()
-
-	select_unit(unit)
-	state_machine.transition_to(StateSelectingMove.new())
+	await FadeToBlack.fade_in()
+	end_of_roam_action()
+	#select_unit(unit)
+	#state_machine.transition_to(StateSelectingMove.new())
 
 
 func _play_level_theme_music() -> void:

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://13810p0bgt4b"]
+
+[ext_resource type="Script" uid="uid://7rgsly4trba" path="res://Instance_From_Lib.gd" id="1_skjby"]
+[ext_resource type="MeshLibrary" uid="uid://d3cn7xp5c2yt6" path="res://scenes/libraries/LIB_GridMapMeshLibrary_New.gltf" id="2_q5nyj"]
+[ext_resource type="Shader" uid="uid://x3ag05hug2kv" path="res://shaders/Unshaded.gdshader" id="3_kf21g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l2wu1"]
+render_priority = 0
+shader = ExtResource("3_kf21g")
+shader_parameter/colorTint = Color(0.28739023, 0.2187022, 1, 1)
+
+[node name="Node3D" type="Node3D" unique_id=1319299712]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=424446257]
+script = ExtResource("1_skjby")
+Lib = ExtResource("2_q5nyj")
+Mat = SubResource("ShaderMaterial_l2wu1")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=284882170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.8826137)

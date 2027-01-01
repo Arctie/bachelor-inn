@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://cefx11a888rec"]
+
+[ext_resource type="Script" uid="uid://c3p07am3ababr" path="res://scripts/stats/skill.gd" id="1_wdcp1"]
+[ext_resource type="Texture2D" uid="uid://davk3as2tq5ut" path="res://art/textures/GUI_Assets.png" id="1_xyxt2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyxt2"]
+atlas = ExtResource("1_xyxt2")
+region = Rect2(224, 240, 16, 16)
+
+[resource]
+script = ExtResource("1_wdcp1")
+skill_id = "basic_attack"
+skill_name = "Basic Weapon Attack"
+tooltip = "This is a basic attack used when roaming."
+icon = SubResource("AtlasTexture_xyxt2")
+action_point_cost = 0
+divine_resource_cost = 0
+effect_mods = {
+&"damage": 1
+}
+max_range = 1
+target_faction = 1
+uses_action = false
+metadata/_custom_type_script = "uid://c3p07am3ababr"

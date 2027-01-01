@@ -546,7 +546,7 @@ static func get_valid_neighbours(pos : Vector3i, reachable : Array[Vector3i]) ->
 	
 	return valid
 
-static func get_move_cost(start: Vector3i, end: Vector3i, game_state: GameState) -> int:
+static func get_move_cost(start: Vector3i, end: Vector3i, _game_state: GameState) -> int:
 	var path: Array[Vector3i] = MovementGrid.find_path(start, end, Main.level.movement_weights_map)
 	var total: int = 0
 	for tile in path:

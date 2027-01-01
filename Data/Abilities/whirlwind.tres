@@ -11,8 +11,8 @@ region = Rect2(184, 56, 8, 8)
 
 [resource]
 script = ExtResource("1_ojpj5")
-skill_id = "whirlwind"
-skill_name = "WhirlWind"
+skill_id = "whirlwind_basic"
+skill_name = "Whirlwind Attack"
 tooltip = "Whirl your weapon around you, attack all adjacent tiles."
 icon = SubResource("AtlasTexture_lpa0g")
 Vfx_Scene = ExtResource("1_nbnic")
@@ -24,4 +24,5 @@ min_range = 0
 max_range = 0
 target_faction = 1
 aoe_shape = 6
+cooldown_duration_turns = 2
 metadata/_custom_type_script = "uid://c3p07am3ababr"

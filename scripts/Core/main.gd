@@ -5,11 +5,13 @@ extends Node
 ## Loads settings and saves for the game.
 
 # TODO:
-# Should own World.tscn, main_menu.tscn, hub.tscn and level.tscn.
+# Should main.gd own World.tscn, main_menu.tscn, hub.tscn and level.tscn?
 # load settings
 
 #region Props
 ## Current level running
+enum GameLocation { LEVEL, CAMP }
+var current_game_location: GameLocation = GameLocation.CAMP
 var level: Level;
 var current_level_name: String = ""
 
@@ -21,7 +23,10 @@ const WORLD = preload("res://scenes/World/world.tscn")
 var selected_starting_character: String = "alfred" ## Default as alfred, if something goes wrong. 
 var full_roster: Array[String]
 var active_party: Array[String]
+var current_garrison: Array[String]
 var characters: Array[Character]
+var divine: DivineData = DivineData.new()
+var divine_turn_unlocked: bool = false
 
 ## All levels
 var levels: Array[LevelEntry];
@@ -55,19 +60,31 @@ func _ready() -> void:
 	levels = registry.levels
 	world = World
 	camera_controller = world.get_node("CameraScene")
+	divine.setup()
+	#print("Divine character: ", divine.character)
+	world.add_child(divine.character)
 	
 ## Unloads the current level instance
 func unload_level() -> void:
+	#unload_units()
 	if is_instance_valid(level):
 		level.queue_free()
 	level = null
+
+func unload_units() -> void:
+	for c in Main.characters:
+		if is_instance_valid(c):
+			c.queue_free()
+	characters.clear()
 
 func next_level() -> void:
 	print("next_level() in main.gd triggered!")
 	var next_index := current_level_index + 1
 	if next_index >= levels.size():
+		current_game_location = Main.GameLocation.LEVEL
 		get_tree().change_scene_to_file("res://scenes/states/victory.tscn")
 	else:
+		current_game_location = Main.GameLocation.LEVEL
 		load_level(next_index)
 
 func load_level(index: int) -> void:
@@ -75,6 +92,7 @@ func load_level(index: int) -> void:
 		push_error("Level index out or range: %d" % index)
 		return
 	current_level_index = index
+	current_game_location = Main.GameLocation.LEVEL
 	var entry: LevelEntry = levels[index]
 	
 	if OS.has_feature("mobile"):
@@ -83,6 +101,8 @@ func load_level(index: int) -> void:
 		Dialogic.VAR.PLATFORM = "DESKTOP";
 	
 	unload_level()
+	
+	save.save_progress(current_save_slot, index)
 	
 	var packed := load(entry.scene_path)
 	if packed == null:
@@ -109,7 +129,7 @@ func load_single_level(index: int) -> void:
 		return
 	is_standalone_test = true
 	
-	 # Populate with default test party from registry
+	# Populate with default test party from registry
 	Main.characters.clear()
 	Main.full_roster = ["alfred", "emil", "lucy"]
 	Main.active_party = ["alfred", "emil", "lucy"]
@@ -171,6 +191,27 @@ func get_current_entry() -> LevelEntry:
 	if current_level_index < 0 or current_level_index >= levels.size():
 		return null
 	return levels[current_level_index]
+
+func get_party() -> Array[Character]:
+	var out: Array[Character] = []
+	for id: String in active_party:
+		for c: Character in characters:
+			if is_instance_valid(c) and c.scene_id == id:
+				out.append(c)
+				break
+	return out
+
+func go_to_hub_scene() -> void:
+	if is_instance_valid(Main.level):
+		print("Going to Hub. Instance Main.level is valid.")
+		Main.level.is_in_menu = false
+		Main.level.get_tree().paused = false
+	#if is_instance_valid(Main.level):
+		Main.level.cleanup_level()
+		Main.level.queue_free()
+		Main.level = null
+	get_tree().change_scene_to_file("res://scenes/levels/hub_level.tscn");
+
 
 func go_to_transition_screen() -> void:
 	print("go_to_transition_screen called")

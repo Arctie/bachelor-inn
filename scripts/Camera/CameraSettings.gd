@@ -19,10 +19,10 @@ extends Node3D
 func _ready() -> void:
 	hide()
 	var camera_controller : CameraController = Main.camera_controller
-	print("CameraSettings firing. My world position: ", global_position)
-	print("Camera mode before free_camera: ", camera_controller._camera_mode)
 	if ( camera_controller == null):
 		return
+	print("CameraSettings firing. My world position: ", global_position)
+	print("Camera mode before free_camera: ", camera_controller._camera_mode)
 		
 	camera_controller.make_current()
 	camera_controller.setup_minmax_positions(
@@ -34,6 +34,9 @@ func _ready() -> void:
 	camera_controller.springarm_length_maximum = maximum_camera_height
 	camera_controller.springarm_length_minimum = minimum_camera_height
 	var newTransform : Transform3D = transform
+	camera_controller.end_roaming()
+	camera_controller.free_camera()
+	camera_controller.set_pivot_transform(newTransform)
 	camera_controller.free_camera()
 	camera_controller.set_pivot_transform(newTransform)
 	if set_springarm_length:

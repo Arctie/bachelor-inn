@@ -10,77 +10,19 @@
 [ext_resource type="PackedScene" uid="uid://bmb7trymiv3jj" path="res://scenes/userinterface/Level/turn_transition.tscn" id="7_ygto3"]
 [ext_resource type="Environment" uid="uid://bptw2s8sfbjfe" path="res://art/Environment/WE_NewDefault.tres" id="9_85lyy"]
 [ext_resource type="PackedScene" uid="uid://c4b8f02hyixcc" path="res://scenes/userinterface/Level/InGameUI_WIP.tscn" id="11_06w7e"]
+[ext_resource type="PackedScene" uid="uid://b7pxxrlhn5e7i" path="res://scenes/userinterface/Menus/story_cards.tscn" id="11_n1m61"]
 [ext_resource type="PackedScene" uid="uid://d4b4a1hbdjh6j" path="res://scenes/utilities/CameraSettings.tscn" id="12_2iq81"]
+[ext_resource type="PackedScene" uid="uid://bgbspd1w6k5uk" path="res://scenes/userinterface/Menus/objective_complete_popup.tscn" id="12_85lyy"]
+[ext_resource type="PackedScene" uid="uid://su0syavhc4hn" path="res://scenes/userinterface/Level/LootPopUpItem.tscn" id="13_7o8w5"]
+[ext_resource type="PackedScene" uid="uid://dfpe4abv63jnd" path="res://scenes/userinterface/Level/SkillPopUp.tscn" id="14_khnmn"]
+[ext_resource type="PackedScene" uid="uid://bge25dwwd4pbs" path="res://scenes/userinterface/Level/LootPopUpWeapon.tscn" id="15_khnmn"]
+[ext_resource type="PackedScene" uid="uid://cn5pdk1s745tx" path="res://scenes/userinterface/Level/chest_loot_window.tscn" id="17_yuxmn"]
 [ext_resource type="PackedScene" uid="uid://cxrc33gqig64w" path="res://scripts/Other/CombatVFXController.tscn" id="22_dypiu"]
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_ynwic"]
 
 [node name="Map3d2" type="Node3D" unique_id=656823534]
 script = ExtResource("1_yuxmn")
-
-[node name="TerrainGrid" type="GridMap" parent="." unique_id=1846160155]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-mesh_library = ExtResource("2_cx077")
-cell_size = Vector3(2, 1, 2)
-metadata/_editor_floor_ = Vector3(0, -2, 0)
-
-[node name="MovementWeightsGrid" type="GridMap" parent="." unique_id=1499977434]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-mesh_library = ExtResource("3_ks0nw")
-cell_size = Vector3(2, 1, 2)
-collision_layer = 2
-collision_mask = 2
-metadata/_editor_floor_ = Vector3(0, 0, 0)
-
-[node name="OccupancyOverlay" type="GridMap" parent="." unique_id=1662628409]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh_library = ExtResource("3_cx077")
-cell_size = Vector3(2, 1, 2)
-metadata/_editor_floor_ = Vector3(0, 0, 0)
-
-[node name="TriggerOverlay" type="GridMap" parent="." unique_id=1471713088]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
-mesh_library = ExtResource("4_cx077")
-cell_size = Vector3(2, 1, 2)
-metadata/_editor_floor_ = Vector3(0, 1, 0)
-
-[node name="MovementOverlay" type="GridMap" parent="." unique_id=1093741866]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
-mesh_library = ExtResource("4_dypiu")
-cell_size = Vector3(2, 1, 2)
-data = {
-"cells": PackedInt32Array(1, 0, 1179649)
-}
-metadata/_editor_floor_ = Vector3(0, 0, 0)
-
-[node name="PathOverlay" type="GridMap" parent="." unique_id=87067290]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh_library = ExtResource("4_dypiu")
-cell_size = Vector3(2, 1, 2)
-metadata/_editor_floor_ = Vector3(0, 0, 0)
-
-[node name="FogOverlay" type="GridMap" parent="." unique_id=1928054166]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-mesh_library = ExtResource("4_dypiu")
-cell_size = Vector3(2, 1, 2)
-metadata/_editor_floor_ = Vector3(0, 0, 0)
-
-[node name="Cursor" type="Sprite3D" parent="." unique_id=791973269]
-transform = Transform3D(5, 0, 0, 0, -2.1855695e-07, -5, 0, 5, -2.1855695e-07, -4.908, 0.06, -1.017)
-visible = false
-no_depth_test = true
-texture_filter = 0
-texture = ExtResource("6_8a3vg")
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 32)
-
-[node name="TurnTransition" parent="." unique_id=2040840352 instance=ExtResource("7_ygto3")]
-mouse_filter = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1468916992]
 environment = ExtResource("9_85lyy")
@@ -93,6 +35,103 @@ data = {
 "cells": PackedInt32Array(-131069, 5, 1441805, 0, 65535, 1048604)
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Cursor" type="Sprite3D" parent="." unique_id=791973269]
+transform = Transform3D(5, 0, 0, 0, -2.1855695e-07, -5, 0, 5, -2.1855695e-07, -4.908, 0.06, -1.017)
+visible = false
+no_depth_test = true
+texture_filter = 0
+texture = ExtResource("6_8a3vg")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Walk_Line" type="MeshInstance3D" parent="." unique_id=1163140260]
+visible = false
+mesh = SubResource("ImmediateMesh_ynwic")
+
+[node name="GridOverlays" type="Node3D" parent="." unique_id=1515842119]
+unique_name_in_owner = true
+
+[node name="TerrainGrid" type="GridMap" parent="GridOverlays" unique_id=1846160155]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh_library = ExtResource("2_cx077")
+cell_size = Vector3(2, 1, 2)
+metadata/_editor_floor_ = Vector3(0, 1, 0)
+
+[node name="MovementWeightsGrid" type="GridMap" parent="GridOverlays" unique_id=1499977434]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh_library = ExtResource("3_ks0nw")
+cell_size = Vector3(2, 1, 2)
+collision_layer = 2
+collision_mask = 2
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="OccupancyOverlay" type="GridMap" parent="GridOverlays" unique_id=1662628409]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh_library = ExtResource("3_cx077")
+cell_size = Vector3(2, 1, 2)
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="TriggerOverlay" type="GridMap" parent="GridOverlays" unique_id=1471713088]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+mesh_library = ExtResource("4_cx077")
+cell_size = Vector3(2, 1, 2)
+metadata/_editor_floor_ = Vector3(0, 1, 0)
+
+[node name="MovementOverlay" type="GridMap" parent="GridOverlays" unique_id=1093741866]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+mesh_library = ExtResource("4_dypiu")
+cell_size = Vector3(2, 1, 2)
+data = {
+"cells": PackedInt32Array(1, 0, 1179649)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="PathOverlay" type="GridMap" parent="GridOverlays" unique_id=87067290]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh_library = ExtResource("4_dypiu")
+cell_size = Vector3(2, 1, 2)
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="FogOverlay" type="GridMap" parent="GridOverlays" unique_id=1928054166]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh_library = ExtResource("4_dypiu")
+cell_size = Vector3(2, 1, 2)
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="UI_Elements" type="Node" parent="." unique_id=134262859]
+
+[node name="TurnTransition" parent="UI_Elements" unique_id=2040840352 instance=ExtResource("7_ygto3")]
+unique_name_in_owner = true
+mouse_filter = 2
+
+[node name="GUI" parent="UI_Elements" unique_id=33842839 instance=ExtResource("11_06w7e")]
+unique_name_in_owner = true
+
+[node name="StoryCards" parent="UI_Elements" unique_id=1488155635 instance=ExtResource("11_n1m61")]
+unique_name_in_owner = true
+
+[node name="ObjectiveCompletePopup" parent="UI_Elements" unique_id=156968320 instance=ExtResource("12_85lyy")]
+unique_name_in_owner = true
+
+[node name="LootPopUpItem" parent="UI_Elements" unique_id=653435287 instance=ExtResource("13_7o8w5")]
+unique_name_in_owner = true
+
+[node name="SkillPopUp" parent="UI_Elements" unique_id=403461182 instance=ExtResource("14_khnmn")]
+unique_name_in_owner = true
+
+[node name="LootPopUpWeapon" parent="UI_Elements" unique_id=294007816 instance=ExtResource("15_khnmn")]
+unique_name_in_owner = true
+
+[node name="ChestLootWindow" parent="UI_Elements" unique_id=422561759 instance=ExtResource("17_yuxmn")]
+unique_name_in_owner = true
 
 [node name="Lights" type="Node3D" parent="." unique_id=38605441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.183081, 6.232548, 0.9140688)
@@ -120,6 +159,7 @@ omni_range = 27.256
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=1646267771]
 transform = Transform3D(0.57825536, 0.20389156, -0.7899678, 0.35330263, 0.81019, 0.467728, 0.73538977, -0.5495639, 0.39646125, 8.183081, 16.736057, -0.9140688)
 shadow_enabled = true
+shadow_opacity = 0.41
 directional_shadow_mode = 0
 sky_mode = 1
 
@@ -133,10 +173,12 @@ light_specular = 3.335
 
 [node name="CombatVFXController" parent="." unique_id=1575126150 instance=ExtResource("22_dypiu")]
 
-[node name="GUI" parent="." unique_id=33842839 instance=ExtResource("11_06w7e")]
-
 [node name="CameraSettings" parent="." unique_id=2146881514 instance=ExtResource("12_2iq81")]
 transform = Transform3D(1, 0, 0, 0, 0.34202015, 0.9396926, 0, -0.9396926, 0.34202015, 0, 0, 0)
+minimum_camera_x = -1000.0
+maximum_camera_x = 1000.0
+minimum_camera_z = -1000.0
+maximum_camera_z = 1000.0
 
 [node name="Timer" type="Timer" parent="." unique_id=1648285695]
 one_shot = true

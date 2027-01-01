@@ -16,7 +16,7 @@ func is_savefile_existing() -> bool:
 	return FileAccess.file_exists(SAVE_GAME_PATH);
 
 
-func create_new_from_state(slot: int, level: int, state: GameState) -> void:
+func create_new_from_state(_slot: int, level: int, state: GameState) -> void:
 	var units: Array[Character]
 	
 	for unit in state.units:
@@ -36,8 +36,8 @@ func create_new_from_state(slot: int, level: int, state: GameState) -> void:
 
 
 func create_new_save_data() -> void:
+	Main.unload_units()
 	var save_file: Object = FileAccess.open(SAVE_GAME_PATH, FileAccess.WRITE);
-	
 	var units := []
 	Main.full_roster = ["alfred", "emil", "lucy"]
 	Main.active_party = ["alfred", "emil", "lucy"]
@@ -89,6 +89,7 @@ func create_new_save_data() -> void:
 	save_file.close();
 
 func create_new_save_in_slot(save_slot: int) -> void:
+	Main.unload_units()
 	if save_slot == TUTORIAL_SAVE_SLOT:
 		push_error("Cannot overwrite Tutorial save slot")
 		return
@@ -158,9 +159,7 @@ func read(save_slot: int) -> bool:
 	#print("read() called for slot: ", save_slot)
 	if not FileAccess.file_exists(SAVE_GAME_PATH):
 		return false
-
 	Main.current_save_slot = save_slot
-	
 	var file := FileAccess.open(SAVE_GAME_PATH, FileAccess.READ)
 	var json_string := file.get_as_text()
 	file.close()
@@ -169,15 +168,12 @@ func read(save_slot: int) -> bool:
 	if json.parse(json_string) != OK:
 		push_error("JSON parse error")
 		return false
-
 	var save : Dictionary = json.data
 
 	var slot_key := "Slot " + str(save_slot + 1)
 	if not save.has(slot_key):
 		return false
-
 	var slot : Dictionary = save[slot_key]
-
 	if not slot.has("level") or not slot.has("units"):
 		return false
 
@@ -185,13 +181,19 @@ func read(save_slot: int) -> bool:
 	var units : Array = slot["units"]
 	var raw_roster: Array = slot.get("full_roster", [])
 	var raw_party: Array = slot.get("active_party", [])
+	var raw_garrison: Array = slot.get("current_garrison", [])
+	var location: String = slot.get("location", "level")
 	Main.full_roster.clear()
 	Main.active_party.clear()
+	Main.current_garrison.clear()
 	for id: String in raw_roster:
 		Main.full_roster.append(str(id))
 	for id: String in raw_party:
 		Main.active_party.append(str(id))
-	Main.characters.clear() # Clear before rebuilding, for safety
+	for id: String in raw_garrison:
+		Main.current_garrison.append(str(id))
+	Main.unload_units()
+	#Main.characters.clear() # Clear before rebuilding, for safety
 	#print("active_party: ", Main.active_party)
 	#print("full_roster: ", Main.full_roster)
 	#print("units in save: ", units.size())
@@ -200,8 +202,8 @@ func read(save_slot: int) -> bool:
 		var scene_id : String = unit_dict.get("scene")
 		print("Loading unit: ", scene_id, " in active_party: ", Main.active_party.has(scene_id))
 		
-		if not Main.active_party.has(scene_id):
-			continue
+		#if not Main.active_party.has(scene_id):
+			#continue
 		var def: CharacterDefinition = registry.characters.get(scene_id)
 		if def == null:
 			push_error("Unknown character scene_id: " + scene_id)
@@ -251,26 +253,46 @@ func read(save_slot: int) -> bool:
 		
 		state.weapon = WeaponRegistry.get_weapon(state_dict["weapon_id"])
 		state.skills.clear()
-		var ids: Array = state_dict.get("skill_ids", [])
-		for id_any: String in ids:
-			var id: String = str(id_any)
-			var s: Skill = SkillRegistry.get_skill(id)
-			if s != null:
-				state.skills.append(s)
-				if s.has_quantity:
-					var saved_qty: int = state_dict.get("item_quantities", {}).get(s.skill_id, s.base_quantity)
-					state.item_quantities[s.skill_id] = saved_qty
+		state.items.clear()
+		var saved_quantities: Dictionary = state_dict.get("item_quantities", {})
+		var all_ids: Array = []
+		all_ids.append_array(state_dict.get("skill_ids", []))
+		all_ids.append_array(state_dict.get("item_ids", []))
+		for id_any: String in all_ids:
+			var s: Skill = SkillRegistry.get_skill(str(id_any))
+			if s == null:
+				continue
+			if s.has_quantity:
+				if state.add_item(s):
+					state.item_quantities[s.skill_id] = int(saved_quantities.get(s.skill_id, s.base_quantity))
+			else:
+				state.add_skill(s)
+		
+		#var ids: Array = state_dict.get("skill_ids", [])
+		#for id_any: String in ids:
+			#var id: String = str(id_any)
+			#var s: Skill = SkillRegistry.get_skill(id)
+			#if s != null:
+				#state.skills.append(s)
+				#if s.has_quantity:
+					#var saved_qty: int = state_dict.get("item_quantities", {}).get(s.skill_id, s.base_quantity)
+					#state.item_quantities[s.skill_id] = saved_qty
 		
 		character.data = data
 		character.state = state
 		character.calc_derived_stats()
 		Main.characters.append(character)
-		
+		print("loaded roster: ", Main.full_roster, " party: ", Main.active_party,
+		" garrison: ", Main.current_garrison, " nodes: ", Main.characters.size())
 	#print("read() called. slot: ", save_slot)
 	#print("Units found in save file: ", units.size())
-	Main.load_level(level)
+	if location == "camp":
+		#print("Location is: ", str(location))
+		Main.go_to_hub_scene()
+	else:
+		#print("Location is: ", str(location))
+		Main.load_level(level)
 	return true
-
 
 func load_tutorial() -> void:
 	print("load_tutorial() pressed.")
@@ -334,8 +356,11 @@ func save_progress(save_slot: int, level_index: int) -> void:
 		
 	saves[slot_key] = {
 		"level": level_index, 
+		"location": "level" if Main.current_game_location == Main.GameLocation.LEVEL else "camp",
+		"divine_turn_unlocked": Main.divine_turn_unlocked,
 		"full_roster": Main.full_roster,
 		"active_party": Main.active_party,
+		"current_garrison": Main.current_garrison,
 		"units": units
 		}
 	

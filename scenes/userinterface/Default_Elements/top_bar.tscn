@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://ij34x4s3a17g"]
+
+[ext_resource type="Script" uid="uid://5s0gb00y5tdj" path="res://resizing_container.gd" id="1_oql8e"]
+[ext_resource type="PackedScene" uid="uid://csfk616f3ycxk" path="res://scenes/userinterface/Default_Elements/Player_Icon.tscn" id="2_u75pd"]
+[ext_resource type="Texture2D" uid="uid://bb65nig7oniqc" path="res://art/textures/Lucy_portrait.png" id="3_iwf1u"]
+[ext_resource type="Texture2D" uid="uid://boyi2mqyjqo52" path="res://art/textures/Emil_portrait.png" id="4_p3xq3"]
+[ext_resource type="Texture2D" uid="uid://d3dyy3u5fy86d" path="res://art/textures/portrait_alfred.png" id="5_qlxm3"]
+[ext_resource type="Texture2D" uid="uid://dts8poisflgnq" path="res://art/textures/Bird_portrait.png" id="6_b4vcl"]
+[ext_resource type="Texture2D" uid="uid://bic1o0who0eyu" path="res://art/textures/Ghost_portrait.png" id="7_3uwb4"]
+[ext_resource type="Texture2D" uid="uid://umbje1f6nq36" path="res://art/textures/Horror1_portrait.png" id="8_pgmso"]
+[ext_resource type="Texture2D" uid="uid://b31dt4x52xsby" path="res://art/Animations/Enemies/InsaneCharacter/Red/Files/RedInsane_portrait_wip1.png" id="9_lxd34"]
+
+[node name="TopBar" type="Container" unique_id=242554493]
+offset_right = 2072.0
+offset_bottom = 244.0
+script = ExtResource("1_oql8e")
+content_scale = 4.0
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1980481788]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=1972559460]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="PlayerContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=711974338]
+layout_mode = 2
+
+[node name="PlayerIcon" parent="CenterContainer/HBoxContainer/PlayerContainer" unique_id=1926412119 instance=ExtResource("2_u75pd")]
+layout_mode = 2
+img = ExtResource("3_iwf1u")
+max_ap = 3
+current_ap = 3
+current_level = 0
+
+[node name="PlayerIcon2" parent="CenterContainer/HBoxContainer/PlayerContainer" unique_id=586738240 instance=ExtResource("2_u75pd")]
+layout_mode = 2
+img = ExtResource("4_p3xq3")
+current_ap = 2
+current_level = 0
+
+[node name="PlayerIcon3" parent="CenterContainer/HBoxContainer/PlayerContainer" unique_id=671238454 instance=ExtResource("2_u75pd")]
+layout_mode = 2
+img = ExtResource("5_qlxm3")
+max_ap = 3
+current_ap = 2
+current_level = 0
+
+[node name="Enemy_Container" type="HBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=773817042]
+layout_mode = 2
+
+[node name="PlayerIcon3" parent="CenterContainer/HBoxContainer/Enemy_Container" unique_id=1519899988 instance=ExtResource("2_u75pd")]
+layout_mode = 2
+img = ExtResource("6_b4vcl")
+max_ap = 2
+current_ap = 2
+current_level = 0
+
+[node name="PlayerIcon4" parent="CenterContainer/HBoxContainer/Enemy_Container" unique_id=534805054 instance=ExtResource("2_u75pd")]
+layout_mode = 2
+img = ExtResource("7_3uwb4")
+max_ap = 2
+current_ap = 2
+current_level = 0
+
+[node name="PlayerIcon5" parent="CenterContainer/HBoxContainer/Enemy_Container" unique_id=1008649462 instance=ExtResource("2_u75pd")]
+layout_mode = 2
+img = ExtResource("8_pgmso")
+max_ap = 2
+current_ap = 2
+current_level = 0
+
+[node name="PlayerIcon6" parent="CenterContainer/HBoxContainer/Enemy_Container" unique_id=1710705565 instance=ExtResource("2_u75pd")]
+layout_mode = 2
+img = ExtResource("9_lxd34")
+max_ap = 2
+current_ap = 2
+current_level = 0
+
+[node name="PlayerIcon7" parent="CenterContainer/HBoxContainer/Enemy_Container" unique_id=557107715 instance=ExtResource("2_u75pd")]
+layout_mode = 2
+img = ExtResource("6_b4vcl")
+max_ap = 2
+current_ap = 2
+current_level = 0

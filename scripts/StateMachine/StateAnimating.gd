@@ -4,6 +4,10 @@ class_name StateAnimating
 var _is_processing: bool = false
 var _cancelled: bool = false
 var _move_sound_playing: bool = false
+var _from_roaming: bool = false
+
+func _init(from_roaming: bool = false) -> void:
+	_from_roaming = from_roaming
 
 func enter(level: Node) -> void:
 	print("ENTER STATE: StateAnimating. instance: ", get_instance_id())
@@ -13,7 +17,8 @@ func enter(level: Node) -> void:
 	_move_sound_playing = false
 
 func exit(level: Node) -> void:
-	print("EXIT STATE: StateAnimating. instance: ", get_instance_id())	
+	print("Exit State: StateAnimating.")
+	#print("EXIT STATE: StateAnimating. instance: ", get_instance_id())	
 	_cancelled = true
 	_is_processing = false
 	#level.moves_stack.clear()
@@ -48,7 +53,10 @@ func update(level: Node, delta: float) -> void:
 		_finish_animation(level)
 
 func _move_along_path(level: Node, delta: float) -> void:
-	#print("_move_along_path from instance: ", get_instance_id())
+	if level.selected_unit == null:
+		level.animation_path.clear()
+		return
+		
 	if not _move_sound_playing:# and not level.animation_path.is_empty():
 		pass
 		AudioManager2d.play_character_loop(level.selected_unit.data.audio_move)
@@ -77,7 +85,7 @@ func _move_along_path(level: Node, delta: float) -> void:
 
 
 func _process_next_move(level: Node) -> void:
-	print("Process_next_move started.")
+	#print("Process_next_move started.")
 	_is_processing = true
 	level.active_move = level.moves_stack.pop_front()
 	if level.selected_unit != null:
@@ -89,17 +97,30 @@ func _process_next_move(level: Node) -> void:
 		if cast.skill != null and cast.skill.audio_cast != null:
 			level.selected_unit.audio_player.stream = cast.skill.audio_cast
 			level.selected_unit.audio_player.play()
-		await level.combat_vfx.play_skill(level.active_move.result)
+		if cast.skill == null or cast.skill.aoe_shape == Skill.AoEShape.NONE:
+			await level.combat_vfx.play_skill(level.active_move.result)
+		else:
+			await level.get_tree().create_timer(0.3).timeout
+			
 		# Deduct AP for player action
-		if level.is_player_turn and level.selected_unit != null:
+		if level.is_player_turn and level.selected_unit != null and not _from_roaming:
 			level.selected_unit.state.action_points_remaining = 0
+			
 		# Deduct item quantity
 		if cast.skill != null and cast.skill.has_quantity and level.selected_unit != null:
 			level.selected_unit.state.item_quantities[cast.skill.skill_id] -= 1
 			level.emit_signal("character_stats_changed", level.selected_unit)
 			print("Item used: ", cast.skill.skill_id, " remaining: ", level.selected_unit.state.item_quantities[cast.skill.skill_id])
+			
+		if cast.skill != null and cast.skill.cooldown_duration_turns > 0 and level.selected_unit != null:
+			level.selected_unit.state.skill_cooldowns[cast.skill.skill_id] = cast.skill.cooldown_duration_turns
+			
+		if level.is_divine_turn and cast.skill != null and cast.skill.divine_resource_cost > 0:
+			Main.divine.divine_resource -= cast.skill.divine_resource_cost
+		
 		if _cancelled:
 			return
+	
 	elif level.active_move is Attack:
 		var weapon: Weapon = level.selected_unit.state.weapon
 		if weapon != null and weapon.audio_attack != null:
@@ -107,7 +128,7 @@ func _process_next_move(level: Node) -> void:
 			level.selected_unit.audio_player.play()
 		await level.combat_vfx.play_attack(level.active_move.result)
 		# Deduct AP for player action
-		if level.is_player_turn and level.selected_unit != null:
+		if level.is_player_turn and level.selected_unit != null and not _from_roaming:
 			level.selected_unit.state.action_points_remaining = 0
 		if _cancelled:
 			return
@@ -116,6 +137,10 @@ func _process_next_move(level: Node) -> void:
 		
 	level.active_move.apply_damage(level.game_state)
 	if _cancelled:
+		return
+	if _from_roaming:
+		level.emit_signal("character_stats_changed", level.selected_unit)
+		_is_processing = false
 		return
 		
 	if level.is_player_turn:
@@ -128,12 +153,13 @@ func _process_next_move(level: Node) -> void:
 	level.occupancy_map.set_cell_item(level.active_move.end_pos, code)
 	#print("move_to called on: ", level.selected_unit.data.unit_name if level.selected_unit else "null",
 	  #" end_pos: ", level.active_move.end_pos)
-	level.selected_unit.move_to(level.active_move.end_pos)
-	level.selected_unit.pause_anim()
+	if level.selected_unit != null:
+		level.selected_unit.move_to(level.active_move.end_pos)
+		level.selected_unit.pause_anim()
 	level.camera_controller.free_camera()
 	
-	#if not level.is_player_turn:
-		#level._clear_selection()
+	if not level.is_player_turn and not level.is_divine_turn:
+		level._clear_selection()
 	level.completed_moves.append(level.active_move)
 	
 	if Tutorial.in_tutorial:
@@ -168,54 +194,54 @@ func _finish_animation(level: Node) -> void:
 	level.check_trigger_conditions()
 	level.check_victory_conditions()
 	
-	_movement_end_triggers(level)
+	if level._level_complete:
+		return 
+	if level.state_machine.current is StateUIPopup:
+		return
+	if _from_roaming:
+		level.end_of_roam_action()
+		return
 	
-	if not level.is_player_turn:
-		if not _is_processing:
-			level.call_deferred("MoveSingleAI")
-	else:
-		if is_instance_valid(level.last_selected_unit):
-			var unit: Character = level.last_selected_unit
-			if unit.state.is_playable() and (unit.state.movement_points_remaining > 0 or unit.state.action_points_remaining > 0):
-				level.select_unit(level.last_selected_unit)
-				level.state_machine.transition_to(StateSelectingMove.new())
-			else:
-				# Last selected unit is done - find a new one
-				var selectables: Array = level.get_selectable_characters()
-				if not selectables.is_empty():
-					level.select_unit(selectables.front())
-					level.state_machine.transition_to(StateSelectingMove.new())
-				else:
-					level.state_machine.transition_to(StateSelectingUnit.new())
-		else:
-			var selectables: Array = level.get_selectable_characters()
-			if not selectables.is_empty():
-				level.select_unit(selectables.front())
-				level.state_machine.transition_to(StateSelectingMove.new())
-			else:
-				level.state_machine.transition_to(StateSelectingUnit.new())
-
-func _movement_end_triggers(level: Node) -> void :
-	##Checks for all characters whether they are on a teleporter at the end of any movement
 	var teleporters := level.get_tree().get_nodes_in_group("teleporters")
-	print("Teleporters in group: ", teleporters.size())
+	#print("Teleporters in group: ", teleporters.size())
 	for portal in teleporters:
 		var portal_grid: Vector3i = portal.get("teleporter_grid_position")
-		print("Portal: ", portal.name, " grid: ", portal_grid)
+		#print("Portal: ", portal.name, " grid: ", portal_grid)
 		for c: Character in level.player_characters:
 			if not is_instance_valid(c):
 				continue
-			print("  checking: ", c.data.unit_name, " at: ", c.state.grid_position)
+			#print("  checking: ", c.data.unit_name, " at: ", c.state.grid_position)
 			if c.state.grid_position == portal_grid and not c.state.just_teleported:
 				c.state.just_teleported = true
+				_is_processing = true
 				await level._execute_teleport(portal, c)
+				_is_processing = false
 				return
 	
-	##Checking for elevation change for the character that currently moved
-	if Terrain.get_elevation_change(
-		level.movement_weights_map.mesh_library.get_item_name(
-			level.movement_weights_map.get_cell_item(
-				level.selected_unit.state.grid_position))) :
-		pass		##Character is standing on a half-tile, need to add height adjustment in code
-
-	return
+	if not level.is_player_turn:
+		if level.is_divine_turn:
+			level.state_machine.transition_to(StateDivineTurn.new())
+		elif not _is_processing:
+			level.call_deferred("MoveSingleAI")
+	else:
+		level.end_of_player_action()
+		#if is_instance_valid(level.last_selected_unit):
+			#var unit: Character = level.last_selected_unit
+			#if unit.state.is_playable() and (unit.state.movement_points_remaining > 0 or unit.state.action_points_remaining > 0):
+				#level.select_unit(level.last_selected_unit)
+				#level.state_machine.transition_to(StateSelectingMove.new())
+			#else:
+				## Last selected unit is done - find a new one
+				#var selectables: Array = level.get_selectable_characters()
+				#if not selectables.is_empty():
+					#level.select_unit(selectables.front())
+					#level.state_machine.transition_to(StateSelectingMove.new())
+				#else:
+					#level.state_machine.transition_to(StateSelectingUnit.new())
+		#else:
+			#var selectables: Array = level.get_selectable_characters()
+			#if not selectables.is_empty():
+				#level.select_unit(selectables.front())
+				#level.state_machine.transition_to(StateSelectingMove.new())
+			#else:
+				#level.state_machine.transition_to(StateSelectingUnit.new())

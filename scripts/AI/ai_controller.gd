@@ -104,11 +104,16 @@ static func _end_enemy_turn(level: Level) -> void:
 			continue
 		level.emit_signal("character_stats_changed", c)
 	level.reset_all_units()
+	#if level.try_return_to_roaming():
+		#return
 	level.is_player_turn = true
-	level.check_aggro()
+	#level.check_aggro() ## StateMachine takes care of this
 	level.hide_inactive_characters()
 	level.camera_controller.free_camera()
-	level.state_machine.transition_to(StateTurnTransition.new(true))
+	if Main.divine_turn_unlocked:
+		level.state_machine.transition_to(StateTurnTransition.new(false, true))
+	else:
+		level.state_machine.transition_to(StateTurnTransition.new(true))
 
 #func MoveAI() -> void:
 	#var ai := MinimaxAI.new();

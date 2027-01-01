@@ -7,9 +7,9 @@
 script = ExtResource("1_ev6gq")
 weapon_id = "sword_elite"
 weapon_name = "Sword of a Thousand Truths"
-weapon_tooltip = "Only the strongest may wield this."
+weapon_tooltip = "Only the strongest may wield this. Deals 15 damage and has a high chance to crit."
 weapon_icon = ExtResource("2_lf8gy")
-damage_modifier = 12
+damage_modifier = 15
 weapon_critical = 10
 is_melee = true
 metadata/_custom_type_script = "uid://hhe2ydney01y"

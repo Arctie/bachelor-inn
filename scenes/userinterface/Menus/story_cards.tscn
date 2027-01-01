@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://b7pxxrlhn5e7i"]
+
+[ext_resource type="Script" uid="uid://coaxu36p6dh4x" path="res://scripts/ui/story_cards.gd" id="1_5cm3t"]
+
+[node name="StoryCards" type="CanvasLayer" unique_id=1488155635]
+process_mode = 3
+layer = 90
+script = ExtResource("1_5cm3t")
+
+[node name="Control" type="Control" parent="." unique_id=810776412]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="Control" unique_id=1963960070]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="FrameRatioRect" type="AspectRatioContainer" parent="Control" unique_id=13012305]
+custom_minimum_size = Vector2(1344, 756)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -700.0
+offset_top = -375.0
+offset_right = 700.0
+offset_bottom = 375.0
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 1.7778
+
+[node name="CardImage" type="TextureRect" parent="Control/FrameRatioRect" unique_id=1636913911]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control" unique_id=1322536784]
+root_node = NodePath("../..")
+
+[node name="LevelTitleLabel" type="Label" parent="Control" unique_id=976097754]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_top = -105.0
+offset_right = 904.0
+offset_bottom = -55.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 56
+text = "LEVEL TITLE"
+autowrap_mode = 3
+
+[node name="ContinueButton" type="Button" parent="Control" unique_id=1403766048]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1650.0
+offset_top = 975.0
+offset_right = 1854.0
+offset_bottom = 1033.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 56
+text = "Continue"
+
+[connection signal="pressed" from="Control/ContinueButton" to="." method="_on_button_pressed"]

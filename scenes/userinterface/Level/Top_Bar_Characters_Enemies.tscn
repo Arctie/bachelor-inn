@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://biisesmkbu0xv"]
+
+[ext_resource type="Texture2D" uid="uid://cgrppowt8tutw" path="res://art/textures/UI/UI_Redesign_Assets.png" id="1_t18d7"]
+[ext_resource type="Script" uid="uid://6q4s5yrnn7v8" path="res://scenes/userinterface/Level/TopBar_Controller.gd" id="1_y3qpd"]
+[ext_resource type="PackedScene" uid="uid://by5d2p83spbsd" path="res://scenes/userinterface/Level/Entity_Bar_Player_Characters.tscn" id="2_y3qpd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kt16o"]
+atlas = ExtResource("1_t18d7")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwb56"]
+atlas = ExtResource("1_t18d7")
+region = Rect2(64, 0, 16, 16)
+
+[node name="TopBarCharactersEnemies" type="HBoxContainer" unique_id=1127566297]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -10.0
+offset_right = -1656.3333
+offset_bottom = -1060.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_y3qpd")
+
+[node name="Players" type="TextureRect" parent="." unique_id=1575489195]
+layout_mode = 2
+size_flags_vertical = 0
+texture = SubResource("AtlasTexture_kt16o")
+
+[node name="PortraitsPanelContainer" type="PanelContainer" parent="." unique_id=748019751]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Entities" type="NinePatchRect" parent="PortraitsPanelContainer" unique_id=1890399703]
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("1_t18d7")
+region_rect = Rect2(16, 0, 48, 27)
+patch_margin_left = 22
+patch_margin_top = 25
+patch_margin_right = 17
+patch_margin_bottom = 5
+
+[node name="Entity Holder" type="HBoxContainer" parent="PortraitsPanelContainer" unique_id=590287981]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Players" type="HFlowContainer" parent="PortraitsPanelContainer/Entity Holder" unique_id=26435833]
+layout_mode = 2
+metadata/_edit_group_ = true
+
+[node name="Entity2" parent="PortraitsPanelContainer/Entity Holder/Players" unique_id=1738810546 instance=ExtResource("2_y3qpd")]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="Enemies" type="HFlowContainer" parent="PortraitsPanelContainer/Entity Holder" unique_id=1213499518]
+visible = false
+layout_direction = 2
+layout_mode = 2
+alignment = 2
+metadata/_edit_group_ = true
+
+[node name="Entity" parent="PortraitsPanelContainer/Entity Holder/Enemies" unique_id=1958997850 instance=ExtResource("2_y3qpd")]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="Enemies" type="TextureRect" parent="." unique_id=495444732]
+layout_mode = 2
+size_flags_vertical = 0
+texture = SubResource("AtlasTexture_lwb56")

@@ -1,5 +1,6 @@
 extends PanelContainer
 class_name UnitCard
+## TODO: Rename class to something more fitting, like level-up-card
 
 ## UI Elements
 @onready var portrait: TextureRect = %Portrait
@@ -70,7 +71,8 @@ func setup(character: Character) -> void:
 
 ## FUNCTIONS
 func _check_can_continue() -> bool:
-	for c in Main.characters:
+	for c in Main.get_party():
+	#for c in Main.active_party:
 		if c != null and c.state.unspent_attribute_points > 0:
 			return false
 	return true

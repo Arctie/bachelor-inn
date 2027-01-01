@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://duaaawkydptsb"]
+
+[ext_resource type="Script" uid="uid://byv46sl2j8qog" path="res://scripts/Other/loot_drop.gd" id="1_j7xte"]
+[ext_resource type="Script" uid="uid://dehnxgks3p7io" path="res://scripts/Other/loot_table.gd" id="2_yaff0"]
+
+[sub_resource type="Resource" id="Resource_j7xte"]
+script = ExtResource("1_j7xte")
+type = 0
+id = "axe_basic"
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[sub_resource type="Resource" id="Resource_yaff0"]
+script = ExtResource("1_j7xte")
+type = 0
+id = "sword_basic"
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[sub_resource type="Resource" id="Resource_8khbu"]
+script = ExtResource("1_j7xte")
+type = 0
+id = "bow_basic"
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[sub_resource type="Resource" id="Resource_5frhw"]
+script = ExtResource("1_j7xte")
+type = 0
+id = "spear_basic"
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[sub_resource type="Resource" id="Resource_db31v"]
+script = ExtResource("1_j7xte")
+type = 0
+id = "sword_basic"
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[sub_resource type="Resource" id="Resource_nhoqt"]
+script = ExtResource("1_j7xte")
+type = 0
+id = "sword_elite"
+metadata/_custom_type_script = "uid://byv46sl2j8qog"
+
+[resource]
+script = ExtResource("2_yaff0")
+loot = Array[ExtResource("1_j7xte")]([SubResource("Resource_j7xte"), SubResource("Resource_yaff0"), SubResource("Resource_8khbu"), SubResource("Resource_5frhw"), SubResource("Resource_db31v"), SubResource("Resource_nhoqt")])
+metadata/_custom_type_script = "uid://dehnxgks3p7io"
