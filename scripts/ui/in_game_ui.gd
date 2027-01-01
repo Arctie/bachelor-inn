@@ -2,11 +2,11 @@ extends Control
 class_name ui_controller
 
 const RIBBON: PackedScene = preload("res://scenes/userinterface/Level/ribbon.tscn");
-@onready var CharacterPreviewScene: PackedScene = preload("res://scenes/userinterface/Level/CharacterPreview.tscn")
+@onready var CharacterPreviewScene: PackedScene = preload("res://scenes/userinterface/Level/CharacterPreview.tscn") ## TODO: Change to const, from @onready
 @onready var preview_container := %Characters_VBOX
 @onready var PlayerContainer := %Players
 @onready var EnemyContainer := %Enemies
-@onready var EntityIcon: PackedScene = preload("res://scenes/userinterface/Level/Entity_Bar_Player_Characters.tscn")
+@onready var EntityIcon: PackedScene = preload("res://scenes/userinterface/Level/Entity_Bar_Player_Characters.tscn") ## TODO: Change to const, from @onready
 
 @onready var player_stats: PlayerStatsUI = %Player_Stats
 @onready var enemy_stats: EnemyStatsUI = %Enemy_Stats
@@ -171,8 +171,11 @@ func fill_Topbar(character: Character) -> void:
 	_refresh_topbar_layout()
 
 func _refresh_topbar_layout() -> void:
-	var has_enemies: bool = EnemyContainer.get_child_count() > 0
-	EnemyContainer.get_parent().visible = has_enemies 
+	var count: int = 0
+	for child: Node in EnemyContainer.get_children():
+		if not child.is_queued_for_deletion():
+			count += 1
+	EnemyContainer.get_parent().visible = count > 0
 
 func _on_character_selected(character: Character) -> void:
 	if character == null or not is_instance_valid(character):
@@ -214,26 +217,47 @@ func _on_character_deselected() -> void:
 			entity_ui.is_selected = false
 
 func _on_character_stats_changed(character: Character) -> void:
-	if !character.state.is_alive \
-	or character.state.faction != CharacterState.Faction.PLAYER:
-		#remove_character_preview(character)
+	if character == null or not is_instance_valid(character):
 		return
+	if not character.state.is_alive:
+		if character.state.faction == CharacterState.Faction.ENEMY:
+			remove_character_preview(character)
+		return
+	var is_player: bool = character.state.faction == CharacterState.Faction.PLAYER
 	
 	if previews.has(character):
-		previews[character].apply_stats(build_character_stats(character), character)
-	
-	if player_stats.visible:
-		player_stats.apply_stats(build_character_stats(character))
-	
-	if enemy_stats.visible and character.state.faction == CharacterState.Faction.ENEMY:
+		var entity_ui: TB_Entity_Controller = previews[character]
+		if is_instance_valid(entity_ui):
+			var stats: Dictionary = build_character_stats(character) if is_player else build_enemy_Stats(character)
+			entity_ui.apply_stats(stats, character)
+	if is_player:
+		if player_stats.visible and character == Main.level.selected_unit:
+			player_stats.apply_stats(build_character_stats(character))
+	elif enemy_stats.visible and enemy_stats.current_enemy == character:
 		enemy_stats.apply_stats(build_enemy_Stats(character), character)
-		
-	#for preview: CharacterPreview in previews.values():
-		#preview.update_effects_ui(character)
 	
 	if character == Main.level.selected_unit:
 		ribbon.set_skills(character.state.skills, character.state.items)
-
+		
+	#if !character.state.is_alive \
+	#or character.state.faction != CharacterState.Faction.PLAYER:
+		##remove_character_preview(character)
+		#return
+	#
+	#if previews.has(character):
+		#previews[character].apply_stats(build_character_stats(character), character)
+	#
+	#if player_stats.visible:
+		#player_stats.apply_stats(build_character_stats(character))
+	#
+	#if enemy_stats.visible and character.state.faction == CharacterState.Faction.ENEMY:
+		#enemy_stats.apply_stats(build_enemy_Stats(character), character)
+		#
+	##for preview: CharacterPreview in previews.values():
+		##preview.update_effects_ui(character)
+	#
+	#if character == Main.level.selected_unit:
+		#ribbon.set_skills(character.state.skills, character.state.items)
 
 func _on_party_updated(characters: Array[Character]) -> void:
 	###print("UI party_updated count:", characters.size())
@@ -254,17 +278,23 @@ func _on_party_updated(characters: Array[Character]) -> void:
 			continue;
 		fill_Topbar(character)
 
+func remove_character_preview(character: Character) -> void:
+	if not previews.has(character):
+		return
+	var entity_ui: TB_Entity_Controller = previews[character]
+	previews.erase(character)
+	if is_instance_valid(entity_ui):
+		entity_ui.queue_free()
+	_refresh_topbar_layout()
 
-
-#func remove_character_preview(character: Character) -> void:
-	#if previews.has(character):
-		#var preview: CharacterPreview = previews[character]
-		#preview.queue_free()
-		#previews.erase(character)
-		#
-	#if enemy_stats.current_enemy == character:
-		#enemy_stats.hide()
-
+func clear_dead_previews() -> void:
+	for c: Variant in previews.keys():
+		if not is_instance_valid(c) or not c.state.is_alive:
+			var entity_ui: Variant = previews[c]
+			if is_instance_valid(entity_ui):
+				entity_ui.queue_free()
+			previews.erase(c)
+	_refresh_topbar_layout()
 
 func _on_end_turn_button_pressed() -> void:
 	if not Main.level.is_player_turn and not Main.level.is_divine_turn:
@@ -286,13 +316,17 @@ func _on_end_turn_button_pressed() -> void:
 	Main.level.end_player_turn()
 	print("'End turn' button pressed")
 	
-func _on_divine_resource_changed(new_value: int, cap: int) -> void:
+func _on_divine_resource_changed(_new_value: int, _cap: int) -> void:
 	update_divine_resource_gui()
 	
 func update_divine_resource_gui() -> void:
 	var current: int = Main.divine.divine_resource
 	var cap: int = Main.divine.divine_resource_cap
-	var percent: float = float(current) / float(cap)
+	var percent: float
+	if cap > 0:
+		percent = float(current) / float(cap) ## TODO: Add guard if cap == 0
+	else:
+		percent = float(current) / 100
 	
 	#current_value_divine_visual.custom_minimum_size.y = 200.0 * percent ## 200 is the current height of the colorrect
 	current_value_divine_visual.scale.y = percent

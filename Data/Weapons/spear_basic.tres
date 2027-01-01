@@ -5,7 +5,8 @@
 [resource]
 script = ExtResource("1_ssu25")
 weapon_id = "spear_basic"
-weapon_name = "Iron Spear"
+weapon_name = "Rusty Spear"
+weapon_tooltip = "An old fashioned spear that deals 5 damage."
 damage_modifier = 5
 max_range = 2
 is_melee = true

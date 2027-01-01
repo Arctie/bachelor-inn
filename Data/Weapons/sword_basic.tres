@@ -8,9 +8,9 @@
 script = ExtResource("1_ni1nj")
 weapon_id = "sword_basic"
 weapon_name = "Basic Training Sword"
-weapon_tooltip = "A fairly ok sword that does the bare minimum."
+weapon_tooltip = "An ok sword that does the bare minimum. Deals 7 damage."
 weapon_icon = ExtResource("3_u5yqo")
 audio_attack = ExtResource("1_qvaoj")
-damage_modifier = 4
+damage_modifier = 7
 is_melee = true
 metadata/_custom_type_script = "uid://hhe2ydney01y"

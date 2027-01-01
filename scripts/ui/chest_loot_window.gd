@@ -207,6 +207,7 @@ func _open_name_list() -> void:
 
 func _on_name_focused(c: Character) -> void:
 	#print("Focused: ", c.data.unit_name)
+	_target = c
 	_show_character_panel(c)
 #endregion
 
@@ -256,6 +257,7 @@ func _fill_action_bar(c: Character) -> void:
 			if quantity != null:
 				quantity.visible = s.has_quantity
 				quantity.text = "x%d" % int(c.state.item_quantities.get(s.skill_id, 0))
+				print("slot ", i, " ", s.skill_id, " qty=", c.state.item_quantities.get(s.skill_id, 0), " label=", quantity)
 		else:
 			icon.texture = null
 			slot.tooltip_text = ""
@@ -352,6 +354,7 @@ func _on_ability_given(slot: int) -> void:
 			var ok: bool = false
 			if is_item:
 				ok = _target.state.add_item(s, _selected_loot.amount)
+				print(_target.data.unit_name, " ", _target.state.item_quantities)
 			else:
 				ok = _target.state.add_skill(s)
 			if ok:

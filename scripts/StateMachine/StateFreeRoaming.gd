@@ -19,6 +19,7 @@ func enter(level: Node) -> void:
 	if ui:
 		ui.hide_end_turn_button()
 		ui.ribbon.set_roaming_attack_visible(true)
+	ui.clear_dead_previews()
 	
 	if not is_instance_valid(_leader):
 		_leader = _pick_leader()

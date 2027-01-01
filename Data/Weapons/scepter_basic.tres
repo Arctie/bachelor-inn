@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("1_xfdln")
 weapon_id = "scepter_basic"
-weapon_name = "Rusty Scepter"
-weapon_tooltip = "Poorly passed down for.. some generations."
+weapon_name = "Shabby Scepter"
+weapon_tooltip = "It has seen better days. Deals 5 damage."
 weapon_icon = ExtResource("3_koppi")
 audio_attack = ExtResource("1_1u34p")
 damage_modifier = 5
