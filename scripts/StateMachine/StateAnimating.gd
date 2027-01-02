@@ -104,7 +104,7 @@ func _process_next_move(level: Node) -> void:
 			
 		# Deduct AP for player action
 		if level.is_player_turn and level.selected_unit != null and not _from_roaming:
-			level.selected_unit.state.action_points_remaining = 0
+			level.selected_unit.state.action_points_remaining -= 1
 			
 		# Deduct item quantity
 		if cast.skill != null and cast.skill.has_quantity and level.selected_unit != null:
@@ -129,7 +129,7 @@ func _process_next_move(level: Node) -> void:
 		await level.combat_vfx.play_attack(level.active_move.result)
 		# Deduct AP for player action
 		if level.is_player_turn and level.selected_unit != null and not _from_roaming:
-			level.selected_unit.state.action_points_remaining = 0
+			level.selected_unit.state.action_points_remaining -= 1
 		if _cancelled:
 			return
 	else:

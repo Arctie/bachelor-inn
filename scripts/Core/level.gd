@@ -841,7 +841,6 @@ func _handle_action_tile_click(pos: Vector3i) -> String:
 		return "attack"
 	return ""
 
-
 func _clear_selection() -> void:
 	emit_signal("character_deselected")
 	emit_signal("enemy_deselected")

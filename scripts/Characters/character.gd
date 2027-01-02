@@ -297,11 +297,11 @@ func reset() -> void:
 		state.skill_cooldowns[id] -= 1
 		if state.skill_cooldowns[id] <= 0:
 			state.skill_cooldowns.erase(id)
-	for s: Skill in state.skills:
-		if s == null:
-			continue
-		if s.cooldown_duration_turns > 0:
-			print("Skill: ", s.skill_id, " cooldown remaining: ", state.skill_cooldowns.get(s.skill_id, 0), "/", s.cooldown_duration_turns)
+	#for s: Skill in state.skills:
+		#if s == null:
+			#continue
+		#if s.cooldown_duration_turns > 0:
+			#print("Skill: ", s.skill_id, " cooldown remaining: ", state.skill_cooldowns.get(s.skill_id, 0), "/", s.cooldown_duration_turns)
 	Main.level.emit_signal("character_stats_changed", self)
 
 ## TODO: Import this to attack.gd?

@@ -66,7 +66,12 @@ const MAX_ITEM_SLOTS = 1
 @export var resistance : int
 @export var movement_points_remaining : int
 @export var base_action_points : int = 1
-@export var action_points_remaining : int
+@export var action_points_remaining : int = 0:
+	set(value):
+		print("AP ", action_points_remaining, " -> ", value)
+		print_stack()
+		action_points_remaining = value
+
 var roam_steps: int = 0 # For tracking spell cool downs in Free Roam state
 #endregion
 
